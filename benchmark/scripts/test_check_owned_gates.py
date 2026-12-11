@@ -68,16 +68,22 @@ def test_argparse_binary_and_owned() -> None:
 
 
 def test_owned_gates_file() -> None:
-    path = BENCH / "real_track" / "freezes" / "owned_gates_v0.json"
-    check("owned_gates_v0 exists", path.is_file(), str(path))
+    """BASE-2: floors come from the g4 baseline freeze."""
+    path = BENCH / "real_track" / "freezes" / "owned_gates_v1.json"
+    check("owned_gates_v1 exists", path.is_file(), str(path))
     if not path.is_file():
         return
     data = json.loads(path.read_text(encoding="utf-8"))
+    freeze = json.loads((BENCH / "real_track" / "freezes" / "g4_baseline.json").read_text(encoding="utf-8"))
     check("icdar not a gate", (data.get("policy") or {}).get("icdar") == "not_a_gate")
+    check("floors come from g4_baseline", data.get("source_freeze") == "g4_baseline.json")
+    check("baseline freeze is from clean engine sources", freeze["environment"]["engine_sources_dirty"] is False)
     floors = data.get("floors") or {}
-    check("floor exact_count_rate 0.88", abs(float(floors.get("exact_count_rate", 0)) - 0.88) < 1e-9)
-    check("floor over_doc_rate 0.12", abs(float(floors.get("over_doc_rate", 0)) - 0.12) < 1e-9)
-    check("floor fp zero 1.0", abs(float(floors.get("fp_strict_zero_rate", 0)) - 1.0) < 1e-9)
+    disc = freeze["summaries"]["detect_discipline"]
+    check("exact count floor is the baseline", abs(floors["exact_count_rate"] - disc["exact_count_rate"]) < 1e-9)
+    for key, band in (data.get("bands") or {}).items():
+        check(f"{key} floor = baseline - band", abs(floors[key] - (data["baseline"][key] - band)) < 1e-6)
+    check("per-doc floor 0.05", (data.get("per_doc") or {}).get("cell_f1_max_drop") == 0.05)
     check("nested 42 n=2", int((data.get("nested_doc_42") or {}).get("n_tables", 0)) == 2)
 
 
@@ -94,10 +100,12 @@ def test_owned_only_no_icdar_load() -> None:
 
     gates.load = wrapped  # type: ignore[assignment]
     try:
-        ok = gates.gate_owned_only()
+        with tempfile.TemporaryDirectory() as td:
+            p = _fixture_paths(td)
+            ok = gates.gate_owned_only(discipline_path=p["discipline"], fp_path=p["fp"], structure_path=p["structure"])
     finally:
         gates.load = orig  # type: ignore[assignment]
-    check("owned-only PASS on committed JSON", ok is True, f"ok={ok}")
+    check("owned-only PASS on the fixture results", ok is True, f"ok={ok}")
     check("owned-only loaded some JSON", len(seen) >= 3, f"n={len(seen)}")
     check(
         "owned-only never icdar/headtohead",
@@ -249,12 +257,15 @@ def test_dump_dry_run() -> None:
 
 
 def test_check_owned_gates_cli() -> None:
-    r = subprocess.run(
-        [sys.executable, str(SCRIPTS / "check_owned_gates.py")],
-        capture_output=True,
-        text=True,
-        cwd=str(REPO),
-    )
+    with tempfile.TemporaryDirectory() as td:
+        p = _fixture_paths(td)
+        r = subprocess.run(
+            [sys.executable, str(SCRIPTS / "check_owned_gates.py"), "--discipline", str(p["discipline"]),
+             "--fp-strict", str(p["fp"]), "--structure", str(p["structure"])],
+            capture_output=True,
+            text=True,
+            cwd=str(REPO),
+        )
     out = r.stdout + r.stderr
     check("cli exit 0", r.returncode == 0, out[-500:])
     check("cli RESULT PASS", "RESULT: PASS" in out, out[-200:])
@@ -275,7 +286,10 @@ def test_retired_command_points_to_replacement() -> None:
 
 def test_ci_yml_uses_current_commands() -> None:
     ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    check("ci runs owned gates", "check_owned_gates.py" in ci)
+    # VLD-10: gates run on live results (validate.py output runs check_owned_gates.py);
+    # no job gates on committed result files.
+    check("ci gates on live results", "validate.py output" in ci)
+    check("ci has no committed-results gate job", "real-track-gates" not in ci)
     check("ci has no --phase", "--phase" not in ci)
     check("ci has no check_phase_gates", "check_phase_gates" not in ci)
     check("ci keeps assert_no_icdar", "assert_no_icdar" in ci)
@@ -312,13 +326,34 @@ def test_notes_not_control_plane() -> None:
 
 # ---- CHK-8: every gate fails when it should ------------------------------------------
 
+FIXTURES = SCRIPTS / "testdata" / "gates"
+
+
 def _committed() -> dict:
-    res = BENCH / "real_track" / "results"
-    return {
-        "discipline": json.loads((res / "detect_discipline_latest.json").read_text(encoding="utf-8")),
-        "fp": json.loads((res / "real_fp_strict_latest.json").read_text(encoding="utf-8")),
-        "structure": json.loads((res / "real_structure_latest.json").read_text(encoding="utf-8")),
+    """Passing results from testdata/gates, marked as produced by the checkout's engine.
+
+    Gates no longer read committed results (VLD-10); these are test fixtures only.
+    """
+    from env_record import engine_tree_hash
+
+    data = {
+        "discipline": json.loads((FIXTURES / "discipline.json").read_text(encoding="utf-8")),
+        "fp": json.loads((FIXTURES / "fp_strict.json").read_text(encoding="utf-8")),
+        "structure": json.loads((FIXTURES / "structure.json").read_text(encoding="utf-8")),
     }
+    current = engine_tree_hash()
+    for result in data.values():
+        result["environment"]["engine_tree_hash"] = current
+    return data
+
+
+def _fixture_paths(td: str) -> dict:
+    paths = {}
+    for key, value in _committed().items():
+        path = Path(td) / f"{key}.json"
+        path.write_text(json.dumps(value), encoding="utf-8")
+        paths[key] = path
+    return paths
 
 
 def _run_gates(data: dict, raw: dict | None = None) -> bool:
@@ -393,10 +428,26 @@ def test_gate_failure_paths() -> None:
                 m = m.setdefault(k, {}) if isinstance(m, dict) else {}
             if isinstance(m, dict):
                 m[path[-1]] = value
-    fails("cell F1 below floor", lambda d: all_docs(d, ("cell", "f1"), 0.1))
+    def lower_cells(d: dict, by: float) -> None:
+        for x in _struct_docs(d):
+            if x["id"] != "42_real_insurance_italian" and (x.get("metrics") or {}).get("cell", {}).get("f1") is not None:
+                x["metrics"]["cell"]["f1"] = max(0.0, x["metrics"]["cell"]["f1"] - by)
+    # Each doc drops 0.04, inside the per-doc limit (0.05); the mean drops past its band (0.03).
+    fails("mean cell F1 below floor, no single doc past its limit", lambda d: lower_cells(d, 0.04))
     fails("detection F1 below floor", lambda d: all_docs(d, ("detection_count", "f1"), 0.5))
     fails("IoU F1 below floor", lambda d: all_docs(d, ("detection_iou", "f1"), 0.5))
     fails("IoU missing while a floor exists (CHK-9)", lambda d: [x["metrics"].__setitem__("detection_iou", None) for x in _struct_docs(d)])
+    # CHK-7: one doc dropping more than 0.05 fails, even when the mean holds
+    fails("one doc drops 0.1 below the freeze", lambda d: _core_doc(d)["metrics"]["cell"].__setitem__(
+        "f1", _core_doc(d)["metrics"]["cell"]["f1"] - 0.1))
+    freeze = json.loads((BENCH / "real_track" / "freezes" / "g4_baseline.json").read_text(encoding="utf-8"))
+    d = copy.deepcopy(base)
+    _core_doc(d)["metrics"]["cell"]["f1"] -= 0.1
+    check("per-doc drop is found", len(gates.per_doc_drops(d["structure"], freeze, 0.05, {})) == 1)
+    check("a named exception allows it",
+          gates.per_doc_drops(d["structure"], freeze, 0.05, {"30_real_ca_warn_report": {"reason": "x"}}) == [])
+    _core_doc(d)["metrics"]["cell"]["f1"] += 0.06
+    check("a drop within 0.05 passes", gates.per_doc_drops(d["structure"], freeze, 0.05, {}) == [])
     # nested doc 42
     fails("doc 42 table count", lambda d: _core_doc(d, "42_real_insurance_italian")["metrics"]["detection_count"].__setitem__("predicted", 1))
     fails("doc 42 cell F1", lambda d: _core_doc(d, "42_real_insurance_italian")["metrics"]["cell"].__setitem__("f1", 0.5))

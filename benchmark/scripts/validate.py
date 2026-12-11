@@ -94,8 +94,9 @@ EXIT_CRITERIA: dict[int, dict[str, list[str]]] = {
         "manual": [],
     },
     2: {
-        "checks": ["pr", "stable"],
-        "pending": ["Scorer and gate negative tests (CHK-8)", "New freeze present and clean (BASE-1)"],
+        # `pr` runs the scorer and gate negative tests and the mutation check (CHK-8).
+        "checks": ["pr", "output", "stable", "regression_suite", "freeze"],
+        "pending": [],
         "manual": ["Review of why the numbers changed"],
     },
     3: {
@@ -535,6 +536,51 @@ def check_gold_signoff() -> bool:
     return good
 
 
+def check_regression_suite() -> bool:
+    """The synthetic accuracy suite runs from this checkout (MET-0); pdfparser crashes on
+    nothing but the known encrypted-PDF doc."""
+    tag = "exit_check"
+    r = subprocess.run(
+        [sys.executable, str(SCRIPTS / "run_accuracy_benchmark.py"), "--suite", "regression", "--libs", "pdfparser", "--tag", tag],
+        cwd=REPO, capture_output=True, text=True,
+    )
+    path = BENCH / "results" / f"accuracy_results_{tag}.json"
+    ok_run = r.returncode == 0 and path.is_file()
+    failed = []
+    if ok_run:
+        rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+        failed = [x["doc_id"] for x in rows if not x.get("success") and not x.get("skipped")]
+    for f in (BENCH / "results").glob(f"*_{tag}.*"):
+        f.unlink()
+    good = ok_run and set(failed) <= {"12_encrypted_password"}
+    print(f"  {'PASS' if good else 'FAIL'}  regression suite ran" + (f"; failed docs {failed}" if failed else ""))
+    return good
+
+
+def check_freeze() -> bool:
+    """BASE-1 and BASE-2: the baseline freeze exists, comes from clean engine sources and
+    the current scorer, and the owned floors were derived from it."""
+    from metriclib.tables import SCORER_VERSION
+
+    fz = BENCH / "real_track" / "freezes"
+    try:
+        freeze = json.loads((fz / "g4_baseline.json").read_text(encoding="utf-8"))
+        floors = json.loads((fz / "owned_gates_v1.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"  FAIL  freeze or floors missing: {e}")
+        return False
+    checks = {
+        "freeze from clean engine sources": freeze["environment"].get("engine_sources_dirty") is False,
+        "freeze uses the current scorer": freeze.get("scorer_version") == SCORER_VERSION,
+        "freeze has per-doc values": len(freeze.get("documents") or []) >= 18,
+        "floors derived from this freeze": floors.get("source_freeze") == "g4_baseline.json"
+        and floors.get("source_commit") == freeze["environment"].get("commit"),
+    }
+    for name, passed in checks.items():
+        print(f"  {'PASS' if passed else 'FAIL'}  {name}")
+    return all(checks.values())
+
+
 def check_plan_on_main() -> bool:
     return (
         subprocess.run(
@@ -565,6 +611,12 @@ def cmd_exit(args: argparse.Namespace) -> int:
         print(f"--- {check}")
         if check == "dry_run":
             results[check] = check_dry_run(args)
+            continue
+        if check == "regression_suite":
+            results[check] = check_regression_suite()
+            continue
+        if check == "freeze":
+            results[check] = check_freeze()
             continue
         if check == "gold_signoff":
             results[check] = check_gold_signoff()

@@ -81,6 +81,7 @@ GATE_MUTATIONS = [
     ("detection floor not enforced", GATE, "det is not None and det >= det_floor,", "True,"),
     ("missing IoU skipped (CHK-9)", GATE, "iou is not None and iou >= iou_floor,", "iou is None or iou >= iou_floor,"),
     ("doc 42 count not enforced", GATE, "n_pred == nest_n,", "True,"),
+    ("per-doc floor not enforced (CHK-7)", GATE, "        if cell < base - max_drop and f[\"id\"] not in exceptions:\n", "        if False:\n"),
     ("unreadable input treated as empty pass (CHK-9)", GATE,
      '    if not fp or not (fp.get("summary") or {}).get("n_docs"):\n', "    if False:\n"),
     ("gate result ignored", GATE, '    print("  [INFO] ICDAR is not a gate (H8)")\n    return all(results)', '    print("  [INFO] ICDAR is not a gate (H8)")\n    return True'),

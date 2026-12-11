@@ -723,6 +723,12 @@ def main() -> None:
             if res.success:
                 acc = score_extraction(res, gold)
                 row = flat_row(lib, doc_id, gold, res, acc, wall)
+            elif (res.error or "").startswith(("ModuleNotFoundError", "ImportError")):
+                # The library isn't installed: not run, so neither scored nor a crash.
+                acc = {"not_installed": True}
+                row = {**{k: v for k, v in flat_row(lib, doc_id, gold, res, {
+                    "text": {}, "tables": {}, "objects": {}, "overall": {},
+                }, wall).items() if k not in SCORE_FIELDS}, **{k: None for k in SCORE_FIELDS}, "skipped": True}
             else:
                 # Score an empty answer only to learn which scores this gold defines.
                 empty = rb.ExtractResult(library=lib, doc_id=doc_id, success=True, text="", tables=[])
