@@ -27,7 +27,10 @@ from dataclasses import dataclass, asdict, field
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-import psutil
+try:  # memory figures only; scoring and tests don't need it
+    import psutil
+except ImportError:  # pragma: no cover - depends on the environment
+    psutil = None
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "corpus"
@@ -35,11 +38,12 @@ GT_DIR = ROOT / "ground_truth"
 RESULTS = ROOT / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
 
-proc = psutil.Process()
+proc = psutil.Process() if psutil else None
 
 
 def rss_mb() -> float:
-    return proc.memory_info().rss / (1024 * 1024)
+    """Resident memory in MB, or 0.0 when psutil isn't installed."""
+    return proc.memory_info().rss / (1024 * 1024) if proc else 0.0
 
 
 def normalize_text(s: str) -> str:

@@ -1,7 +1,7 @@
 """pdfparser benchmark metric primitives (split from metrics.py)."""
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Optional
 
 from .text import normalize_cell, normalize_numeric_soft
 
@@ -162,6 +162,79 @@ def _align_and_cell_f1(gold: list[list[str]], pred: list[list[str]]) -> dict[str
     }
 
 
+# Why a gold cell was missed (MET-10), from the assessment's classifier
+# (docs/spikes/missed_cell_taxonomy.py). Checked in this order; the first that fits wins.
+MISS_CATEGORIES = (
+    "whitespace_only",      # same text once spaces are removed
+    "glued",                # inside a longer cell in the same slot
+    "wrong_column",         # exactly in another cell of the same row
+    "glued_other_column",   # inside another, longer cell of the same row
+    "split_across_columns", # spread over several cells of the same row
+    "row_shift",            # exactly in the same column of another row
+    "elsewhere",            # somewhere else in the table
+    "absent",               # not in the paired table, or no table was paired
+)
+
+
+def _squash(s: str) -> str:
+    return "".join(s.split())
+
+
+def classify_missed_cells(gold: list[list[str]], pred: Optional[list[list[str]]]) -> dict[str, int]:
+    """Count missed gold cells by cause. `pred` is the paired table, or None."""
+    counts = dict.fromkeys(MISS_CATEGORIES, 0)
+    pred = pred or []
+    pr = len(pred)
+    squashed = [[_squash(c) for c in row] for row in pred]
+    everything = "".join("".join(row) for row in squashed)
+    for i, row in enumerate(gold):
+        for j, gv in enumerate(row):
+            if not gv:
+                continue
+            pv = pred[i][j] if i < pr and j < len(pred[i]) else ""
+            if pv and _cell_match(gv, pv):
+                continue
+            sg, spv = _squash(gv), _squash(pv)
+            same_row = squashed[i] if i < pr else None
+            if spv == sg:
+                counts["whitespace_only"] += 1
+            elif sg in spv:
+                counts["glued"] += 1
+            elif same_row is not None and sg in same_row:
+                counts["wrong_column"] += 1
+            elif same_row is not None and any(sg in c for c in same_row):
+                counts["glued_other_column"] += 1
+            elif same_row is not None and sg in "".join(same_row):
+                counts["split_across_columns"] += 1
+            elif any(j < len(r) and r[j] == sg for r in squashed):
+                counts["row_shift"] += 1
+            elif sg in everything:
+                counts["elsewhere"] += 1
+            else:
+                counts["absent"] += 1
+    return counts
+
+
+def _row_aligned_counts(gold: list[list[str]], pred: list[list[str]]) -> dict[str, int]:
+    """Cell TP/FP/FN after aligning rows by content (MET-11).
+
+    Rows are matched in order, allowing gaps on either side, to maximize matching cells
+    (same column, same text). One inserted or missing row then costs that row only,
+    instead of every row below it. Reported next to the strict metric; never gated.
+    """
+    n, m = len(gold), len(pred)
+
+    def row_tp(a: list[str], b: list[str]) -> int:
+        return sum(1 for x, y in zip(a, b) if x and y and _cell_match(x, y))
+
+    best = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            best[i][j] = max(best[i - 1][j], best[i][j - 1], best[i - 1][j - 1] + row_tp(gold[i - 1], pred[j - 1]))
+    tp = best[n][m]
+    return {"tp": tp, "fp": _nonempty(pred) - tp, "fn": _nonempty(gold) - tp}
+
+
 def _max_weight_assignment(weight: list[list[float]]) -> list[int]:
     """Rows to columns, maximizing the total weight; -1 for a row left unassigned.
 
@@ -219,6 +292,13 @@ def _max_weight_assignment(weight: list[list[float]]) -> list[int]:
                 col_to_row[c] = r
         return col_to_row
     return row_to_col
+
+
+def _prf(tp: int, fp: int, fn: int) -> dict[str, Any]:
+    prec = tp / (tp + fp) if (tp + fp) else 0.0
+    rec = tp / (tp + fn) if (tp + fn) else 0.0
+    f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
+    return {"precision": prec, "recall": rec, "f1": f1, "tp": tp, "fp": fp, "fn": fn}
 
 
 def _unmatched_gold(g: list[list[str]]) -> dict[str, Any]:
@@ -312,9 +392,19 @@ def table_accuracy(pred_tables: list, gold: dict) -> dict[str, Any]:
     elif gold_list:
         p_norm = _pred_tables_normalized(pred_tables)
         pairs = _best_table_assignment(g_norm, p_norm)
-        per_table = [
-            {"gold_index": g_index[gi], "pred_index": pj, **m} for gi, pj, m in pairs
-        ]
+        per_table = []
+        tol_tp = tol_fp = tol_fn = 0
+        for gi, pj, m in pairs:
+            pred_grid = p_norm[pj] if pj >= 0 else None
+            tol = _row_aligned_counts(g_norm[gi], pred_grid) if pred_grid else {"tp": 0, "fp": 0, "fn": _nonempty(g_norm[gi])}
+            tol_tp, tol_fp, tol_fn = tol_tp + tol["tp"], tol_fp + tol["fp"], tol_fn + tol["fn"]
+            per_table.append({
+                "gold_index": g_index[gi],
+                "pred_index": pj,
+                **m,
+                "missed_cells": classify_missed_cells(g_norm[gi], pred_grid),
+                "row_tolerant": tol,
+            })
         # Predicted tables paired with no gold: all their content is FP (MET-2).
         paired = {pj for _, pj, _ in pairs if pj >= 0}
         unmatched_pred = [
@@ -322,6 +412,8 @@ def table_accuracy(pred_tables: list, gold: dict) -> dict[str, Any]:
             for pj, p in enumerate(p_norm)
             if pj not in paired
         ]
+        tol_fp += sum(u["fp"] for u in unmatched_pred)
+        row_tolerant = _prf(tol_tp, tol_fp, tol_fn)
         # micro aggregate
         tp = sum(m["tp"] for *_, m in pairs)
         fp = sum(m["fp"] for *_, m in pairs) + sum(u["fp"] for u in unmatched_pred)
@@ -350,6 +442,8 @@ def table_accuracy(pred_tables: list, gold: dict) -> dict[str, Any]:
             "fp": fp,
             "fn": fn,
             "unmatched_pred_fp": sum(u["fp"] for u in unmatched_pred),
+            "row_tolerant": row_tolerant,
+            "missed_cells": {k: sum(t["missed_cells"][k] for t in per_table) for k in MISS_CATEGORIES},
         }
 
     # content token recall inside cells (legacy)
