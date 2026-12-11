@@ -1,8 +1,8 @@
 {
   "suite": "real_structure",
   "version": 1,
-  "generated_at": "2026-07-19T14:12:31.977799+00:00",
-  "binary": "/Users/gautamkumar/Desktop/pdfParser/target/release/pdfparser",
+  "generated_at": "2026-12-10T16:07:08.088171+00:00",
+  "binary": "target/release/pdfparser",
   "manifest": "benchmark/real_track/manifests/real_structure_v0.json",
   "g1_ready": true,
   "g1_min_docs": 15,
@@ -18,14 +18,14 @@
       "stitch_multipage": false,
       "stitch_note": "real_structure forces stitch_multipage=false via CLI --no-stitch (design K27). Root tables = page-local fragments (--page-tables).",
       "summary": {
-        "n_docs": 23,
-        "n_ok": 23,
+        "n_docs": 18,
+        "n_ok": 18,
         "n_fail": 0,
-        "micro_cell_f1": 0.6559794399726063,
-        "micro_shape_exact_rate": 0.5652173913043478,
-        "micro_det_count_f1": 0.9347826086956522,
-        "micro_det_iou_f1": 0.84375,
-        "micro_score_0_100": 73.08700368586078,
+        "micro_cell_f1": 0.6789606260859801,
+        "micro_shape_exact_rate": 0.7333333333333333,
+        "micro_det_count_f1": 0.8888888888888888,
+        "micro_det_iou_f1": 0.9666666666666667,
+        "micro_score_0_100": 72.63202086953267,
         "note": "soft progressive scores; G1 not claimed"
       },
       "documents": [
@@ -39,7 +39,7 @@
             "multi_page",
             "government_layout"
           ],
-          "elapsed_s": 0.322,
+          "elapsed_s": 0.085,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -88,11 +88,11 @@
             },
             "cell": {
               "skipped": false,
-              "precision": 0.9947089947089947,
-              "recall": 0.7286821705426356,
-              "f1": 0.8411633109619687,
-              "tp": 188,
-              "fp": 1,
+              "precision": 1.0,
+              "recall": 0.7297297297297297,
+              "f1": 0.8437499999999999,
+              "tp": 189,
+              "fp": 0,
               "fn": 70
             },
             "per_table": [
@@ -110,17 +110,17 @@
                 "row_exact": true,
                 "col_exact": true,
                 "shape_exact": true,
-                "cell_precision": 0.9947089947089947,
-                "cell_recall": 0.7286821705426356,
-                "cell_f1": 0.8411633109619687,
-                "cells_matched": 188,
-                "gold_nonzero_cells": 258,
-                "tp": 188,
-                "fp": 1,
+                "cell_precision": 1.0,
+                "cell_recall": 0.7297297297297297,
+                "cell_f1": 0.8437499999999999,
+                "cells_matched": 189,
+                "gold_nonzero_cells": 259,
+                "tp": 189,
+                "fp": 0,
                 "fn": 70
               }
             ],
-            "score_0_100": 93.64653243847874,
+            "score_0_100": 93.75,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -241,7 +241,7 @@
             "irregular_grid",
             "visible_rules"
           ],
-          "elapsed_s": 0.008,
+          "elapsed_s": 0.009,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -291,11 +291,11 @@
             "cell": {
               "skipped": false,
               "precision": 1.0,
-              "recall": 0.8110236220472441,
-              "f1": 0.8956521739130435,
-              "tp": 103,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 127,
               "fp": 0,
-              "fn": 24
+              "fn": 0
             },
             "per_table": [
               {
@@ -313,16 +313,16 @@
                 "col_exact": true,
                 "shape_exact": true,
                 "cell_precision": 1.0,
-                "cell_recall": 0.8110236220472441,
-                "cell_f1": 0.8956521739130435,
-                "cells_matched": 103,
+                "cell_recall": 1.0,
+                "cell_f1": 1.0,
+                "cells_matched": 127,
                 "gold_nonzero_cells": 127,
-                "tp": 103,
+                "tp": 127,
                 "fp": 0,
-                "fn": 24
+                "fn": 0
               }
             ],
-            "score_0_100": 95.82608695652173,
+            "score_0_100": 100.0,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -353,7 +353,7 @@
             "name_address_money",
             "col_merge"
           ],
-          "elapsed_s": 0.05,
+          "elapsed_s": 0.048,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -402,12 +402,12 @@
             },
             "cell": {
               "skipped": false,
-              "precision": 0.8544303797468354,
-              "recall": 0.31990521327014215,
-              "f1": 0.46551724137931033,
-              "tp": 135,
+              "precision": 0.676056338028169,
+              "recall": 0.11374407582938388,
+              "f1": 0.1947261663286004,
+              "tp": 48,
               "fp": 23,
-              "fn": 287
+              "fn": 374
             },
             "per_table": [
               {
@@ -424,17 +424,17 @@
                 "row_exact": true,
                 "col_exact": true,
                 "shape_exact": true,
-                "cell_precision": 0.8544303797468354,
-                "cell_recall": 0.31990521327014215,
-                "cell_f1": 0.46551724137931033,
-                "cells_matched": 135,
+                "cell_precision": 0.676056338028169,
+                "cell_recall": 0.11374407582938388,
+                "cell_f1": 0.1947261663286004,
+                "cells_matched": 48,
                 "gold_nonzero_cells": 422,
-                "tp": 135,
+                "tp": 48,
                 "fp": 23,
-                "fn": 287
+                "fn": 374
               }
             ],
-            "score_0_100": 78.62068965517241,
+            "score_0_100": 67.78904665314401,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -538,11 +538,11 @@
             "cell": {
               "skipped": false,
               "precision": 1.0,
-              "recall": 0.5581395348837209,
-              "f1": 0.7164179104477612,
-              "tp": 24,
+              "recall": 0.5813953488372093,
+              "f1": 0.7352941176470588,
+              "tp": 25,
               "fp": 0,
-              "fn": 19
+              "fn": 18
             },
             "per_table": [
               {
@@ -560,16 +560,16 @@
                 "col_exact": true,
                 "shape_exact": true,
                 "cell_precision": 1.0,
-                "cell_recall": 0.5581395348837209,
-                "cell_f1": 0.7164179104477612,
-                "cells_matched": 24,
+                "cell_recall": 0.5813953488372093,
+                "cell_f1": 0.7352941176470588,
+                "cells_matched": 25,
                 "gold_nonzero_cells": 43,
-                "tp": 24,
+                "tp": 25,
                 "fp": 0,
-                "fn": 19
+                "fn": 18
               }
             ],
-            "score_0_100": 88.65671641791045,
+            "score_0_100": 89.41176470588235,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -599,7 +599,7 @@
             "multi_table",
             "government_health"
           ],
-          "elapsed_s": 0.007,
+          "elapsed_s": 0.006,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -745,7 +745,7 @@
             "financial_columns",
             "continued_table"
           ],
-          "elapsed_s": 0.007,
+          "elapsed_s": 0.006,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -794,19 +794,19 @@
             },
             "cell": {
               "skipped": false,
-              "precision": 0.9734848484848485,
-              "recall": 0.6890080428954424,
-              "f1": 0.8069073783359497,
-              "tp": 257,
-              "fp": 7,
-              "fn": 116
+              "precision": 1.0,
+              "recall": 0.20170454545454544,
+              "f1": 0.33569739952718675,
+              "tp": 71,
+              "fp": 0,
+              "fn": 281
             },
             "per_table": [
               {
                 "gold_index": 0,
                 "pred_index": 0,
                 "gold_shape": [
-                  36,
+                  32,
                   11
                 ],
                 "pred_shape": [
@@ -816,17 +816,17 @@
                 "row_exact": false,
                 "col_exact": false,
                 "shape_exact": false,
-                "cell_precision": 0.9734848484848485,
-                "cell_recall": 0.6890080428954424,
-                "cell_f1": 0.8069073783359497,
-                "cells_matched": 257,
-                "gold_nonzero_cells": 373,
-                "tp": 257,
-                "fp": 7,
-                "fn": 116
+                "cell_precision": 1.0,
+                "cell_recall": 0.20170454545454544,
+                "cell_f1": 0.33569739952718675,
+                "cells_matched": 71,
+                "gold_nonzero_cells": 352,
+                "tp": 71,
+                "fp": 0,
+                "fn": 281
               }
             ],
-            "score_0_100": 67.276295133438,
+            "score_0_100": 48.42789598108747,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -857,7 +857,7 @@
             "multi_line_headers",
             "dense_columns"
           ],
-          "elapsed_s": 0.026,
+          "elapsed_s": 0.023,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -876,50 +876,69 @@
               "within_tolerance": true,
               "tolerance": 0
             },
-            "detection_iou": null,
+            "detection_iou": {
+              "skipped": false,
+              "match_mode": "iou",
+              "expected": 1,
+              "predicted": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "pairs": [
+                {
+                  "pred_i": 0,
+                  "gold_i": 0,
+                  "iou": 0.9175769276919531
+                }
+              ],
+              "iou_thresh": 0.5
+            },
             "structure": {
               "skipped": false,
-              "row_accuracy": 0.0,
+              "row_accuracy": 1.0,
               "col_accuracy": 1.0,
-              "shape_exact_rate": 0.0,
+              "shape_exact_rate": 1.0,
               "n_gold_tables": 1,
               "n_pred_tables": 1
             },
             "cell": {
               "skipped": false,
-              "precision": 0.9990272373540856,
-              "recall": 0.7005457025920873,
-              "f1": 0.8235765838011228,
-              "tp": 1027,
+              "precision": 0.9989733059548255,
+              "recall": 0.7365632096896291,
+              "f1": 0.847930283224401,
+              "tp": 973,
               "fp": 1,
-              "fn": 439
+              "fn": 348
             },
             "per_table": [
               {
                 "gold_index": 0,
                 "pred_index": 0,
                 "gold_shape": [
-                  59,
+                  58,
                   25
                 ],
                 "pred_shape": [
                   58,
                   25
                 ],
-                "row_exact": false,
+                "row_exact": true,
                 "col_exact": true,
-                "shape_exact": false,
-                "cell_precision": 0.9990272373540856,
-                "cell_recall": 0.7005457025920873,
-                "cell_f1": 0.8235765838011228,
-                "cells_matched": 1027,
-                "gold_nonzero_cells": 1466,
-                "tp": 1027,
+                "shape_exact": true,
+                "cell_precision": 0.9989733059548255,
+                "cell_recall": 0.7365632096896291,
+                "cell_f1": 0.847930283224401,
+                "cells_matched": 973,
+                "gold_nonzero_cells": 1321,
+                "tp": 973,
                 "fp": 1,
-                "fn": 439
+                "fn": 348
               }
             ],
-            "score_0_100": 67.9430633520449,
+            "score_0_100": 93.91721132897604,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -950,7 +969,7 @@
             "col_collapse",
             "multi_level_header"
           ],
-          "elapsed_s": 0.015,
+          "elapsed_s": 0.016,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -969,73 +988,92 @@
               "within_tolerance": true,
               "tolerance": 0
             },
-            "detection_iou": null,
+            "detection_iou": {
+              "skipped": false,
+              "match_mode": "iou",
+              "expected": 2,
+              "predicted": 2,
+              "tp": 1,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "pairs": [
+                {
+                  "pred_i": 1,
+                  "gold_i": 1,
+                  "iou": 0.9056932365333484
+                }
+              ],
+              "iou_thresh": 0.5
+            },
             "structure": {
               "skipped": false,
-              "row_accuracy": 0.5,
-              "col_accuracy": 0.5,
+              "row_accuracy": 0.0,
+              "col_accuracy": 0.0,
               "shape_exact_rate": 0.0,
               "n_gold_tables": 2,
               "n_pred_tables": 2
             },
             "cell": {
               "skipped": false,
-              "precision": 0.9942857142857143,
-              "recall": 0.327683615819209,
-              "f1": 0.49291784702549574,
-              "tp": 174,
-              "fp": 1,
-              "fn": 357
+              "precision": 0.2,
+              "recall": 0.0018832391713747645,
+              "f1": 0.0037313432835820895,
+              "tp": 1,
+              "fp": 4,
+              "fn": 530
             },
             "per_table": [
               {
                 "gold_index": 0,
-                "pred_index": 0,
+                "pred_index": 1,
                 "gold_shape": [
                   34,
                   10
-                ],
-                "pred_shape": [
-                  34,
-                  2
-                ],
-                "row_exact": true,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.5,
-                "cell_recall": 0.003003003003003003,
-                "cell_f1": 0.0059701492537313425,
-                "cells_matched": 1,
-                "gold_nonzero_cells": 333,
-                "tp": 1,
-                "fp": 1,
-                "fn": 332
-              },
-              {
-                "gold_index": 1,
-                "pred_index": 1,
-                "gold_shape": [
-                  33,
-                  6
                 ],
                 "pred_shape": [
                   31,
                   6
                 ],
                 "row_exact": false,
-                "col_exact": true,
+                "col_exact": false,
                 "shape_exact": false,
-                "cell_precision": 1.0,
-                "cell_recall": 0.8737373737373737,
-                "cell_f1": 0.9326145552560646,
-                "cells_matched": 173,
+                "cell_precision": 0.2,
+                "cell_recall": 0.003003003003003003,
+                "cell_f1": 0.00591715976331361,
+                "cells_matched": 1,
+                "gold_nonzero_cells": 333,
+                "tp": 1,
+                "fp": 4,
+                "fn": 332
+              },
+              {
+                "gold_index": 1,
+                "pred_index": 0,
+                "gold_shape": [
+                  33,
+                  6
+                ],
+                "pred_shape": [
+                  34,
+                  2
+                ],
+                "row_exact": false,
+                "col_exact": false,
+                "shape_exact": false,
+                "cell_precision": 0.0,
+                "cell_recall": 0.0,
+                "cell_f1": 0.0,
+                "cells_matched": 0,
                 "gold_nonzero_cells": 198,
-                "tp": 173,
+                "tp": 0,
                 "fp": 0,
-                "fn": 25
+                "fn": 198
               }
             ],
-            "score_0_100": 54.71671388101983,
+            "score_0_100": 35.149253731343286,
             "n_pred": 2,
             "n_exp": 2,
             "page_filter": {
@@ -1121,11 +1159,11 @@
             "cell": {
               "skipped": false,
               "precision": 1.0,
-              "recall": 0.9898477157360406,
-              "f1": 0.9948979591836734,
-              "tp": 390,
+              "recall": 0.9847715736040609,
+              "f1": 0.9923273657289001,
+              "tp": 388,
               "fp": 0,
-              "fn": 4
+              "fn": 6
             },
             "per_table": [
               {
@@ -1143,16 +1181,16 @@
                 "col_exact": true,
                 "shape_exact": true,
                 "cell_precision": 1.0,
-                "cell_recall": 0.9898477157360406,
-                "cell_f1": 0.9948979591836734,
-                "cells_matched": 390,
+                "cell_recall": 0.9847715736040609,
+                "cell_f1": 0.9923273657289001,
+                "cells_matched": 388,
                 "gold_nonzero_cells": 394,
-                "tp": 390,
+                "tp": 388,
                 "fp": 0,
-                "fn": 4
+                "fn": 6
               }
             ],
-            "score_0_100": 99.79591836734694,
+            "score_0_100": 99.69309462915601,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -1183,7 +1221,7 @@
             "government_layout",
             "wide_tables"
           ],
-          "elapsed_s": 1.162,
+          "elapsed_s": 0.739,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -1202,7 +1240,26 @@
               "within_tolerance": true,
               "tolerance": 0
             },
-            "detection_iou": null,
+            "detection_iou": {
+              "skipped": false,
+              "match_mode": "iou",
+              "expected": 1,
+              "predicted": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "pairs": [
+                {
+                  "pred_i": 0,
+                  "gold_i": 0,
+                  "iou": 0.9826210263489034
+                }
+              ],
+              "iou_thresh": 0.5
+            },
             "structure": {
               "skipped": false,
               "row_accuracy": 1.0,
@@ -2315,7 +2372,7 @@
             "government_layout",
             "col_collapse"
           ],
-          "elapsed_s": 0.627,
+          "elapsed_s": 0.59,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -2334,7 +2391,26 @@
               "within_tolerance": true,
               "tolerance": 0
             },
-            "detection_iou": null,
+            "detection_iou": {
+              "skipped": false,
+              "match_mode": "iou",
+              "expected": 1,
+              "predicted": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "pairs": [
+                {
+                  "pred_i": 0,
+                  "gold_i": 0,
+                  "iou": 0.9466126238597681
+                }
+              ],
+              "iou_thresh": 0.5
+            },
             "structure": {
               "skipped": false,
               "row_accuracy": 0.0,
@@ -2345,12 +2421,12 @@
             },
             "cell": {
               "skipped": false,
-              "precision": 0.2,
-              "recall": 0.001037344398340249,
-              "f1": 0.002063983488132095,
-              "tp": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
               "fp": 4,
-              "fn": 963
+              "fn": 964
             },
             "per_table": [
               {
@@ -2367,17 +2443,17 @@
                 "row_exact": false,
                 "col_exact": false,
                 "shape_exact": false,
-                "cell_precision": 0.2,
-                "cell_recall": 0.001037344398340249,
-                "cell_f1": 0.002063983488132095,
-                "cells_matched": 1,
+                "cell_precision": 0.0,
+                "cell_recall": 0.0,
+                "cell_f1": 0.0,
+                "cells_matched": 0,
                 "gold_nonzero_cells": 964,
-                "tp": 1,
+                "tp": 0,
                 "fp": 4,
-                "fn": 963
+                "fn": 964
               }
             ],
-            "score_0_100": 35.08255933952528,
+            "score_0_100": 35.0,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -2542,7 +2618,31 @@
               "within_tolerance": true,
               "tolerance": 0
             },
-            "detection_iou": null,
+            "detection_iou": {
+              "skipped": false,
+              "match_mode": "iou",
+              "expected": 2,
+              "predicted": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "pairs": [
+                {
+                  "pred_i": 0,
+                  "gold_i": 0,
+                  "iou": 0.9999790363336664
+                },
+                {
+                  "pred_i": 1,
+                  "gold_i": 1,
+                  "iou": 0.9999177921228285
+                }
+              ],
+              "iou_thresh": 0.5
+            },
             "structure": {
               "skipped": false,
               "row_accuracy": 1.0,
@@ -2695,12 +2795,12 @@
             },
             "cell": {
               "skipped": false,
-              "precision": 0.9894736842105263,
-              "recall": 1.0,
-              "f1": 0.9947089947089947,
-              "tp": 94,
+              "precision": 0.9893617021276596,
+              "recall": 0.9893617021276596,
+              "f1": 0.9893617021276596,
+              "tp": 93,
               "fp": 1,
-              "fn": 0
+              "fn": 1
             },
             "per_table": [
               {
@@ -2717,17 +2817,17 @@
                 "row_exact": true,
                 "col_exact": true,
                 "shape_exact": true,
-                "cell_precision": 0.9894736842105263,
-                "cell_recall": 1.0,
-                "cell_f1": 0.9947089947089947,
-                "cells_matched": 94,
+                "cell_precision": 0.9893617021276596,
+                "cell_recall": 0.9893617021276596,
+                "cell_f1": 0.9893617021276596,
+                "cells_matched": 93,
                 "gold_nonzero_cells": 94,
-                "tp": 94,
+                "tp": 93,
                 "fp": 1,
-                "fn": 0
+                "fn": 1
               }
             ],
-            "score_0_100": 99.78835978835978,
+            "score_0_100": 99.57446808510639,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -2759,7 +2859,7 @@
             "section_headers",
             "numeric_grid"
           ],
-          "elapsed_s": 0.007,
+          "elapsed_s": 0.006,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -2814,11 +2914,11 @@
             "cell": {
               "skipped": false,
               "precision": 1.0,
-              "recall": 0.5461538461538461,
-              "f1": 0.7064676616915423,
-              "tp": 71,
+              "recall": 0.3,
+              "f1": 0.4615384615384615,
+              "tp": 39,
               "fp": 0,
-              "fn": 59
+              "fn": 91
             },
             "per_table": [
               {
@@ -2836,13 +2936,13 @@
                 "col_exact": true,
                 "shape_exact": true,
                 "cell_precision": 1.0,
-                "cell_recall": 0.4864864864864865,
-                "cell_f1": 0.6545454545454547,
-                "cells_matched": 54,
+                "cell_recall": 0.21621621621621623,
+                "cell_f1": 0.35555555555555557,
+                "cells_matched": 24,
                 "gold_nonzero_cells": 111,
-                "tp": 54,
+                "tp": 24,
                 "fp": 0,
-                "fn": 57
+                "fn": 87
               },
               {
                 "gold_index": 1,
@@ -2859,16 +2959,16 @@
                 "col_exact": true,
                 "shape_exact": true,
                 "cell_precision": 1.0,
-                "cell_recall": 0.8947368421052632,
-                "cell_f1": 0.9444444444444444,
-                "cells_matched": 17,
+                "cell_recall": 0.7894736842105263,
+                "cell_f1": 0.8823529411764706,
+                "cells_matched": 15,
                 "gold_nonzero_cells": 19,
-                "tp": 17,
+                "tp": 15,
                 "fp": 0,
-                "fn": 2
+                "fn": 4
               }
             ],
-            "score_0_100": 88.2587064676617,
+            "score_0_100": 78.46153846153847,
             "n_pred": 2,
             "n_exp": 2,
             "page_filter": {
@@ -2906,7 +3006,7 @@
             "dense_rows",
             "borderless_like"
           ],
-          "elapsed_s": 0.509,
+          "elapsed_s": 0.459,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -2925,7 +3025,26 @@
               "within_tolerance": true,
               "tolerance": 0
             },
-            "detection_iou": null,
+            "detection_iou": {
+              "skipped": false,
+              "match_mode": "iou",
+              "expected": 1,
+              "predicted": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "pairs": [
+                {
+                  "pred_i": 0,
+                  "gold_i": 0,
+                  "iou": 0.9722133779353129
+                }
+              ],
+              "iou_thresh": 0.5
+            },
             "structure": {
               "skipped": false,
               "row_accuracy": 1.0,
@@ -2936,12 +3055,12 @@
             },
             "cell": {
               "skipped": false,
-              "precision": 0.9971509971509972,
-              "recall": 0.8951406649616368,
-              "f1": 0.9433962264150944,
-              "tp": 350,
+              "precision": 0.996969696969697,
+              "recall": 0.8414322250639387,
+              "f1": 0.912621359223301,
+              "tp": 329,
               "fp": 1,
-              "fn": 41
+              "fn": 62
             },
             "per_table": [
               {
@@ -2958,17 +3077,17 @@
                 "row_exact": true,
                 "col_exact": true,
                 "shape_exact": true,
-                "cell_precision": 0.9971509971509972,
-                "cell_recall": 0.8951406649616368,
-                "cell_f1": 0.9433962264150944,
-                "cells_matched": 350,
+                "cell_precision": 0.996969696969697,
+                "cell_recall": 0.8414322250639387,
+                "cell_f1": 0.912621359223301,
+                "cells_matched": 329,
                 "gold_nonzero_cells": 391,
-                "tp": 350,
+                "tp": 329,
                 "fp": 1,
-                "fn": 41
+                "fn": 62
               }
             ],
-            "score_0_100": 97.73584905660377,
+            "score_0_100": 96.50485436893203,
             "n_pred": 1,
             "n_exp": 1,
             "page_filter": {
@@ -2996,79 +3115,44 @@
           "struggle": true,
           "failure_classes": [
             "phase2_expand",
-            "compete_real"
+            "compete_real",
+            "title_page_not_table"
           ],
-          "elapsed_s": 50.5,
+          "elapsed_s": 46.646,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
           "metrics": {
             "detection_count": {
               "skipped": false,
-              "expected": 1,
+              "expected": 0,
               "predicted": 0,
               "tp": 0,
               "fp": 0,
-              "fn": 1,
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "exact": false,
-              "within_tolerance": false,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact": true,
+              "within_tolerance": true,
               "tolerance": 0
             },
             "detection_iou": null,
             "structure": {
-              "skipped": false,
-              "row_accuracy": 0.0,
-              "col_accuracy": 0.0,
-              "shape_exact_rate": 0.0,
-              "n_gold_tables": 1,
-              "n_pred_tables": 0
+              "skipped": true
             },
             "cell": {
-              "skipped": false,
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "tp": 0,
-              "fp": 0,
-              "fn": 5
+              "skipped": true
             },
-            "per_table": [
-              {
-                "gold_index": 0,
-                "pred_index": -1,
-                "gold_shape": [
-                  5,
-                  1
-                ],
-                "pred_shape": [
-                  0,
-                  0
-                ],
-                "row_exact": false,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.0,
-                "cell_recall": 0.0,
-                "cell_f1": 0.0,
-                "cells_matched": 0,
-                "gold_nonzero_cells": 5,
-                "tp": 0,
-                "fp": 0,
-                "fn": 5,
-                "unmatched_gold": true
-              }
-            ],
-            "score_0_100": 0.0,
+            "per_table": [],
+            "score_0_100": 100.0,
             "n_pred": 0,
-            "n_exp": 1,
+            "n_exp": 0,
             "page_filter": {
               "gold_pages": [
                 0
               ],
-              "n_pred_all_pages": 99,
+              "n_pred_all_pages": 98,
               "n_pred_gold_pages": 0,
               "filtered": true
             }
@@ -3139,12 +3223,6 @@
               "method": "stream",
               "rows": 6,
               "cols": 5
-            },
-            {
-              "page": 26,
-              "method": "stream",
-              "rows": 4,
-              "cols": 4
             },
             {
               "page": 26,
@@ -3679,84 +3757,36 @@
             "phase2_expand",
             "compete_real"
           ],
-          "elapsed_s": 1.379,
+          "elapsed_s": 1.282,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
           "metrics": {
             "detection_count": {
               "skipped": false,
-              "expected": 1,
-              "predicted": 1,
-              "tp": 1,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "exact": true,
-              "within_tolerance": true,
-              "tolerance": 0
-            },
-            "detection_iou": {
-              "skipped": false,
-              "match_mode": "iou",
-              "expected": 1,
+              "expected": 0,
               "predicted": 1,
               "tp": 0,
               "fp": 1,
-              "fn": 1,
+              "fn": 0,
               "precision": 0.0,
-              "recall": 0.0,
+              "recall": 1.0,
               "f1": 0.0,
-              "pairs": [],
-              "iou_thresh": 0.5
+              "exact": false,
+              "within_tolerance": false,
+              "tolerance": 0
             },
+            "detection_iou": null,
             "structure": {
-              "skipped": false,
-              "row_accuracy": 0.0,
-              "col_accuracy": 0.0,
-              "shape_exact_rate": 0.0,
-              "n_gold_tables": 1,
-              "n_pred_tables": 1
+              "skipped": true
             },
             "cell": {
-              "skipped": false,
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "tp": 0,
-              "fp": 3,
-              "fn": 61
+              "skipped": true
             },
-            "per_table": [
-              {
-                "gold_index": 0,
-                "pred_index": 0,
-                "gold_shape": [
-                  47,
-                  2
-                ],
-                "pred_shape": [
-                  4,
-                  5
-                ],
-                "row_exact": false,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.0,
-                "cell_recall": 0.0,
-                "cell_f1": 0.0,
-                "cells_matched": 0,
-                "gold_nonzero_cells": 61,
-                "tp": 0,
-                "fp": 3,
-                "fn": 61
-              }
-            ],
-            "score_0_100": 35.0,
+            "per_table": [],
+            "score_0_100": 0.0,
             "n_pred": 1,
-            "n_exp": 1,
+            "n_exp": 0,
             "page_filter": {
               "gold_pages": [
                 0
@@ -3802,132 +3832,36 @@
             "phase2_expand",
             "compete_real"
           ],
-          "elapsed_s": 2.495,
+          "elapsed_s": 2.32,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
           "metrics": {
             "detection_count": {
               "skipped": false,
-              "expected": 3,
+              "expected": 0,
               "predicted": 1,
-              "tp": 1,
-              "fp": 0,
-              "fn": 2,
-              "precision": 1.0,
-              "recall": 0.3333333333333333,
-              "f1": 0.5,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 1.0,
+              "f1": 0.0,
               "exact": false,
               "within_tolerance": false,
               "tolerance": 0
             },
-            "detection_iou": {
-              "skipped": false,
-              "match_mode": "iou",
-              "expected": 3,
-              "predicted": 1,
-              "tp": 0,
-              "fp": 1,
-              "fn": 3,
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "pairs": [],
-              "iou_thresh": 0.5
-            },
+            "detection_iou": null,
             "structure": {
-              "skipped": false,
-              "row_accuracy": 0.0,
-              "col_accuracy": 0.0,
-              "shape_exact_rate": 0.0,
-              "n_gold_tables": 3,
-              "n_pred_tables": 1
+              "skipped": true
             },
             "cell": {
-              "skipped": false,
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "tp": 0,
-              "fp": 2,
-              "fn": 31
+              "skipped": true
             },
-            "per_table": [
-              {
-                "gold_index": 0,
-                "pred_index": 0,
-                "gold_shape": [
-                  6,
-                  2
-                ],
-                "pred_shape": [
-                  4,
-                  4
-                ],
-                "row_exact": false,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.0,
-                "cell_recall": 0.0,
-                "cell_f1": 0.0,
-                "cells_matched": 0,
-                "gold_nonzero_cells": 8,
-                "tp": 0,
-                "fp": 2,
-                "fn": 8
-              },
-              {
-                "gold_index": 1,
-                "pred_index": -1,
-                "gold_shape": [
-                  8,
-                  2
-                ],
-                "pred_shape": [
-                  0,
-                  0
-                ],
-                "row_exact": false,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.0,
-                "cell_recall": 0.0,
-                "cell_f1": 0.0,
-                "cells_matched": 0,
-                "gold_nonzero_cells": 9,
-                "tp": 0,
-                "fp": 0,
-                "fn": 9,
-                "unmatched_gold": true
-              },
-              {
-                "gold_index": 2,
-                "pred_index": -1,
-                "gold_shape": [
-                  12,
-                  2
-                ],
-                "pred_shape": [
-                  0,
-                  0
-                ],
-                "row_exact": false,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.0,
-                "cell_recall": 0.0,
-                "cell_f1": 0.0,
-                "cells_matched": 0,
-                "gold_nonzero_cells": 14,
-                "tp": 0,
-                "fp": 0,
-                "fn": 14,
-                "unmatched_gold": true
-              }
-            ],
-            "score_0_100": 17.5,
+            "per_table": [],
+            "score_0_100": 0.0,
             "n_pred": 1,
-            "n_exp": 3,
+            "n_exp": 0,
             "page_filter": {
               "gold_pages": [
                 0
@@ -3963,642 +3897,20 @@
               "cols": 4
             }
           ]
-        },
-        {
-          "id": "R016_tabula_12s0324",
-          "pdf": "benchmark/corpus/compete_real/R016_tabula_12s0324.pdf",
-          "gold": "gold/R016_tabula_12s0324.json",
-          "struggle": true,
-          "failure_classes": [
-            "phase2_expand",
-            "compete_real"
-          ],
-          "elapsed_s": 0.016,
-          "cli_preset": "Auto",
-          "cli_stitch_multipage": false,
-          "status": "ok",
-          "metrics": {
-            "detection_count": {
-              "skipped": false,
-              "expected": 2,
-              "predicted": 2,
-              "tp": 2,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "exact": true,
-              "within_tolerance": true,
-              "tolerance": 0
-            },
-            "detection_iou": {
-              "skipped": false,
-              "match_mode": "iou",
-              "expected": 2,
-              "predicted": 2,
-              "tp": 1,
-              "fp": 1,
-              "fn": 1,
-              "precision": 0.5,
-              "recall": 0.5,
-              "f1": 0.5,
-              "pairs": [
-                {
-                  "pred_i": 1,
-                  "gold_i": 1,
-                  "iou": 0.909608275960153
-                }
-              ],
-              "iou_thresh": 0.5
-            },
-            "structure": {
-              "skipped": false,
-              "row_accuracy": 0.0,
-              "col_accuracy": 0.0,
-              "shape_exact_rate": 0.0,
-              "n_gold_tables": 2,
-              "n_pred_tables": 2
-            },
-            "cell": {
-              "skipped": false,
-              "precision": 0.6666666666666666,
-              "recall": 0.11764705882352941,
-              "f1": 0.2,
-              "tp": 2,
-              "fp": 1,
-              "fn": 15
-            },
-            "per_table": [
-              {
-                "gold_index": 0,
-                "pred_index": 1,
-                "gold_shape": [
-                  3,
-                  4
-                ],
-                "pred_shape": [
-                  31,
-                  6
-                ],
-                "row_exact": false,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.6666666666666666,
-                "cell_recall": 0.18181818181818182,
-                "cell_f1": 0.28571428571428575,
-                "cells_matched": 2,
-                "gold_nonzero_cells": 11,
-                "tp": 2,
-                "fp": 1,
-                "fn": 9
-              },
-              {
-                "gold_index": 1,
-                "pred_index": 0,
-                "gold_shape": [
-                  2,
-                  3
-                ],
-                "pred_shape": [
-                  34,
-                  2
-                ],
-                "row_exact": false,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.0,
-                "cell_recall": 0.0,
-                "cell_f1": 0.0,
-                "cells_matched": 0,
-                "gold_nonzero_cells": 6,
-                "tp": 0,
-                "fp": 0,
-                "fn": 6
-              }
-            ],
-            "score_0_100": 43.0,
-            "n_pred": 2,
-            "n_exp": 2,
-            "page_filter": {
-              "gold_pages": [
-                0
-              ],
-              "n_pred_all_pages": 2,
-              "n_pred_gold_pages": 2,
-              "filtered": false
-            }
-          },
-          "method_mix": [
-            {
-              "page": 0,
-              "method": "lattice",
-              "rows": 34,
-              "cols": 2
-            },
-            {
-              "page": 0,
-              "method": "stream",
-              "rows": 31,
-              "cols": 6
-            }
-          ]
-        },
-        {
-          "id": "R017_tabula_argentina",
-          "pdf": "benchmark/corpus/compete_real/R017_tabula_argentina.pdf",
-          "gold": "gold/R017_tabula_argentina.json",
-          "struggle": true,
-          "failure_classes": [
-            "phase2_expand",
-            "compete_real"
-          ],
-          "elapsed_s": 0.008,
-          "cli_preset": "Auto",
-          "cli_stitch_multipage": false,
-          "status": "ok",
-          "metrics": {
-            "detection_count": {
-              "skipped": false,
-              "expected": 1,
-              "predicted": 1,
-              "tp": 1,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "exact": true,
-              "within_tolerance": true,
-              "tolerance": 0
-            },
-            "detection_iou": {
-              "skipped": false,
-              "match_mode": "iou",
-              "expected": 1,
-              "predicted": 1,
-              "tp": 1,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "pairs": [
-                {
-                  "pred_i": 0,
-                  "gold_i": 0,
-                  "iou": 0.9966936954177747
-                }
-              ],
-              "iou_thresh": 0.5
-            },
-            "structure": {
-              "skipped": false,
-              "row_accuracy": 1.0,
-              "col_accuracy": 1.0,
-              "shape_exact_rate": 1.0,
-              "n_gold_tables": 1,
-              "n_pred_tables": 1
-            },
-            "cell": {
-              "skipped": false,
-              "precision": 1.0,
-              "recall": 0.8110236220472441,
-              "f1": 0.8956521739130435,
-              "tp": 103,
-              "fp": 0,
-              "fn": 24
-            },
-            "per_table": [
-              {
-                "gold_index": 0,
-                "pred_index": 0,
-                "gold_shape": [
-                  32,
-                  4
-                ],
-                "pred_shape": [
-                  32,
-                  4
-                ],
-                "row_exact": true,
-                "col_exact": true,
-                "shape_exact": true,
-                "cell_precision": 1.0,
-                "cell_recall": 0.8110236220472441,
-                "cell_f1": 0.8956521739130435,
-                "cells_matched": 103,
-                "gold_nonzero_cells": 127,
-                "tp": 103,
-                "fp": 0,
-                "fn": 24
-              }
-            ],
-            "score_0_100": 95.82608695652173,
-            "n_pred": 1,
-            "n_exp": 1,
-            "page_filter": {
-              "gold_pages": [
-                0
-              ],
-              "n_pred_all_pages": 1,
-              "n_pred_gold_pages": 1,
-              "filtered": false
-            }
-          },
-          "method_mix": [
-            {
-              "page": 0,
-              "method": "lattice",
-              "rows": 32,
-              "cols": 4
-            }
-          ]
-        },
-        {
-          "id": "R019_camelot_foo",
-          "pdf": "benchmark/corpus/compete_real/R019_camelot_foo.pdf",
-          "gold": "gold/R019_camelot_foo.json",
-          "struggle": true,
-          "failure_classes": [
-            "phase2_expand",
-            "compete_real"
-          ],
-          "elapsed_s": 0.007,
-          "cli_preset": "Auto",
-          "cli_stitch_multipage": false,
-          "status": "ok",
-          "metrics": {
-            "detection_count": {
-              "skipped": false,
-              "expected": 1,
-              "predicted": 1,
-              "tp": 1,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "exact": true,
-              "within_tolerance": true,
-              "tolerance": 0
-            },
-            "detection_iou": {
-              "skipped": false,
-              "match_mode": "iou",
-              "expected": 1,
-              "predicted": 1,
-              "tp": 1,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "pairs": [
-                {
-                  "pred_i": 0,
-                  "gold_i": 0,
-                  "iou": 0.989037068836021
-                }
-              ],
-              "iou_thresh": 0.5
-            },
-            "structure": {
-              "skipped": false,
-              "row_accuracy": 1.0,
-              "col_accuracy": 1.0,
-              "shape_exact_rate": 1.0,
-              "n_gold_tables": 1,
-              "n_pred_tables": 1
-            },
-            "cell": {
-              "skipped": false,
-              "precision": 1.0,
-              "recall": 0.5581395348837209,
-              "f1": 0.7164179104477612,
-              "tp": 24,
-              "fp": 0,
-              "fn": 19
-            },
-            "per_table": [
-              {
-                "gold_index": 0,
-                "pred_index": 0,
-                "gold_shape": [
-                  7,
-                  7
-                ],
-                "pred_shape": [
-                  7,
-                  7
-                ],
-                "row_exact": true,
-                "col_exact": true,
-                "shape_exact": true,
-                "cell_precision": 1.0,
-                "cell_recall": 0.5581395348837209,
-                "cell_f1": 0.7164179104477612,
-                "cells_matched": 24,
-                "gold_nonzero_cells": 43,
-                "tp": 24,
-                "fp": 0,
-                "fn": 19
-              }
-            ],
-            "score_0_100": 88.65671641791045,
-            "n_pred": 1,
-            "n_exp": 1,
-            "page_filter": {
-              "gold_pages": [
-                0
-              ],
-              "n_pred_all_pages": 1,
-              "n_pred_gold_pages": 1,
-              "filtered": false
-            }
-          },
-          "method_mix": [
-            {
-              "page": 0,
-              "method": "lattice",
-              "rows": 7,
-              "cols": 7
-            }
-          ]
-        },
-        {
-          "id": "R021_camelot_left_twocol",
-          "pdf": "benchmark/corpus/compete_real/R021_camelot_left_twocol.pdf",
-          "gold": "gold/R021_camelot_left_twocol.json",
-          "struggle": true,
-          "failure_classes": [
-            "multi_table",
-            "side_by_side",
-            "ruled",
-            "phase3_topology"
-          ],
-          "elapsed_s": 0.007,
-          "cli_preset": "Auto",
-          "cli_stitch_multipage": false,
-          "status": "ok",
-          "metrics": {
-            "detection_count": {
-              "skipped": false,
-              "expected": 2,
-              "predicted": 2,
-              "tp": 2,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "exact": true,
-              "within_tolerance": true,
-              "tolerance": 0
-            },
-            "detection_iou": {
-              "skipped": false,
-              "match_mode": "iou",
-              "expected": 2,
-              "predicted": 2,
-              "tp": 2,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "pairs": [
-                {
-                  "pred_i": 1,
-                  "gold_i": 1,
-                  "iou": 0.9964719393465131
-                },
-                {
-                  "pred_i": 0,
-                  "gold_i": 0,
-                  "iou": 0.994283840176876
-                }
-              ],
-              "iou_thresh": 0.5
-            },
-            "structure": {
-              "skipped": false,
-              "row_accuracy": 1.0,
-              "col_accuracy": 1.0,
-              "shape_exact_rate": 1.0,
-              "n_gold_tables": 2,
-              "n_pred_tables": 2
-            },
-            "cell": {
-              "skipped": false,
-              "precision": 1.0,
-              "recall": 0.847457627118644,
-              "f1": 0.9174311926605504,
-              "tp": 50,
-              "fp": 0,
-              "fn": 9
-            },
-            "per_table": [
-              {
-                "gold_index": 0,
-                "pred_index": 0,
-                "gold_shape": [
-                  3,
-                  10
-                ],
-                "pred_shape": [
-                  3,
-                  10
-                ],
-                "row_exact": true,
-                "col_exact": true,
-                "shape_exact": true,
-                "cell_precision": 1.0,
-                "cell_recall": 0.9230769230769231,
-                "cell_f1": 0.9600000000000001,
-                "cells_matched": 24,
-                "gold_nonzero_cells": 26,
-                "tp": 24,
-                "fp": 0,
-                "fn": 2
-              },
-              {
-                "gold_index": 1,
-                "pred_index": 1,
-                "gold_shape": [
-                  5,
-                  9
-                ],
-                "pred_shape": [
-                  5,
-                  9
-                ],
-                "row_exact": true,
-                "col_exact": true,
-                "shape_exact": true,
-                "cell_precision": 1.0,
-                "cell_recall": 0.7878787878787878,
-                "cell_f1": 0.8813559322033898,
-                "cells_matched": 26,
-                "gold_nonzero_cells": 33,
-                "tp": 26,
-                "fp": 0,
-                "fn": 7
-              }
-            ],
-            "score_0_100": 96.69724770642202,
-            "n_pred": 2,
-            "n_exp": 2,
-            "page_filter": {
-              "gold_pages": [
-                0
-              ],
-              "n_pred_all_pages": 2,
-              "n_pred_gold_pages": 2,
-              "filtered": false
-            }
-          },
-          "method_mix": [
-            {
-              "page": 0,
-              "method": "lattice",
-              "rows": 3,
-              "cols": 10
-            },
-            {
-              "page": 0,
-              "method": "lattice",
-              "rows": 5,
-              "cols": 9
-            }
-          ]
-        },
-        {
-          "id": "R022_camelot_superscript",
-          "pdf": "benchmark/corpus/compete_real/R022_camelot_superscript.pdf",
-          "gold": "gold/R022_camelot_superscript.json",
-          "struggle": true,
-          "failure_classes": [
-            "superscripts",
-            "stream_like",
-            "financial_columns",
-            "phase3_cells"
-          ],
-          "elapsed_s": 0.007,
-          "cli_preset": "Auto",
-          "cli_stitch_multipage": false,
-          "status": "ok",
-          "metrics": {
-            "detection_count": {
-              "skipped": false,
-              "expected": 1,
-              "predicted": 1,
-              "tp": 1,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "exact": true,
-              "within_tolerance": true,
-              "tolerance": 0
-            },
-            "detection_iou": {
-              "skipped": false,
-              "match_mode": "iou",
-              "expected": 1,
-              "predicted": 1,
-              "tp": 1,
-              "fp": 0,
-              "fn": 0,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "pairs": [
-                {
-                  "pred_i": 0,
-                  "gold_i": 0,
-                  "iou": 0.8573434989449392
-                }
-              ],
-              "iou_thresh": 0.5
-            },
-            "structure": {
-              "skipped": false,
-              "row_accuracy": 0.0,
-              "col_accuracy": 0.0,
-              "shape_exact_rate": 0.0,
-              "n_gold_tables": 1,
-              "n_pred_tables": 1
-            },
-            "cell": {
-              "skipped": false,
-              "precision": 0.9734848484848485,
-              "recall": 0.6890080428954424,
-              "f1": 0.8069073783359497,
-              "tp": 257,
-              "fp": 7,
-              "fn": 116
-            },
-            "per_table": [
-              {
-                "gold_index": 0,
-                "pred_index": 0,
-                "gold_shape": [
-                  36,
-                  11
-                ],
-                "pred_shape": [
-                  37,
-                  12
-                ],
-                "row_exact": false,
-                "col_exact": false,
-                "shape_exact": false,
-                "cell_precision": 0.9734848484848485,
-                "cell_recall": 0.6890080428954424,
-                "cell_f1": 0.8069073783359497,
-                "cells_matched": 257,
-                "gold_nonzero_cells": 373,
-                "tp": 257,
-                "fp": 7,
-                "fn": 116
-              }
-            ],
-            "score_0_100": 67.276295133438,
-            "n_pred": 1,
-            "n_exp": 1,
-            "page_filter": {
-              "gold_pages": [
-                0
-              ],
-              "n_pred_all_pages": 1,
-              "n_pred_gold_pages": 1,
-              "filtered": false
-            }
-          },
-          "method_mix": [
-            {
-              "page": 0,
-              "method": "stream",
-              "rows": 37,
-              "cols": 12
-            }
-          ]
         }
       ]
     }
   ],
   "primary_preset": "auto",
   "summary": {
-    "n_docs": 23,
-    "n_ok": 23,
+    "n_docs": 18,
+    "n_ok": 18,
     "n_fail": 0,
-    "micro_cell_f1": 0.6559794399726063,
-    "micro_shape_exact_rate": 0.5652173913043478,
-    "micro_det_count_f1": 0.9347826086956522,
-    "micro_det_iou_f1": 0.84375,
-    "micro_score_0_100": 73.08700368586078,
+    "micro_cell_f1": 0.6789606260859801,
+    "micro_shape_exact_rate": 0.7333333333333333,
+    "micro_det_count_f1": 0.8888888888888888,
+    "micro_det_iou_f1": 0.9666666666666667,
+    "micro_score_0_100": 72.63202086953267,
     "note": "soft progressive scores; G1 not claimed"
   },
   "documents": [
@@ -4612,7 +3924,7 @@
         "multi_page",
         "government_layout"
       ],
-      "elapsed_s": 0.322,
+      "elapsed_s": 0.085,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -4661,11 +3973,11 @@
         },
         "cell": {
           "skipped": false,
-          "precision": 0.9947089947089947,
-          "recall": 0.7286821705426356,
-          "f1": 0.8411633109619687,
-          "tp": 188,
-          "fp": 1,
+          "precision": 1.0,
+          "recall": 0.7297297297297297,
+          "f1": 0.8437499999999999,
+          "tp": 189,
+          "fp": 0,
           "fn": 70
         },
         "per_table": [
@@ -4683,17 +3995,17 @@
             "row_exact": true,
             "col_exact": true,
             "shape_exact": true,
-            "cell_precision": 0.9947089947089947,
-            "cell_recall": 0.7286821705426356,
-            "cell_f1": 0.8411633109619687,
-            "cells_matched": 188,
-            "gold_nonzero_cells": 258,
-            "tp": 188,
-            "fp": 1,
+            "cell_precision": 1.0,
+            "cell_recall": 0.7297297297297297,
+            "cell_f1": 0.8437499999999999,
+            "cells_matched": 189,
+            "gold_nonzero_cells": 259,
+            "tp": 189,
+            "fp": 0,
             "fn": 70
           }
         ],
-        "score_0_100": 93.64653243847874,
+        "score_0_100": 93.75,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -4814,7 +4126,7 @@
         "irregular_grid",
         "visible_rules"
       ],
-      "elapsed_s": 0.008,
+      "elapsed_s": 0.009,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -4864,11 +4176,11 @@
         "cell": {
           "skipped": false,
           "precision": 1.0,
-          "recall": 0.8110236220472441,
-          "f1": 0.8956521739130435,
-          "tp": 103,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 127,
           "fp": 0,
-          "fn": 24
+          "fn": 0
         },
         "per_table": [
           {
@@ -4886,16 +4198,16 @@
             "col_exact": true,
             "shape_exact": true,
             "cell_precision": 1.0,
-            "cell_recall": 0.8110236220472441,
-            "cell_f1": 0.8956521739130435,
-            "cells_matched": 103,
+            "cell_recall": 1.0,
+            "cell_f1": 1.0,
+            "cells_matched": 127,
             "gold_nonzero_cells": 127,
-            "tp": 103,
+            "tp": 127,
             "fp": 0,
-            "fn": 24
+            "fn": 0
           }
         ],
-        "score_0_100": 95.82608695652173,
+        "score_0_100": 100.0,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -4926,7 +4238,7 @@
         "name_address_money",
         "col_merge"
       ],
-      "elapsed_s": 0.05,
+      "elapsed_s": 0.048,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -4975,12 +4287,12 @@
         },
         "cell": {
           "skipped": false,
-          "precision": 0.8544303797468354,
-          "recall": 0.31990521327014215,
-          "f1": 0.46551724137931033,
-          "tp": 135,
+          "precision": 0.676056338028169,
+          "recall": 0.11374407582938388,
+          "f1": 0.1947261663286004,
+          "tp": 48,
           "fp": 23,
-          "fn": 287
+          "fn": 374
         },
         "per_table": [
           {
@@ -4997,17 +4309,17 @@
             "row_exact": true,
             "col_exact": true,
             "shape_exact": true,
-            "cell_precision": 0.8544303797468354,
-            "cell_recall": 0.31990521327014215,
-            "cell_f1": 0.46551724137931033,
-            "cells_matched": 135,
+            "cell_precision": 0.676056338028169,
+            "cell_recall": 0.11374407582938388,
+            "cell_f1": 0.1947261663286004,
+            "cells_matched": 48,
             "gold_nonzero_cells": 422,
-            "tp": 135,
+            "tp": 48,
             "fp": 23,
-            "fn": 287
+            "fn": 374
           }
         ],
-        "score_0_100": 78.62068965517241,
+        "score_0_100": 67.78904665314401,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -5111,11 +4423,11 @@
         "cell": {
           "skipped": false,
           "precision": 1.0,
-          "recall": 0.5581395348837209,
-          "f1": 0.7164179104477612,
-          "tp": 24,
+          "recall": 0.5813953488372093,
+          "f1": 0.7352941176470588,
+          "tp": 25,
           "fp": 0,
-          "fn": 19
+          "fn": 18
         },
         "per_table": [
           {
@@ -5133,16 +4445,16 @@
             "col_exact": true,
             "shape_exact": true,
             "cell_precision": 1.0,
-            "cell_recall": 0.5581395348837209,
-            "cell_f1": 0.7164179104477612,
-            "cells_matched": 24,
+            "cell_recall": 0.5813953488372093,
+            "cell_f1": 0.7352941176470588,
+            "cells_matched": 25,
             "gold_nonzero_cells": 43,
-            "tp": 24,
+            "tp": 25,
             "fp": 0,
-            "fn": 19
+            "fn": 18
           }
         ],
-        "score_0_100": 88.65671641791045,
+        "score_0_100": 89.41176470588235,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -5172,7 +4484,7 @@
         "multi_table",
         "government_health"
       ],
-      "elapsed_s": 0.007,
+      "elapsed_s": 0.006,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -5318,7 +4630,7 @@
         "financial_columns",
         "continued_table"
       ],
-      "elapsed_s": 0.007,
+      "elapsed_s": 0.006,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -5367,19 +4679,19 @@
         },
         "cell": {
           "skipped": false,
-          "precision": 0.9734848484848485,
-          "recall": 0.6890080428954424,
-          "f1": 0.8069073783359497,
-          "tp": 257,
-          "fp": 7,
-          "fn": 116
+          "precision": 1.0,
+          "recall": 0.20170454545454544,
+          "f1": 0.33569739952718675,
+          "tp": 71,
+          "fp": 0,
+          "fn": 281
         },
         "per_table": [
           {
             "gold_index": 0,
             "pred_index": 0,
             "gold_shape": [
-              36,
+              32,
               11
             ],
             "pred_shape": [
@@ -5389,17 +4701,17 @@
             "row_exact": false,
             "col_exact": false,
             "shape_exact": false,
-            "cell_precision": 0.9734848484848485,
-            "cell_recall": 0.6890080428954424,
-            "cell_f1": 0.8069073783359497,
-            "cells_matched": 257,
-            "gold_nonzero_cells": 373,
-            "tp": 257,
-            "fp": 7,
-            "fn": 116
+            "cell_precision": 1.0,
+            "cell_recall": 0.20170454545454544,
+            "cell_f1": 0.33569739952718675,
+            "cells_matched": 71,
+            "gold_nonzero_cells": 352,
+            "tp": 71,
+            "fp": 0,
+            "fn": 281
           }
         ],
-        "score_0_100": 67.276295133438,
+        "score_0_100": 48.42789598108747,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -5430,7 +4742,7 @@
         "multi_line_headers",
         "dense_columns"
       ],
-      "elapsed_s": 0.026,
+      "elapsed_s": 0.023,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -5449,50 +4761,69 @@
           "within_tolerance": true,
           "tolerance": 0
         },
-        "detection_iou": null,
+        "detection_iou": {
+          "skipped": false,
+          "match_mode": "iou",
+          "expected": 1,
+          "predicted": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pairs": [
+            {
+              "pred_i": 0,
+              "gold_i": 0,
+              "iou": 0.9175769276919531
+            }
+          ],
+          "iou_thresh": 0.5
+        },
         "structure": {
           "skipped": false,
-          "row_accuracy": 0.0,
+          "row_accuracy": 1.0,
           "col_accuracy": 1.0,
-          "shape_exact_rate": 0.0,
+          "shape_exact_rate": 1.0,
           "n_gold_tables": 1,
           "n_pred_tables": 1
         },
         "cell": {
           "skipped": false,
-          "precision": 0.9990272373540856,
-          "recall": 0.7005457025920873,
-          "f1": 0.8235765838011228,
-          "tp": 1027,
+          "precision": 0.9989733059548255,
+          "recall": 0.7365632096896291,
+          "f1": 0.847930283224401,
+          "tp": 973,
           "fp": 1,
-          "fn": 439
+          "fn": 348
         },
         "per_table": [
           {
             "gold_index": 0,
             "pred_index": 0,
             "gold_shape": [
-              59,
+              58,
               25
             ],
             "pred_shape": [
               58,
               25
             ],
-            "row_exact": false,
+            "row_exact": true,
             "col_exact": true,
-            "shape_exact": false,
-            "cell_precision": 0.9990272373540856,
-            "cell_recall": 0.7005457025920873,
-            "cell_f1": 0.8235765838011228,
-            "cells_matched": 1027,
-            "gold_nonzero_cells": 1466,
-            "tp": 1027,
+            "shape_exact": true,
+            "cell_precision": 0.9989733059548255,
+            "cell_recall": 0.7365632096896291,
+            "cell_f1": 0.847930283224401,
+            "cells_matched": 973,
+            "gold_nonzero_cells": 1321,
+            "tp": 973,
             "fp": 1,
-            "fn": 439
+            "fn": 348
           }
         ],
-        "score_0_100": 67.9430633520449,
+        "score_0_100": 93.91721132897604,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -5523,7 +4854,7 @@
         "col_collapse",
         "multi_level_header"
       ],
-      "elapsed_s": 0.015,
+      "elapsed_s": 0.016,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -5542,73 +4873,92 @@
           "within_tolerance": true,
           "tolerance": 0
         },
-        "detection_iou": null,
+        "detection_iou": {
+          "skipped": false,
+          "match_mode": "iou",
+          "expected": 2,
+          "predicted": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "pairs": [
+            {
+              "pred_i": 1,
+              "gold_i": 1,
+              "iou": 0.9056932365333484
+            }
+          ],
+          "iou_thresh": 0.5
+        },
         "structure": {
           "skipped": false,
-          "row_accuracy": 0.5,
-          "col_accuracy": 0.5,
+          "row_accuracy": 0.0,
+          "col_accuracy": 0.0,
           "shape_exact_rate": 0.0,
           "n_gold_tables": 2,
           "n_pred_tables": 2
         },
         "cell": {
           "skipped": false,
-          "precision": 0.9942857142857143,
-          "recall": 0.327683615819209,
-          "f1": 0.49291784702549574,
-          "tp": 174,
-          "fp": 1,
-          "fn": 357
+          "precision": 0.2,
+          "recall": 0.0018832391713747645,
+          "f1": 0.0037313432835820895,
+          "tp": 1,
+          "fp": 4,
+          "fn": 530
         },
         "per_table": [
           {
             "gold_index": 0,
-            "pred_index": 0,
+            "pred_index": 1,
             "gold_shape": [
               34,
               10
-            ],
-            "pred_shape": [
-              34,
-              2
-            ],
-            "row_exact": true,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.5,
-            "cell_recall": 0.003003003003003003,
-            "cell_f1": 0.0059701492537313425,
-            "cells_matched": 1,
-            "gold_nonzero_cells": 333,
-            "tp": 1,
-            "fp": 1,
-            "fn": 332
-          },
-          {
-            "gold_index": 1,
-            "pred_index": 1,
-            "gold_shape": [
-              33,
-              6
             ],
             "pred_shape": [
               31,
               6
             ],
             "row_exact": false,
-            "col_exact": true,
+            "col_exact": false,
             "shape_exact": false,
-            "cell_precision": 1.0,
-            "cell_recall": 0.8737373737373737,
-            "cell_f1": 0.9326145552560646,
-            "cells_matched": 173,
+            "cell_precision": 0.2,
+            "cell_recall": 0.003003003003003003,
+            "cell_f1": 0.00591715976331361,
+            "cells_matched": 1,
+            "gold_nonzero_cells": 333,
+            "tp": 1,
+            "fp": 4,
+            "fn": 332
+          },
+          {
+            "gold_index": 1,
+            "pred_index": 0,
+            "gold_shape": [
+              33,
+              6
+            ],
+            "pred_shape": [
+              34,
+              2
+            ],
+            "row_exact": false,
+            "col_exact": false,
+            "shape_exact": false,
+            "cell_precision": 0.0,
+            "cell_recall": 0.0,
+            "cell_f1": 0.0,
+            "cells_matched": 0,
             "gold_nonzero_cells": 198,
-            "tp": 173,
+            "tp": 0,
             "fp": 0,
-            "fn": 25
+            "fn": 198
           }
         ],
-        "score_0_100": 54.71671388101983,
+        "score_0_100": 35.149253731343286,
         "n_pred": 2,
         "n_exp": 2,
         "page_filter": {
@@ -5694,11 +5044,11 @@
         "cell": {
           "skipped": false,
           "precision": 1.0,
-          "recall": 0.9898477157360406,
-          "f1": 0.9948979591836734,
-          "tp": 390,
+          "recall": 0.9847715736040609,
+          "f1": 0.9923273657289001,
+          "tp": 388,
           "fp": 0,
-          "fn": 4
+          "fn": 6
         },
         "per_table": [
           {
@@ -5716,16 +5066,16 @@
             "col_exact": true,
             "shape_exact": true,
             "cell_precision": 1.0,
-            "cell_recall": 0.9898477157360406,
-            "cell_f1": 0.9948979591836734,
-            "cells_matched": 390,
+            "cell_recall": 0.9847715736040609,
+            "cell_f1": 0.9923273657289001,
+            "cells_matched": 388,
             "gold_nonzero_cells": 394,
-            "tp": 390,
+            "tp": 388,
             "fp": 0,
-            "fn": 4
+            "fn": 6
           }
         ],
-        "score_0_100": 99.79591836734694,
+        "score_0_100": 99.69309462915601,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -5756,7 +5106,7 @@
         "government_layout",
         "wide_tables"
       ],
-      "elapsed_s": 1.162,
+      "elapsed_s": 0.739,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -5775,7 +5125,26 @@
           "within_tolerance": true,
           "tolerance": 0
         },
-        "detection_iou": null,
+        "detection_iou": {
+          "skipped": false,
+          "match_mode": "iou",
+          "expected": 1,
+          "predicted": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pairs": [
+            {
+              "pred_i": 0,
+              "gold_i": 0,
+              "iou": 0.9826210263489034
+            }
+          ],
+          "iou_thresh": 0.5
+        },
         "structure": {
           "skipped": false,
           "row_accuracy": 1.0,
@@ -6888,7 +6257,7 @@
         "government_layout",
         "col_collapse"
       ],
-      "elapsed_s": 0.627,
+      "elapsed_s": 0.59,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -6907,7 +6276,26 @@
           "within_tolerance": true,
           "tolerance": 0
         },
-        "detection_iou": null,
+        "detection_iou": {
+          "skipped": false,
+          "match_mode": "iou",
+          "expected": 1,
+          "predicted": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pairs": [
+            {
+              "pred_i": 0,
+              "gold_i": 0,
+              "iou": 0.9466126238597681
+            }
+          ],
+          "iou_thresh": 0.5
+        },
         "structure": {
           "skipped": false,
           "row_accuracy": 0.0,
@@ -6918,12 +6306,12 @@
         },
         "cell": {
           "skipped": false,
-          "precision": 0.2,
-          "recall": 0.001037344398340249,
-          "f1": 0.002063983488132095,
-          "tp": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
           "fp": 4,
-          "fn": 963
+          "fn": 964
         },
         "per_table": [
           {
@@ -6940,17 +6328,17 @@
             "row_exact": false,
             "col_exact": false,
             "shape_exact": false,
-            "cell_precision": 0.2,
-            "cell_recall": 0.001037344398340249,
-            "cell_f1": 0.002063983488132095,
-            "cells_matched": 1,
+            "cell_precision": 0.0,
+            "cell_recall": 0.0,
+            "cell_f1": 0.0,
+            "cells_matched": 0,
             "gold_nonzero_cells": 964,
-            "tp": 1,
+            "tp": 0,
             "fp": 4,
-            "fn": 963
+            "fn": 964
           }
         ],
-        "score_0_100": 35.08255933952528,
+        "score_0_100": 35.0,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -7115,7 +6503,31 @@
           "within_tolerance": true,
           "tolerance": 0
         },
-        "detection_iou": null,
+        "detection_iou": {
+          "skipped": false,
+          "match_mode": "iou",
+          "expected": 2,
+          "predicted": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pairs": [
+            {
+              "pred_i": 0,
+              "gold_i": 0,
+              "iou": 0.9999790363336664
+            },
+            {
+              "pred_i": 1,
+              "gold_i": 1,
+              "iou": 0.9999177921228285
+            }
+          ],
+          "iou_thresh": 0.5
+        },
         "structure": {
           "skipped": false,
           "row_accuracy": 1.0,
@@ -7268,12 +6680,12 @@
         },
         "cell": {
           "skipped": false,
-          "precision": 0.9894736842105263,
-          "recall": 1.0,
-          "f1": 0.9947089947089947,
-          "tp": 94,
+          "precision": 0.9893617021276596,
+          "recall": 0.9893617021276596,
+          "f1": 0.9893617021276596,
+          "tp": 93,
           "fp": 1,
-          "fn": 0
+          "fn": 1
         },
         "per_table": [
           {
@@ -7290,17 +6702,17 @@
             "row_exact": true,
             "col_exact": true,
             "shape_exact": true,
-            "cell_precision": 0.9894736842105263,
-            "cell_recall": 1.0,
-            "cell_f1": 0.9947089947089947,
-            "cells_matched": 94,
+            "cell_precision": 0.9893617021276596,
+            "cell_recall": 0.9893617021276596,
+            "cell_f1": 0.9893617021276596,
+            "cells_matched": 93,
             "gold_nonzero_cells": 94,
-            "tp": 94,
+            "tp": 93,
             "fp": 1,
-            "fn": 0
+            "fn": 1
           }
         ],
-        "score_0_100": 99.78835978835978,
+        "score_0_100": 99.57446808510639,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -7332,7 +6744,7 @@
         "section_headers",
         "numeric_grid"
       ],
-      "elapsed_s": 0.007,
+      "elapsed_s": 0.006,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -7387,11 +6799,11 @@
         "cell": {
           "skipped": false,
           "precision": 1.0,
-          "recall": 0.5461538461538461,
-          "f1": 0.7064676616915423,
-          "tp": 71,
+          "recall": 0.3,
+          "f1": 0.4615384615384615,
+          "tp": 39,
           "fp": 0,
-          "fn": 59
+          "fn": 91
         },
         "per_table": [
           {
@@ -7409,13 +6821,13 @@
             "col_exact": true,
             "shape_exact": true,
             "cell_precision": 1.0,
-            "cell_recall": 0.4864864864864865,
-            "cell_f1": 0.6545454545454547,
-            "cells_matched": 54,
+            "cell_recall": 0.21621621621621623,
+            "cell_f1": 0.35555555555555557,
+            "cells_matched": 24,
             "gold_nonzero_cells": 111,
-            "tp": 54,
+            "tp": 24,
             "fp": 0,
-            "fn": 57
+            "fn": 87
           },
           {
             "gold_index": 1,
@@ -7432,16 +6844,16 @@
             "col_exact": true,
             "shape_exact": true,
             "cell_precision": 1.0,
-            "cell_recall": 0.8947368421052632,
-            "cell_f1": 0.9444444444444444,
-            "cells_matched": 17,
+            "cell_recall": 0.7894736842105263,
+            "cell_f1": 0.8823529411764706,
+            "cells_matched": 15,
             "gold_nonzero_cells": 19,
-            "tp": 17,
+            "tp": 15,
             "fp": 0,
-            "fn": 2
+            "fn": 4
           }
         ],
-        "score_0_100": 88.2587064676617,
+        "score_0_100": 78.46153846153847,
         "n_pred": 2,
         "n_exp": 2,
         "page_filter": {
@@ -7479,7 +6891,7 @@
         "dense_rows",
         "borderless_like"
       ],
-      "elapsed_s": 0.509,
+      "elapsed_s": 0.459,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -7498,7 +6910,26 @@
           "within_tolerance": true,
           "tolerance": 0
         },
-        "detection_iou": null,
+        "detection_iou": {
+          "skipped": false,
+          "match_mode": "iou",
+          "expected": 1,
+          "predicted": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pairs": [
+            {
+              "pred_i": 0,
+              "gold_i": 0,
+              "iou": 0.9722133779353129
+            }
+          ],
+          "iou_thresh": 0.5
+        },
         "structure": {
           "skipped": false,
           "row_accuracy": 1.0,
@@ -7509,12 +6940,12 @@
         },
         "cell": {
           "skipped": false,
-          "precision": 0.9971509971509972,
-          "recall": 0.8951406649616368,
-          "f1": 0.9433962264150944,
-          "tp": 350,
+          "precision": 0.996969696969697,
+          "recall": 0.8414322250639387,
+          "f1": 0.912621359223301,
+          "tp": 329,
           "fp": 1,
-          "fn": 41
+          "fn": 62
         },
         "per_table": [
           {
@@ -7531,17 +6962,17 @@
             "row_exact": true,
             "col_exact": true,
             "shape_exact": true,
-            "cell_precision": 0.9971509971509972,
-            "cell_recall": 0.8951406649616368,
-            "cell_f1": 0.9433962264150944,
-            "cells_matched": 350,
+            "cell_precision": 0.996969696969697,
+            "cell_recall": 0.8414322250639387,
+            "cell_f1": 0.912621359223301,
+            "cells_matched": 329,
             "gold_nonzero_cells": 391,
-            "tp": 350,
+            "tp": 329,
             "fp": 1,
-            "fn": 41
+            "fn": 62
           }
         ],
-        "score_0_100": 97.73584905660377,
+        "score_0_100": 96.50485436893203,
         "n_pred": 1,
         "n_exp": 1,
         "page_filter": {
@@ -7569,79 +7000,44 @@
       "struggle": true,
       "failure_classes": [
         "phase2_expand",
-        "compete_real"
+        "compete_real",
+        "title_page_not_table"
       ],
-      "elapsed_s": 50.5,
+      "elapsed_s": 46.646,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
       "metrics": {
         "detection_count": {
           "skipped": false,
-          "expected": 1,
+          "expected": 0,
           "predicted": 0,
           "tp": 0,
           "fp": 0,
-          "fn": 1,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0,
-          "exact": false,
-          "within_tolerance": false,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact": true,
+          "within_tolerance": true,
           "tolerance": 0
         },
         "detection_iou": null,
         "structure": {
-          "skipped": false,
-          "row_accuracy": 0.0,
-          "col_accuracy": 0.0,
-          "shape_exact_rate": 0.0,
-          "n_gold_tables": 1,
-          "n_pred_tables": 0
+          "skipped": true
         },
         "cell": {
-          "skipped": false,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0,
-          "tp": 0,
-          "fp": 0,
-          "fn": 5
+          "skipped": true
         },
-        "per_table": [
-          {
-            "gold_index": 0,
-            "pred_index": -1,
-            "gold_shape": [
-              5,
-              1
-            ],
-            "pred_shape": [
-              0,
-              0
-            ],
-            "row_exact": false,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.0,
-            "cell_recall": 0.0,
-            "cell_f1": 0.0,
-            "cells_matched": 0,
-            "gold_nonzero_cells": 5,
-            "tp": 0,
-            "fp": 0,
-            "fn": 5,
-            "unmatched_gold": true
-          }
-        ],
-        "score_0_100": 0.0,
+        "per_table": [],
+        "score_0_100": 100.0,
         "n_pred": 0,
-        "n_exp": 1,
+        "n_exp": 0,
         "page_filter": {
           "gold_pages": [
             0
           ],
-          "n_pred_all_pages": 99,
+          "n_pred_all_pages": 98,
           "n_pred_gold_pages": 0,
           "filtered": true
         }
@@ -7712,12 +7108,6 @@
           "method": "stream",
           "rows": 6,
           "cols": 5
-        },
-        {
-          "page": 26,
-          "method": "stream",
-          "rows": 4,
-          "cols": 4
         },
         {
           "page": 26,
@@ -8252,84 +7642,36 @@
         "phase2_expand",
         "compete_real"
       ],
-      "elapsed_s": 1.379,
+      "elapsed_s": 1.282,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
       "metrics": {
         "detection_count": {
           "skipped": false,
-          "expected": 1,
-          "predicted": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "exact": true,
-          "within_tolerance": true,
-          "tolerance": 0
-        },
-        "detection_iou": {
-          "skipped": false,
-          "match_mode": "iou",
-          "expected": 1,
+          "expected": 0,
           "predicted": 1,
           "tp": 0,
           "fp": 1,
-          "fn": 1,
+          "fn": 0,
           "precision": 0.0,
-          "recall": 0.0,
+          "recall": 1.0,
           "f1": 0.0,
-          "pairs": [],
-          "iou_thresh": 0.5
+          "exact": false,
+          "within_tolerance": false,
+          "tolerance": 0
         },
+        "detection_iou": null,
         "structure": {
-          "skipped": false,
-          "row_accuracy": 0.0,
-          "col_accuracy": 0.0,
-          "shape_exact_rate": 0.0,
-          "n_gold_tables": 1,
-          "n_pred_tables": 1
+          "skipped": true
         },
         "cell": {
-          "skipped": false,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0,
-          "tp": 0,
-          "fp": 3,
-          "fn": 61
+          "skipped": true
         },
-        "per_table": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "gold_shape": [
-              47,
-              2
-            ],
-            "pred_shape": [
-              4,
-              5
-            ],
-            "row_exact": false,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.0,
-            "cell_recall": 0.0,
-            "cell_f1": 0.0,
-            "cells_matched": 0,
-            "gold_nonzero_cells": 61,
-            "tp": 0,
-            "fp": 3,
-            "fn": 61
-          }
-        ],
-        "score_0_100": 35.0,
+        "per_table": [],
+        "score_0_100": 0.0,
         "n_pred": 1,
-        "n_exp": 1,
+        "n_exp": 0,
         "page_filter": {
           "gold_pages": [
             0
@@ -8375,132 +7717,36 @@
         "phase2_expand",
         "compete_real"
       ],
-      "elapsed_s": 2.495,
+      "elapsed_s": 2.32,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
       "metrics": {
         "detection_count": {
           "skipped": false,
-          "expected": 3,
+          "expected": 0,
           "predicted": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 2,
-          "precision": 1.0,
-          "recall": 0.3333333333333333,
-          "f1": 0.5,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f1": 0.0,
           "exact": false,
           "within_tolerance": false,
           "tolerance": 0
         },
-        "detection_iou": {
-          "skipped": false,
-          "match_mode": "iou",
-          "expected": 3,
-          "predicted": 1,
-          "tp": 0,
-          "fp": 1,
-          "fn": 3,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0,
-          "pairs": [],
-          "iou_thresh": 0.5
-        },
+        "detection_iou": null,
         "structure": {
-          "skipped": false,
-          "row_accuracy": 0.0,
-          "col_accuracy": 0.0,
-          "shape_exact_rate": 0.0,
-          "n_gold_tables": 3,
-          "n_pred_tables": 1
+          "skipped": true
         },
         "cell": {
-          "skipped": false,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0,
-          "tp": 0,
-          "fp": 2,
-          "fn": 31
+          "skipped": true
         },
-        "per_table": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "gold_shape": [
-              6,
-              2
-            ],
-            "pred_shape": [
-              4,
-              4
-            ],
-            "row_exact": false,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.0,
-            "cell_recall": 0.0,
-            "cell_f1": 0.0,
-            "cells_matched": 0,
-            "gold_nonzero_cells": 8,
-            "tp": 0,
-            "fp": 2,
-            "fn": 8
-          },
-          {
-            "gold_index": 1,
-            "pred_index": -1,
-            "gold_shape": [
-              8,
-              2
-            ],
-            "pred_shape": [
-              0,
-              0
-            ],
-            "row_exact": false,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.0,
-            "cell_recall": 0.0,
-            "cell_f1": 0.0,
-            "cells_matched": 0,
-            "gold_nonzero_cells": 9,
-            "tp": 0,
-            "fp": 0,
-            "fn": 9,
-            "unmatched_gold": true
-          },
-          {
-            "gold_index": 2,
-            "pred_index": -1,
-            "gold_shape": [
-              12,
-              2
-            ],
-            "pred_shape": [
-              0,
-              0
-            ],
-            "row_exact": false,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.0,
-            "cell_recall": 0.0,
-            "cell_f1": 0.0,
-            "cells_matched": 0,
-            "gold_nonzero_cells": 14,
-            "tp": 0,
-            "fp": 0,
-            "fn": 14,
-            "unmatched_gold": true
-          }
-        ],
-        "score_0_100": 17.5,
+        "per_table": [],
+        "score_0_100": 0.0,
         "n_pred": 1,
-        "n_exp": 3,
+        "n_exp": 0,
         "page_filter": {
           "gold_pages": [
             0
@@ -8534,628 +7780,6 @@
           "method": "stream",
           "rows": 7,
           "cols": 4
-        }
-      ]
-    },
-    {
-      "id": "R016_tabula_12s0324",
-      "pdf": "benchmark/corpus/compete_real/R016_tabula_12s0324.pdf",
-      "gold": "gold/R016_tabula_12s0324.json",
-      "struggle": true,
-      "failure_classes": [
-        "phase2_expand",
-        "compete_real"
-      ],
-      "elapsed_s": 0.016,
-      "cli_preset": "Auto",
-      "cli_stitch_multipage": false,
-      "status": "ok",
-      "metrics": {
-        "detection_count": {
-          "skipped": false,
-          "expected": 2,
-          "predicted": 2,
-          "tp": 2,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "exact": true,
-          "within_tolerance": true,
-          "tolerance": 0
-        },
-        "detection_iou": {
-          "skipped": false,
-          "match_mode": "iou",
-          "expected": 2,
-          "predicted": 2,
-          "tp": 1,
-          "fp": 1,
-          "fn": 1,
-          "precision": 0.5,
-          "recall": 0.5,
-          "f1": 0.5,
-          "pairs": [
-            {
-              "pred_i": 1,
-              "gold_i": 1,
-              "iou": 0.909608275960153
-            }
-          ],
-          "iou_thresh": 0.5
-        },
-        "structure": {
-          "skipped": false,
-          "row_accuracy": 0.0,
-          "col_accuracy": 0.0,
-          "shape_exact_rate": 0.0,
-          "n_gold_tables": 2,
-          "n_pred_tables": 2
-        },
-        "cell": {
-          "skipped": false,
-          "precision": 0.6666666666666666,
-          "recall": 0.11764705882352941,
-          "f1": 0.2,
-          "tp": 2,
-          "fp": 1,
-          "fn": 15
-        },
-        "per_table": [
-          {
-            "gold_index": 0,
-            "pred_index": 1,
-            "gold_shape": [
-              3,
-              4
-            ],
-            "pred_shape": [
-              31,
-              6
-            ],
-            "row_exact": false,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.6666666666666666,
-            "cell_recall": 0.18181818181818182,
-            "cell_f1": 0.28571428571428575,
-            "cells_matched": 2,
-            "gold_nonzero_cells": 11,
-            "tp": 2,
-            "fp": 1,
-            "fn": 9
-          },
-          {
-            "gold_index": 1,
-            "pred_index": 0,
-            "gold_shape": [
-              2,
-              3
-            ],
-            "pred_shape": [
-              34,
-              2
-            ],
-            "row_exact": false,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.0,
-            "cell_recall": 0.0,
-            "cell_f1": 0.0,
-            "cells_matched": 0,
-            "gold_nonzero_cells": 6,
-            "tp": 0,
-            "fp": 0,
-            "fn": 6
-          }
-        ],
-        "score_0_100": 43.0,
-        "n_pred": 2,
-        "n_exp": 2,
-        "page_filter": {
-          "gold_pages": [
-            0
-          ],
-          "n_pred_all_pages": 2,
-          "n_pred_gold_pages": 2,
-          "filtered": false
-        }
-      },
-      "method_mix": [
-        {
-          "page": 0,
-          "method": "lattice",
-          "rows": 34,
-          "cols": 2
-        },
-        {
-          "page": 0,
-          "method": "stream",
-          "rows": 31,
-          "cols": 6
-        }
-      ]
-    },
-    {
-      "id": "R017_tabula_argentina",
-      "pdf": "benchmark/corpus/compete_real/R017_tabula_argentina.pdf",
-      "gold": "gold/R017_tabula_argentina.json",
-      "struggle": true,
-      "failure_classes": [
-        "phase2_expand",
-        "compete_real"
-      ],
-      "elapsed_s": 0.008,
-      "cli_preset": "Auto",
-      "cli_stitch_multipage": false,
-      "status": "ok",
-      "metrics": {
-        "detection_count": {
-          "skipped": false,
-          "expected": 1,
-          "predicted": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "exact": true,
-          "within_tolerance": true,
-          "tolerance": 0
-        },
-        "detection_iou": {
-          "skipped": false,
-          "match_mode": "iou",
-          "expected": 1,
-          "predicted": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "pairs": [
-            {
-              "pred_i": 0,
-              "gold_i": 0,
-              "iou": 0.9966936954177747
-            }
-          ],
-          "iou_thresh": 0.5
-        },
-        "structure": {
-          "skipped": false,
-          "row_accuracy": 1.0,
-          "col_accuracy": 1.0,
-          "shape_exact_rate": 1.0,
-          "n_gold_tables": 1,
-          "n_pred_tables": 1
-        },
-        "cell": {
-          "skipped": false,
-          "precision": 1.0,
-          "recall": 0.8110236220472441,
-          "f1": 0.8956521739130435,
-          "tp": 103,
-          "fp": 0,
-          "fn": 24
-        },
-        "per_table": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "gold_shape": [
-              32,
-              4
-            ],
-            "pred_shape": [
-              32,
-              4
-            ],
-            "row_exact": true,
-            "col_exact": true,
-            "shape_exact": true,
-            "cell_precision": 1.0,
-            "cell_recall": 0.8110236220472441,
-            "cell_f1": 0.8956521739130435,
-            "cells_matched": 103,
-            "gold_nonzero_cells": 127,
-            "tp": 103,
-            "fp": 0,
-            "fn": 24
-          }
-        ],
-        "score_0_100": 95.82608695652173,
-        "n_pred": 1,
-        "n_exp": 1,
-        "page_filter": {
-          "gold_pages": [
-            0
-          ],
-          "n_pred_all_pages": 1,
-          "n_pred_gold_pages": 1,
-          "filtered": false
-        }
-      },
-      "method_mix": [
-        {
-          "page": 0,
-          "method": "lattice",
-          "rows": 32,
-          "cols": 4
-        }
-      ]
-    },
-    {
-      "id": "R019_camelot_foo",
-      "pdf": "benchmark/corpus/compete_real/R019_camelot_foo.pdf",
-      "gold": "gold/R019_camelot_foo.json",
-      "struggle": true,
-      "failure_classes": [
-        "phase2_expand",
-        "compete_real"
-      ],
-      "elapsed_s": 0.007,
-      "cli_preset": "Auto",
-      "cli_stitch_multipage": false,
-      "status": "ok",
-      "metrics": {
-        "detection_count": {
-          "skipped": false,
-          "expected": 1,
-          "predicted": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "exact": true,
-          "within_tolerance": true,
-          "tolerance": 0
-        },
-        "detection_iou": {
-          "skipped": false,
-          "match_mode": "iou",
-          "expected": 1,
-          "predicted": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "pairs": [
-            {
-              "pred_i": 0,
-              "gold_i": 0,
-              "iou": 0.989037068836021
-            }
-          ],
-          "iou_thresh": 0.5
-        },
-        "structure": {
-          "skipped": false,
-          "row_accuracy": 1.0,
-          "col_accuracy": 1.0,
-          "shape_exact_rate": 1.0,
-          "n_gold_tables": 1,
-          "n_pred_tables": 1
-        },
-        "cell": {
-          "skipped": false,
-          "precision": 1.0,
-          "recall": 0.5581395348837209,
-          "f1": 0.7164179104477612,
-          "tp": 24,
-          "fp": 0,
-          "fn": 19
-        },
-        "per_table": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "gold_shape": [
-              7,
-              7
-            ],
-            "pred_shape": [
-              7,
-              7
-            ],
-            "row_exact": true,
-            "col_exact": true,
-            "shape_exact": true,
-            "cell_precision": 1.0,
-            "cell_recall": 0.5581395348837209,
-            "cell_f1": 0.7164179104477612,
-            "cells_matched": 24,
-            "gold_nonzero_cells": 43,
-            "tp": 24,
-            "fp": 0,
-            "fn": 19
-          }
-        ],
-        "score_0_100": 88.65671641791045,
-        "n_pred": 1,
-        "n_exp": 1,
-        "page_filter": {
-          "gold_pages": [
-            0
-          ],
-          "n_pred_all_pages": 1,
-          "n_pred_gold_pages": 1,
-          "filtered": false
-        }
-      },
-      "method_mix": [
-        {
-          "page": 0,
-          "method": "lattice",
-          "rows": 7,
-          "cols": 7
-        }
-      ]
-    },
-    {
-      "id": "R021_camelot_left_twocol",
-      "pdf": "benchmark/corpus/compete_real/R021_camelot_left_twocol.pdf",
-      "gold": "gold/R021_camelot_left_twocol.json",
-      "struggle": true,
-      "failure_classes": [
-        "multi_table",
-        "side_by_side",
-        "ruled",
-        "phase3_topology"
-      ],
-      "elapsed_s": 0.007,
-      "cli_preset": "Auto",
-      "cli_stitch_multipage": false,
-      "status": "ok",
-      "metrics": {
-        "detection_count": {
-          "skipped": false,
-          "expected": 2,
-          "predicted": 2,
-          "tp": 2,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "exact": true,
-          "within_tolerance": true,
-          "tolerance": 0
-        },
-        "detection_iou": {
-          "skipped": false,
-          "match_mode": "iou",
-          "expected": 2,
-          "predicted": 2,
-          "tp": 2,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "pairs": [
-            {
-              "pred_i": 1,
-              "gold_i": 1,
-              "iou": 0.9964719393465131
-            },
-            {
-              "pred_i": 0,
-              "gold_i": 0,
-              "iou": 0.994283840176876
-            }
-          ],
-          "iou_thresh": 0.5
-        },
-        "structure": {
-          "skipped": false,
-          "row_accuracy": 1.0,
-          "col_accuracy": 1.0,
-          "shape_exact_rate": 1.0,
-          "n_gold_tables": 2,
-          "n_pred_tables": 2
-        },
-        "cell": {
-          "skipped": false,
-          "precision": 1.0,
-          "recall": 0.847457627118644,
-          "f1": 0.9174311926605504,
-          "tp": 50,
-          "fp": 0,
-          "fn": 9
-        },
-        "per_table": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "gold_shape": [
-              3,
-              10
-            ],
-            "pred_shape": [
-              3,
-              10
-            ],
-            "row_exact": true,
-            "col_exact": true,
-            "shape_exact": true,
-            "cell_precision": 1.0,
-            "cell_recall": 0.9230769230769231,
-            "cell_f1": 0.9600000000000001,
-            "cells_matched": 24,
-            "gold_nonzero_cells": 26,
-            "tp": 24,
-            "fp": 0,
-            "fn": 2
-          },
-          {
-            "gold_index": 1,
-            "pred_index": 1,
-            "gold_shape": [
-              5,
-              9
-            ],
-            "pred_shape": [
-              5,
-              9
-            ],
-            "row_exact": true,
-            "col_exact": true,
-            "shape_exact": true,
-            "cell_precision": 1.0,
-            "cell_recall": 0.7878787878787878,
-            "cell_f1": 0.8813559322033898,
-            "cells_matched": 26,
-            "gold_nonzero_cells": 33,
-            "tp": 26,
-            "fp": 0,
-            "fn": 7
-          }
-        ],
-        "score_0_100": 96.69724770642202,
-        "n_pred": 2,
-        "n_exp": 2,
-        "page_filter": {
-          "gold_pages": [
-            0
-          ],
-          "n_pred_all_pages": 2,
-          "n_pred_gold_pages": 2,
-          "filtered": false
-        }
-      },
-      "method_mix": [
-        {
-          "page": 0,
-          "method": "lattice",
-          "rows": 3,
-          "cols": 10
-        },
-        {
-          "page": 0,
-          "method": "lattice",
-          "rows": 5,
-          "cols": 9
-        }
-      ]
-    },
-    {
-      "id": "R022_camelot_superscript",
-      "pdf": "benchmark/corpus/compete_real/R022_camelot_superscript.pdf",
-      "gold": "gold/R022_camelot_superscript.json",
-      "struggle": true,
-      "failure_classes": [
-        "superscripts",
-        "stream_like",
-        "financial_columns",
-        "phase3_cells"
-      ],
-      "elapsed_s": 0.007,
-      "cli_preset": "Auto",
-      "cli_stitch_multipage": false,
-      "status": "ok",
-      "metrics": {
-        "detection_count": {
-          "skipped": false,
-          "expected": 1,
-          "predicted": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "exact": true,
-          "within_tolerance": true,
-          "tolerance": 0
-        },
-        "detection_iou": {
-          "skipped": false,
-          "match_mode": "iou",
-          "expected": 1,
-          "predicted": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "pairs": [
-            {
-              "pred_i": 0,
-              "gold_i": 0,
-              "iou": 0.8573434989449392
-            }
-          ],
-          "iou_thresh": 0.5
-        },
-        "structure": {
-          "skipped": false,
-          "row_accuracy": 0.0,
-          "col_accuracy": 0.0,
-          "shape_exact_rate": 0.0,
-          "n_gold_tables": 1,
-          "n_pred_tables": 1
-        },
-        "cell": {
-          "skipped": false,
-          "precision": 0.9734848484848485,
-          "recall": 0.6890080428954424,
-          "f1": 0.8069073783359497,
-          "tp": 257,
-          "fp": 7,
-          "fn": 116
-        },
-        "per_table": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "gold_shape": [
-              36,
-              11
-            ],
-            "pred_shape": [
-              37,
-              12
-            ],
-            "row_exact": false,
-            "col_exact": false,
-            "shape_exact": false,
-            "cell_precision": 0.9734848484848485,
-            "cell_recall": 0.6890080428954424,
-            "cell_f1": 0.8069073783359497,
-            "cells_matched": 257,
-            "gold_nonzero_cells": 373,
-            "tp": 257,
-            "fp": 7,
-            "fn": 116
-          }
-        ],
-        "score_0_100": 67.276295133438,
-        "n_pred": 1,
-        "n_exp": 1,
-        "page_filter": {
-          "gold_pages": [
-            0
-          ],
-          "n_pred_all_pages": 1,
-          "n_pred_gold_pages": 1,
-          "filtered": false
-        }
-      },
-      "method_mix": [
-        {
-          "page": 0,
-          "method": "stream",
-          "rows": 37,
-          "cols": 12
         }
       ]
     }

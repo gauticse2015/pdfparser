@@ -2,7 +2,6 @@
   "id": "R018_camelot_health",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "Camelot project sample",
   "source_url": "https://github.com/camelot-dev/camelot/raw/master/docs/_static/pdf/health.pdf",
   "source": "benchmark/corpus/real/R018_camelot_health.pdf",
@@ -12,13 +11,10 @@
     "multi_table_mode_candidate"
   ],
   "struggle_tags": [],
-  "builder": "vision_extract + camelot_lattice_validate",
   "peer_primary": "camelot_lattice",
   "peer_accuracy": 99.8142,
   "vision_page_png": "benchmark/real_track/gold/drafts/vision_h2/R018_camelot_health_p1.png",
-  "review_notes": "Vision confirms clean 50×8 multi-header stats (1967–2013). Cell values from Camelot lattice (acc≈99.8) after vision layout + spot-check. Please verify header groups Accidental Deaths / Suicides and first/last data years. Human confirmed vision+peer draft perfect (H2 promote 2026-07-12).",
   "built_at": "2026-07-12T08:32:09.776234+00:00",
-  "policy": "Human confirmed vision+peer gold. Not from pdfparser extract. stitch_multipage=false for eval.",
   "expected_table_count": 1,
   "expected_table_count_tol": 0,
   "expected_tables": [
@@ -549,5 +545,23 @@
     "peer_accuracy": 99.81416310902856,
     "mismatches": []
   },
-  "reviewed_at": "2026-07-12T08:38:18.611499+00:00"
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "camelot",
+      "vision"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "vision_extract + camelot_lattice_validate",
+      "review_notes": "Vision confirms clean 50×8 multi-header stats (1967–2013). Cell values from Camelot lattice (acc≈99.8) after vision layout + spot-check. Please verify header groups Accidental Deaths / Suicides and first/last data years. Human confirmed vision+peer draft perfect (H2 promote 2026-07-12).",
+      "reviewed_at": "2026-07-12T08:38:18.611499+00:00",
+      "policy": "Human confirmed vision+peer gold. Not from pdfparser extract. stitch_multipage=false for eval."
+    }
+  }
 }

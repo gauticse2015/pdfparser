@@ -7,7 +7,7 @@ against the scenarios `pdfparser` intends to support.
 
 | Suite | Purpose | Contents |
 |-------|---------|----------|
-| **`real_detect_smoke`** (primary direction) | Real public PDFs — detection smoke | `real_track/manifests/real_detect_smoke_v0.json` |
+| **`detect_discipline`** (gate) | Real public PDFs: strict table counts | `real_track/manifests/detect_discipline_v1.json` |
 | **`real_structure`** (phased) | Real structure quality (Gate G1 at ≥15 cell grids) | `real_track/` — gold ramp 5→15→25 |
 | **`regression`** (default multi-lib) | Synthetic regression | basic + stress + hard |
 | **`regression_hard` / precision / compete** | Geometric unit & struggle modes | Synthetic only |
@@ -33,12 +33,12 @@ python benchmark/scripts/run_accuracy_benchmark.py --suite regression_precision 
 
 | Item | Path |
 |------|------|
-| Detect smoke manifest | `real_track/manifests/real_detect_smoke_v0.json` |
+| Count suite | `real_track/manifests/detect_discipline_v1.json` |
 | Sources / licenses | `real_track/SOURCES.md` |
 | Demotion list (C0) | `real_track/manifests/demotion_list.json` |
 | Coverage matrix | `real_track/manifests/coverage_matrix.json` |
 | IoU unit tests | `python3 benchmark/scripts/test_iou_metrics.py` |
-| Detect smoke runner | `python3 benchmark/scripts/run_real_detect_smoke.py [--dry-run]` |
+| Validation | `python3 benchmark/scripts/validate.py --help` |
 | ICDAR refuse | `python3 benchmark/scripts/assert_no_icdar.py` |
 
 **Stitch:** structure eval must use `stitch_multipage=false` when the CLI supports it; see `real_track/README.md`.

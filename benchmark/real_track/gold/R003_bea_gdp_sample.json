@@ -2,7 +2,6 @@
   "id": "R003_bea_gdp_sample",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "US government work (BEA)",
   "source_url": "https://apps.bea.gov/national/pdf/SNTables.pdf",
   "source": "benchmark/corpus/real/R003_bea_gdp_sample.pdf",
@@ -14,12 +13,9 @@
   "struggle_tags": [
     "multi_level_header"
   ],
-  "builder": "vision_layout + pdfplumber_values",
   "peer_primary": "pdfplumber",
   "vision_page_png": "benchmark/real_track/gold/drafts/vision_h2/R003_bea_gdp_sample_p1.png",
-  "review_notes": "Vision confirms BEA Table 1.1.1 multi-level header (2024/2025 annual + 2025Q1–Q4 + 2026Q1). Body values from pdfplumber (match vision). Headers vision-corrected (plumber header incomplete). Spot-check lines 1, 11, 14 (---), 27. Human confirmed vision+peer draft perfect (H2 promote 2026-07-12).",
   "built_at": "2026-07-12T08:32:09.776234+00:00",
-  "policy": "Human confirmed vision+peer gold. Not from pdfparser extract. stitch_multipage=false for eval.",
   "expected_table_count": 1,
   "expected_table_count_tol": 0,
   "expected_tables": [
@@ -359,7 +355,13 @@
           "5.8"
         ]
       ],
-      "primary_source": "vision_header+pdfplumber_body"
+      "primary_source": "vision_header+pdfplumber_body",
+      "bbox": {
+        "x0": 42.0,
+        "y0": 243.0,
+        "x1": 750.0,
+        "y1": 553.0
+      }
     }
   ],
   "quality": {
@@ -374,5 +376,23 @@
     "peer_accuracy": null,
     "mismatches": []
   },
-  "reviewed_at": "2026-07-12T08:38:18.611499+00:00"
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "pdfplumber",
+      "vision"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "vision_layout + pdfplumber_values",
+      "review_notes": "Vision confirms BEA Table 1.1.1 multi-level header (2024/2025 annual + 2025Q1–Q4 + 2026Q1). Body values from pdfplumber (match vision). Headers vision-corrected (plumber header incomplete). Spot-check lines 1, 11, 14 (---), 27. Human confirmed vision+peer draft perfect (H2 promote 2026-07-12).",
+      "reviewed_at": "2026-07-12T08:38:18.611499+00:00",
+      "policy": "Human confirmed vision+peer gold. Not from pdfparser extract. stitch_multipage=false for eval."
+    }
+  }
 }

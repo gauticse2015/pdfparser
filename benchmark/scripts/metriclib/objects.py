@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+from .text import normalize_cell
+
 def _count_metrics(pred: Optional[int], exp: Optional[int]) -> dict[str, Any]:
     if exp is None:
         return {"skipped": True, "predicted": pred}

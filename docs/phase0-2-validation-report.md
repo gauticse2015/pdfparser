@@ -1,5 +1,7 @@
 # Phase 0–2 Validation & ICDAR Status Report
 
+> **Historical, not current.** Its phase numbers, commands, and `GATE-n` labels come from an earlier plan. For current work and validation commands, see [`implementation-plan-table-accuracy-cycle.md`](implementation-plan-table-accuracy-cycle.md).
+
 **Superseded as a status plane.** Historical 2026-07-16 snapshot. Current gate labels: [`STATUS.md`](STATUS.md). Do not cite this report as GATE-3/4/5 green. ICDAR numbers here are external honesty, not CI.
 
 **Generated:** 2026-07-16 16:27 UTC  

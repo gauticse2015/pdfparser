@@ -4,6 +4,7 @@
 mod error;
 mod filters;
 mod limits;
+mod object_streams;
 mod objects;
 mod page_tree;
 
@@ -46,7 +47,7 @@ impl PdfDocument {
             });
         }
         let governor = ResourceGovernor::new(limits);
-        let doc = LopdfDocument::load_mem(data).map_err(|e| Error::Syntax(e.to_string()))?;
+        let mut doc = LopdfDocument::load_mem(data).map_err(|e| Error::Syntax(e.to_string()))?;
 
         // Encryption gate (K15): any Encrypt in trailer
         let encrypted = doc
@@ -58,6 +59,7 @@ impl PdfDocument {
         if encrypted {
             return Err(Error::Encryption);
         }
+        object_streams::resolve_compressed_objects(&mut doc);
 
         let version = doc.version.clone();
         let pages = PageTree::from_document(&doc)?;

@@ -41,7 +41,7 @@ PDF page
 
 Public `TableOptions` product surface is **≤12 top-level fields**; detector knobs nest under `advanced` (`impl Deref` is **gone** — use `opts.advanced`). Classic whitespace stream is **off** on product Auto (network path only).
 
-Steady quality freeze: [`g2.json`](benchmark/real_track/freezes/g2.json) (detect/core cell **0.637** Auto). `g3_industry.json` is **INVALID**.  
+Steady quality freeze: [`g2.json`](benchmark/real_track/freezes/g2.json) (detect/core cell **0.637** Auto). `freezes/archive/g3_industry.json` is **INVALID**.  
 Gate PASS/FAIL: [`docs/STATUS.md`](docs/STATUS.md) only.  
 Gated plan: [`docs/implementation-plan-v3-gated.md`](docs/implementation-plan-v3-gated.md) · design: [`docs/design-table-engine-v2.md`](docs/design-table-engine-v2.md) · hardening: [`docs/design-zero-regression-hardening.md`](docs/design-zero-regression-hardening.md).
 
@@ -131,7 +131,7 @@ Sources: freeze `g2.json`; latest committed `real_structure_latest.json` (2026-0
 | fp_strict zero rate | — | **1.000** (n=12) |
 
 Latest full suite = summary n=23 scored (25 T3 gold files on disk). Core live = equal-weight mean of the 15 g2 ids in `real_structure_latest.json` (not pooled micro).  
-Older customer board quoted core cell **0.738** from `phase_ab_baseline.json` / `phase1_structure_framework.json` (2026-07-18). That is **not** `real_structure_latest.json` and **not** a freeze.
+Older customer board quoted core cell **0.738** from `results/archive/phase_ab_baseline.json` / `phase1_structure_framework.json` (2026-07-18). That is **not** `real_structure_latest.json` and **not** a freeze.
 
 **Interpretation for customers**
 

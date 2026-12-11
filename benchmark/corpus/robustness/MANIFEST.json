@@ -1,0 +1,416 @@
+{
+ "schema": "pdfparser_robustness_manifest_v1",
+ "recorded_at_commit": "511bfef",
+ "timeout_seconds": {
+  "default": 3,
+  "stress": 8
+ },
+ "files": [
+  {
+   "name": "acro_dag.pdf",
+   "sha256": "ff1db8956d50b0c05ea2d45e68dd84c80f8d69935c378eea180314a5f63e7f20",
+   "group": "default",
+   "bytes": 3087,
+   "baseline": "hang"
+  },
+  {
+   "name": "bfrange_array.pdf",
+   "sha256": "66b6e17fbfc970f82791896b85191ca1f38fa463135c3c9d4681df43e8a2f330",
+   "group": "default",
+   "bytes": 763,
+   "baseline": "ok"
+  },
+  {
+   "name": "bfrange_multi.pdf",
+   "sha256": "4fa90879575a6521e6ddef017675cfd31e2e201994aa5a80cf6b3e1c90e3fde0",
+   "group": "default",
+   "bytes": 753,
+   "baseline": "ok"
+  },
+  {
+   "name": "bomb700M.pdf",
+   "sha256": "5dd5a0a83e888d6d32fae1d373f18eb5692d79a816782bc3c22afa5b90a28600",
+   "group": "stress",
+   "bytes": 680953,
+   "baseline": "refused"
+  },
+  {
+   "name": "bomb_tounicode_ungoverned.pdf",
+   "sha256": "37b1bcc3e13fc50591873fb6266e69795a7801125cc9e7a51a7ada79bd41c9b2",
+   "group": "default",
+   "bytes": 681074,
+   "baseline": "ok"
+  },
+  {
+   "name": "budget_recharge.pdf",
+   "sha256": "cd55b2ded89fcbeada739c59fe15c5a77726576d32189f96a5b9a24dcc9fd5d7",
+   "group": "default",
+   "bytes": 1047291,
+   "baseline": "ok"
+  },
+  {
+   "name": "cid_Desc_indirect.pdf",
+   "sha256": "a1d82cd64588df532e4c9b481c266deea73cdc13dd2e683adce29eb505faab9d",
+   "group": "default",
+   "bytes": 819,
+   "baseline": "ok"
+  },
+  {
+   "name": "cid_V.pdf",
+   "sha256": "2ffabc2e61fab49765d77e6e67bb65b9bb360647f105a100393d851f01d53fca",
+   "group": "default",
+   "bytes": 738,
+   "baseline": "ok"
+  },
+  {
+   "name": "cid_W_indirect.pdf",
+   "sha256": "58be1c014577c656d1858666334532c05a6a2c92a9128231e47042760e0294c1",
+   "group": "default",
+   "bytes": 797,
+   "baseline": "ok"
+  },
+  {
+   "name": "cid_direct.pdf",
+   "sha256": "68c18e569138a8c2227af43caced6288b78b3dcfc849c8b2015c3c20dbbdb5cc",
+   "group": "default",
+   "bytes": 756,
+   "baseline": "ok"
+  },
+  {
+   "name": "contents_cycle.pdf",
+   "sha256": "ac816468331305e4525d0de6a95bd5ab454a6b5828cc8d6ac358e5635e3646cc",
+   "group": "default",
+   "bytes": 627,
+   "baseline": "abort"
+  },
+  {
+   "name": "diff.pdf",
+   "sha256": "20d2aebaedb323926b9269cd9b73c3a5dca96a5d94d65db649966c2738d36430",
+   "group": "default",
+   "bytes": 639,
+   "baseline": "ok"
+  },
+  {
+   "name": "f40.pdf",
+   "sha256": "8f777fc3fed58f0806f68830f3dc93565acc7ca6087d71fb432f521c7623a99d",
+   "group": "default",
+   "bytes": 1755,
+   "baseline": "ok"
+  },
+  {
+   "name": "febom.pdf",
+   "sha256": "7ca0a83538909e8a5a24e5243f1a7e1d65fc0d10baf3176d44a95c332d4e021a",
+   "group": "default",
+   "bytes": 612,
+   "baseline": "ok"
+  },
+  {
+   "name": "filter_indirect.pdf",
+   "sha256": "757a5a0a15ae519e1a1535645d748745cec62c411a2d4bccbef8fbe52daf51e3",
+   "group": "default",
+   "bytes": 650,
+   "baseline": "ok"
+  },
+  {
+   "name": "flate_truncated_page2.pdf",
+   "sha256": "85673827d0959200af241ddce4e20b0d73540a9a826a41057ae638489f734c33",
+   "group": "default",
+   "bytes": 2246,
+   "baseline": "ok"
+  },
+  {
+   "name": "font_clone_dos.pdf",
+   "sha256": "13ab0e18b50867ef29f71079f9ae6b0de5806f763f5b7785ae322324183f4679",
+   "group": "default",
+   "bytes": 6732,
+   "baseline": "refused"
+  },
+  {
+   "name": "font_clone_dos_50kTj_51kmap.pdf",
+   "sha256": "6bc7b2dd3c4e7e3c925ac7d6ea90785b8793c5b66a43151fc6f2fb3299450402",
+   "group": "default",
+   "bytes": 354651,
+   "baseline": "hang"
+  },
+  {
+   "name": "font_inline.pdf",
+   "sha256": "7a5f1a90e556b179cf6f869d11c72c5a13460caa76801ad54df5af4d728ae803",
+   "group": "default",
+   "bytes": 697,
+   "baseline": "ok"
+  },
+  {
+   "name": "form_res_cycle_objects.pdf",
+   "sha256": "3d45f3500a7140d41d85cbfa747990f3bffeefe2ee1fc63f925e5f1e040eeb1f",
+   "group": "default",
+   "bytes": 990,
+   "baseline": "abort"
+  },
+  {
+   "name": "form_res_cycle_textonly.pdf",
+   "sha256": "1393dd6bee97d953e2184a559c2a2495950877c9086da9a1b61be522741aed11",
+   "group": "default",
+   "bytes": 1008,
+   "baseline": "abort"
+  },
+  {
+   "name": "forms_33plus.pdf",
+   "sha256": "8f777fc3fed58f0806f68830f3dc93565acc7ca6087d71fb432f521c7623a99d",
+   "group": "default",
+   "bytes": 1755,
+   "baseline": "ok"
+  },
+  {
+   "name": "info_utf16.pdf",
+   "sha256": "33fdf0f83a81d32f99ad36916c8ef24f2e10fdccd68fc0f6909cb2ba96f25a49",
+   "group": "default",
+   "bytes": 674,
+   "baseline": "ok"
+  },
+  {
+   "name": "inline_ops.pdf",
+   "sha256": "d05eb30b7a09c33f1c4bbd76b130ddf261194b9f9d21e0f107989b754cf47152",
+   "group": "default",
+   "bytes": 673,
+   "baseline": "ok"
+  },
+  {
+   "name": "inline_paren.pdf",
+   "sha256": "af3105fd081f81b528009476219f2142afd1a0c9e794e7c4ece0c449f646ee8b",
+   "group": "default",
+   "bytes": 683,
+   "baseline": "ok"
+  },
+  {
+   "name": "kids_indirect.pdf",
+   "sha256": "8c1bb279184fe10f2bb126107ce4f39bd02114f6740dd6cedc7e79a5f6a4f7f3",
+   "group": "default",
+   "bytes": 625,
+   "baseline": "ok"
+  },
+  {
+   "name": "legit_ratio.pdf",
+   "sha256": "deffbe5559cb85fb63569d2840505b85fc86ec054bfd24a6cd963f6d2b53efa4",
+   "group": "default",
+   "bytes": 2660,
+   "baseline": "refused"
+  },
+  {
+   "name": "mediabox_indirect.pdf",
+   "sha256": "3f92fc14a0beedab1e14a6b8ac005dd88c01f9e7899290b39a20024962310355",
+   "group": "default",
+   "bytes": 648,
+   "baseline": "ok"
+  },
+  {
+   "name": "name_hash.pdf",
+   "sha256": "51ef006da974fcdf3afecd63bee083a8fda40adfee392a1fb5a68842b0238327",
+   "group": "default",
+   "bytes": 813,
+   "baseline": "ok"
+  },
+  {
+   "name": "nan_sort.pdf",
+   "sha256": "45611af81be29c857ce6b0450cffcd4bd6a46f6b12a222adc15bb21d8e82f541",
+   "group": "default",
+   "bytes": 15378,
+   "baseline": "ok"
+  },
+  {
+   "name": "nan_sort_tables.pdf",
+   "sha256": "45611af81be29c857ce6b0450cffcd4bd6a46f6b12a222adc15bb21d8e82f541",
+   "group": "default",
+   "bytes": 15378,
+   "baseline": "ok"
+  },
+  {
+   "name": "nested_arrays.pdf",
+   "sha256": "ca3a9b4e495c2117b91fe65f629e74fa0c240da006be1c96480550be6bcb5934",
+   "group": "default",
+   "bytes": 4000624,
+   "baseline": "abort"
+  },
+  {
+   "name": "nested_dicts.pdf",
+   "sha256": "c533d5bd6f3481b6902f2bcb583545346bc9926e2ae01c98dce5e9ba9975e52c",
+   "group": "default",
+   "bytes": 2100625,
+   "baseline": "abort"
+  },
+  {
+   "name": "nul_ws.pdf",
+   "sha256": "c6eb4697f47b0f8f76a51a49289077c11950cdf2f8e9caa92c6b053c68e6bbee",
+   "group": "default",
+   "bytes": 582,
+   "baseline": "ok"
+  },
+  {
+   "name": "number_E.pdf",
+   "sha256": "dd1729a0f4053a93e06fe58e2a07f1fe2d7f08082090631d6e0deaa7d11eaf92",
+   "group": "default",
+   "bytes": 614,
+   "baseline": "ok"
+  },
+  {
+   "name": "outline_cycle.pdf",
+   "sha256": "0b49e39bfe25c1d71ecc1f9f8276414359e7838585cf5e5150babfc8f489db80",
+   "group": "default",
+   "bytes": 718,
+   "baseline": "hang"
+  },
+  {
+   "name": "pagetree_dag.pdf",
+   "sha256": "d4508b86edb7098f587836d2e1963626b504e0dd504d2b95f2278e9931af2948",
+   "group": "default",
+   "bytes": 3841,
+   "baseline": "hang"
+  },
+  {
+   "name": "parent_cycle.pdf",
+   "sha256": "a6630a603c7a84d8fe808fffe301a8bd00450e05e0a2987f210e78e2e64e844f",
+   "group": "default",
+   "bytes": 824,
+   "baseline": "ok"
+  },
+  {
+   "name": "predictor_big.pdf",
+   "sha256": "34309056879eddfea52ed91adbb92e713165fe33fd6928b42faa6d6bf06037ad",
+   "group": "default",
+   "bytes": 665,
+   "baseline": "ok"
+  },
+  {
+   "name": "predictor_huge.pdf",
+   "sha256": "6cf36db9cab1d3bae1aa8ead34c7485ff08a7e7baea2b5ea45bdb8d6e5e7359b",
+   "group": "default",
+   "bytes": 671,
+   "baseline": "abort"
+  },
+  {
+   "name": "predictor_neg.pdf",
+   "sha256": "08ea6411c2b326dc66d049d2927b00c0fe062d54838fcca309c2efddf8df3557",
+   "group": "default",
+   "bytes": 654,
+   "baseline": "abort"
+  },
+  {
+   "name": "raster_cycle.pdf",
+   "sha256": "1393dd6bee97d953e2184a559c2a2495950877c9086da9a1b61be522741aed11",
+   "group": "default",
+   "bytes": 1008,
+   "baseline": "abort"
+  },
+  {
+   "name": "raster_overflow.pdf",
+   "sha256": "e485d28d83fffa74a9951a1c8742a7136eeb743551285f65a6b56ea27f687b63",
+   "group": "default",
+   "bytes": 878,
+   "baseline": "panic"
+  },
+  {
+   "name": "recharge2.pdf",
+   "sha256": "37eee7a1514474ae849cf15cfd13015fb551720412840969bdc3fdb21ff8f201",
+   "group": "default",
+   "bytes": 1047403,
+   "baseline": "ok"
+  },
+  {
+   "name": "softmatch.pdf",
+   "sha256": "71232dc342e7bf26e914fe5265148ee709e43dd75a8591ba5f9464a286a1260d",
+   "group": "default",
+   "bytes": 732,
+   "baseline": "ok"
+  },
+  {
+   "name": "std14_nowidths.pdf",
+   "sha256": "89fd8f72d634a65585a05d9bce38f935e255ae9401f686819825720cc164bc7a",
+   "group": "default",
+   "bytes": 588,
+   "baseline": "ok"
+  },
+  {
+   "name": "symbol.pdf",
+   "sha256": "e7158a7895da610a1b4414586db6ecb652d5f42c94ecbde6a2e11e38ba8ca545",
+   "group": "default",
+   "bytes": 578,
+   "baseline": "ok"
+  },
+  {
+   "name": "tj_outside_bt.pdf",
+   "sha256": "16e5742a2681a6933456a8e9e382fc48398d9e377708677f8c0053e502ff406b",
+   "group": "default",
+   "bytes": 584,
+   "baseline": "ok"
+  },
+  {
+   "name": "token_amp100M.pdf",
+   "sha256": "4e6316f291463d3ee5829fcfeea474aa62495a00417d2e304a4c3a1a9aae8bd7",
+   "group": "stress",
+   "bytes": 100000559,
+   "baseline": "ok"
+  },
+  {
+   "name": "token_amp150M.pdf",
+   "sha256": "fe3d4c21ad52ba8a62f6e9a0559f28040127109efc2bd1c91eaf68338dbdf818",
+   "group": "stress",
+   "bytes": 146383,
+   "baseline": "refused"
+  },
+  {
+   "name": "tounicode_panic.pdf",
+   "sha256": "bbb0d2595da6699f4dd739de224e604702379da26a1301fb28b65099c157a06a",
+   "group": "default",
+   "bytes": 729,
+   "baseline": "panic"
+  },
+  {
+   "name": "tw_cid.pdf",
+   "sha256": "e4dc6da6d46cb93dc8d77af3469f8f1aef4114195c32c6bf53cfe1f2abb8e78d",
+   "group": "default",
+   "bytes": 874,
+   "baseline": "ok"
+  },
+  {
+   "name": "type3.pdf",
+   "sha256": "aa3cff9e4cba90d87801522ff824674e591a48a5520009ee41b26708b49ca4b6",
+   "group": "default",
+   "bytes": 710,
+   "baseline": "ok"
+  },
+  {
+   "name": "tz_tc.pdf",
+   "sha256": "4402e918f4307ca8e8342b2ab231769522c53b2ebd061468f3a734d907e73ec5",
+   "group": "default",
+   "bytes": 1662,
+   "baseline": "ok"
+  },
+  {
+   "name": "widths_direct.pdf",
+   "sha256": "5021b576bef6efbb607a2bea818d0b79a42a4db5b8cf2f327b5ea499414c346d",
+   "group": "default",
+   "bytes": 1638,
+   "baseline": "ok"
+  },
+  {
+   "name": "widths_indirect.pdf",
+   "sha256": "8650c44b3963e04905851f5b4772571dc4eb2b409870e8384c5275e488b8b25e",
+   "group": "default",
+   "bytes": 1679,
+   "baseline": "ok"
+  },
+  {
+   "name": "widths_zero.pdf",
+   "sha256": "5ee76230a1c8750ee8cafa9627f31778d547af1ade5261a7227785eeb5e8965b",
+   "group": "default",
+   "bytes": 1125,
+   "baseline": "ok"
+  },
+  {
+   "name": "winansi.pdf",
+   "sha256": "172a94575a209e7d5f5f0978b8db5f0bc6186f5fc2e4e87a62f3897517d4a25e",
+   "group": "default",
+   "bytes": 613,
+   "baseline": "ok"
+  }
+ ]
+}

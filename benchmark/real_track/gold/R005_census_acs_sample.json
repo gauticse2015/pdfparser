@@ -2,7 +2,6 @@
   "id": "R005_census_acs_sample",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "public sample (compete_real)",
   "source_url": "https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2022_ACSSubjectDefinitions.pdf",
   "source": "benchmark/corpus/compete_real/R005_census_acs_sample.pdf",
@@ -15,11 +14,7 @@
     "page_scope_first",
     "not_acs_detect_miss"
   ],
-  "builder": "human_pdf_open_p0.3",
   "peer_primary": "none",
-  "review_notes": "P0.3 (2026-08-08): Opened compete_real/R005_census_acs_sample.pdf (168 pp ACS 2022 Subject Definitions). Page 0 (1-based p1) is the title page only — American Community Survey / and / Puerto Rico Community Survey / 2022 Subject Definitions. Not a table. Prior 5x1 gold was a Camelot stream stub (full-page bbox 0,0,612,792, mean_conf=0.75) promoted 2026-07-16; do not freeze. PDF p2–5 = TOC with leader dots; p6+ = prose definitions. Later pages include income-bin lists / appendix distributions — out of first-page scope. Live structure: n_pred_all_pages≈99 then page_filter → n_pred=0 on page 0. This is page_filter vs first-page scope, not an ACS detector miss. Discipline already n_exp=0 first_page — do not copy a fake 5x1 into discipline.",
-  "reviewed_at": "2026-08-08T12:00:00+00:00",
-  "policy": "Page-local first-page gold. Not pdfparser self-gold. stitch_multipage=false for eval. Empty expected_tables is honest (n_exp=0), not a missing T3 grid.",
   "page_scope": "first_page",
   "gold_pages": [
     0
@@ -34,5 +29,22 @@
     "cell_interest": false,
     "topology": "none",
     "notes": "First-page title is not a table. Do not score 5x1 shape/cells. Later-page ACS lists not in this gold."
-  }
+  },
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [],
+    "scope": "Rendered page checked by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "human_pdf_open_p0.3",
+      "review_notes": "P0.3 (2026-08-08): Opened compete_real/R005_census_acs_sample.pdf (168 pp ACS 2022 Subject Definitions). Page 0 (1-based p1) is the title page only — American Community Survey / and / Puerto Rico Community Survey / 2022 Subject Definitions. Not a table. Prior 5x1 gold was a Camelot stream stub (full-page bbox 0,0,612,792, mean_conf=0.75) promoted 2026-07-16; do not freeze. PDF p2–5 = TOC with leader dots; p6+ = prose definitions. Later pages include income-bin lists / appendix distributions — out of first-page scope. Live structure: n_pred_all_pages≈99 then page_filter → n_pred=0 on page 0. This is page_filter vs first-page scope, not an ACS detector miss. Discipline already n_exp=0 first_page — do not copy a fake 5x1 into discipline.",
+      "reviewed_at": "2026-08-08T12:00:00+00:00",
+      "policy": "Page-local first-page gold. Not pdfparser self-gold. stitch_multipage=false for eval. Empty expected_tables is honest (n_exp=0), not a missing T3 grid."
+    }
+  },
+  "zero_table_reason": "Title page."
 }

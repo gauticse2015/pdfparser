@@ -2,6 +2,7 @@
 
 | Document | Description |
 |----------|-------------|
+| [implementation-plan-table-accuracy-cycle.md](implementation-plan-table-accuracy-cycle.md) | **Current plan:** work order, checklist, and validation commands |
 | [STATUS.md](STATUS.md) | **Only** gate PASS/FAIL plane (G1/G2 strong; G3/G4/G5 not green) |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | As-built stub (pointer; not a status plane) |
 | [design-zero-regression-hardening.md](design-zero-regression-hardening.md) | As-built A1-A5/B inventory + zero-regression hardening PR bible |

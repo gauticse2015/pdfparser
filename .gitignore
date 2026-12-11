@@ -38,3 +38,8 @@ benchmark/real_track/results/latency_prev_class/
 
 # Large regenerable downloads
 benchmark/downloads/
+
+# Robustness crash corpus: local only until each fix lands (see README in that folder).
+benchmark/corpus/robustness/*
+!benchmark/corpus/robustness/README.md
+!benchmark/corpus/robustness/MANIFEST.json

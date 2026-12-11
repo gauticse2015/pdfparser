@@ -20,7 +20,7 @@ BENCH = SCRIPTS.parent
 REPO = BENCH.parent
 sys.path.insert(0, str(SCRIPTS))
 
-from run_real_detect_smoke import find_binary, try_build_release, resolve_pdf  # noqa: E402
+from benchlib import find_binary, try_build_release, resolve_pdf  # noqa: E402
 
 MANIFEST_DEFAULT = BENCH / "real_track" / "manifests" / "detect_discipline_v1.json"
 OUT_DEFAULT = BENCH / "real_track" / "results" / "detect_discipline_latest.json"

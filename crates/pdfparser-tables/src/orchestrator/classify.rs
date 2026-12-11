@@ -294,7 +294,7 @@ pub(crate) fn is_chrome_lattice_fp(t: &Table) -> bool {
         .map(|c| c.text.to_ascii_lowercase())
         .collect::<Vec<_>>()
         .join(" ");
-    if (blob.contains("social security")
+    (blob.contains("social security")
         || blob.contains("employer id")
         || blob.contains("enter code from instructions")
         || blob.contains("(ssn)")
@@ -305,10 +305,6 @@ pub(crate) fn is_chrome_lattice_fp(t: &Table) -> bool {
         || blob.contains("schedule d")
         || blob.contains("capital gain or (loss)"))
         && num < 0.40
-    {
-        return true;
-    }
-    false
 }
 
 /// Digit-vs-alpha heuristic (looser than [`crate::stats::is_numeric_token`]):

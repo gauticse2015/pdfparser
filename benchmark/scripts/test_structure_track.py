@@ -208,23 +208,25 @@ def test_practice_structure_suite() -> None:
     )
 
 
-def test_smoke_script_dry_run() -> None:
+def test_discipline_script_dry_run() -> None:
+    """run_detect_discipline.py replaced run_real_detect_smoke.py (VLD-5);
+    its dry run also exercises the benchlib helpers moved there."""
     import subprocess
 
-    smoke = SCRIPTS / "run_real_detect_smoke.py"
-    check("smoke_script_exists", smoke.is_file())
-    if not smoke.is_file():
+    script = SCRIPTS / "run_detect_discipline.py"
+    check("discipline_script_exists", script.is_file())
+    if not script.is_file():
         return
     r = subprocess.run(
-        [sys.executable, str(smoke), "--dry-run"],
+        [sys.executable, str(script), "--dry-run"],
         capture_output=True,
         text=True,
         cwd=str(ROOT.parent),
     )
-    check("smoke_dry_run_exit_0", r.returncode == 0, r.stderr or r.stdout)
+    check("discipline_dry_run_exit_0", r.returncode == 0, r.stderr or r.stdout)
     check(
-        "smoke_dry_run_lists_docs",
-        "docs:" in r.stdout or "pdf=OK" in r.stdout or "dry-run" in r.stdout.lower(),
+        "discipline_dry_run_resolves_pdfs",
+        "pdf=OK" in r.stdout and "pdf=MISS" not in r.stdout,
         r.stdout[:500],
     )
 
@@ -326,7 +328,7 @@ def test_soft_gold_structure_ramp() -> None:
             g = json.loads(live.read_text(encoding="utf-8"))
             check(
                 f"approved_is_reviewed_{name}",
-                g.get("status") == "reviewed" and g.get("track") == "real_structure",
+                g.get("status") in ("ai_reviewed", "human_reviewed") and g.get("track") == "real_structure",
                 str(g.get("status")),
             )
 
@@ -341,7 +343,7 @@ def main() -> int:
     test_validate_with_temp_fixture()
     test_suites_json_has_real_structure_or_smoke()
     test_practice_structure_suite()
-    test_smoke_script_dry_run()
+    test_discipline_script_dry_run()
     test_real_structure_runner()
     test_soft_gold_structure_ramp()
     print(f"test_structure_track: {passed} passed, {failed} failed")

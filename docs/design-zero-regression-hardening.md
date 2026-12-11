@@ -1,5 +1,7 @@
 # Zero-Regression Hardening + Architecture Repair
 
+> **Commands here are out of date.** `check_phase_gates.py` is retired. Validate with `validate.py`, as described in [`implementation-plan-table-accuracy-cycle.md`](implementation-plan-table-accuracy-cycle.md), section 1, which also holds the current ordering of the open `Pn.x` items (section 10).
+
 | Field | Value |
 |-------|-------|
 | **Title** | Production hardening and architecture repair (no quality/perf regression) |

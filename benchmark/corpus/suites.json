@@ -293,19 +293,6 @@
       ],
       "icdar_derived": false
     },
-    "real_detect_smoke": {
-      "description": "Primary direction: real public PDFs — detection smoke (count + optional bbox IoU). Not synthetic multi-lib SOTA.",
-      "primary_quality_signal": true,
-      "icdar_derived": false,
-      "manifest": "benchmark/real_track/manifests/real_detect_smoke_v0.json",
-      "runner": "benchmark/scripts/run_real_detect_smoke.py",
-      "sources": "benchmark/real_track/SOURCES.md",
-      "coverage_matrix": "benchmark/real_track/manifests/coverage_matrix.json",
-      "results": [
-        "benchmark/real_track/results/real_detect_smoke_latest.json"
-      ],
-      "notes": "Soft expected_table_count for v0; promote to T1 bbox IoU as gold lands. No ICDAR. stitch_multipage unknown on CLI until flag exists — structure eval must force stitch off (see real_track README)."
-    },
     "geom_unit": {
       "description": "≤20 synthetic geometry unit fixtures for algorithm unit tests. Not a market scoreboard.",
       "primary_quality_signal": false,

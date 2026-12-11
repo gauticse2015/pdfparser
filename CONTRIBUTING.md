@@ -29,6 +29,25 @@ cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
+## Validating a change
+
+Pick the command by what you changed. Results go to `target/validate/`, and no committed file changes.
+
+| You changed | Run `python3 benchmark/scripts/validate.py ...` |
+|---|---|
+| Anything | `pr` |
+| Code that can change output | `output` |
+| Code that must not change output | `identical` |
+| Parsing or anything order-related | `stable` |
+| Malformed-input handling | `robustness` |
+| Finishing a TA phase of the [plan](docs/implementation-plan-table-accuracy-cycle.md) | `exit ta-N` |
+
+The gold checks in `pr` need pdfplumber: `python3 -m venv .venv && .venv/bin/pip install -r benchmark/requirements-validate.txt`. `validate.py` finds `.venv` by itself.
+
+`check_phase_gates.py --phase N` is retired: its numbers come from an older plan.
+
+Changing a gold? Follow [`benchmark/real_track/GOLD_POLICY.md`](benchmark/real_track/GOLD_POLICY.md).
+
 ## Commit messages
 
 Use clear, imperative subjects, for example:

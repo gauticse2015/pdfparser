@@ -1,20 +1,20 @@
 {
   "suite": "detect_discipline",
   "version": 1,
-  "generated_at": "2026-07-18T10:55:39.223600+00:00",
-  "binary": "/Users/gautamkumar/Desktop/pdfParser/target/release/pdfparser",
+  "generated_at": "2026-12-10T16:05:38.555345+00:00",
+  "binary": "target/release/pdfparser",
   "summary": {
-    "n_docs": 34,
-    "n_scored": 34,
-    "exact_count_rate": 0.9411764705882353,
-    "over_doc_rate": 0.029411764705882353,
-    "under_doc_rate": 0.029411764705882353,
-    "n_exact": 32,
-    "n_over": 1,
-    "n_under": 1,
-    "sum_pred": 29,
-    "sum_exp": 29,
-    "pred_gt_ratio": 1.0,
+    "n_docs": 25,
+    "n_scored": 25,
+    "exact_count_rate": 0.92,
+    "over_doc_rate": 0.08,
+    "under_doc_rate": 0.0,
+    "n_exact": 23,
+    "n_over": 2,
+    "n_under": 0,
+    "sum_pred": 21,
+    "sum_exp": 19,
+    "pred_gt_ratio": 1.105263157894737,
     "n_severe_over": 0
   },
   "documents": [
@@ -146,7 +146,7 @@
         "pages": [
           0
         ],
-        "n_all": 7,
+        "n_all": 5,
         "n_filtered": 1
       },
       "status": "ok"
@@ -357,7 +357,7 @@
         "pages": [
           0
         ],
-        "n_all": 178,
+        "n_all": 174,
         "n_filtered": 1
       },
       "status": "ok"
@@ -371,22 +371,21 @@
         "over_detect_risk"
       ],
       "bucket": "single",
-      "n_pred": 2,
-      "exact": false,
-      "over": true,
+      "n_pred": 1,
+      "exact": true,
+      "over": false,
       "under": false,
-      "delta": 1,
+      "delta": 0,
       "method_mix": {
-        "lattice": 1,
-        "stream": 1
+        "lattice": 1
       },
       "scope_meta": {
         "scope": "gold_pages",
         "pages": [
           7
         ],
-        "n_all": 22,
-        "n_filtered": 2
+        "n_all": 20,
+        "n_filtered": 1
       },
       "status": "ok"
     },
@@ -460,7 +459,7 @@
         "pages": [
           0
         ],
-        "n_all": 29,
+        "n_all": 28,
         "n_filtered": 0
       },
       "status": "ok"
@@ -485,7 +484,7 @@
         "pages": [
           0
         ],
-        "n_all": 3,
+        "n_all": 4,
         "n_filtered": 0
       },
       "status": "ok"
@@ -510,7 +509,7 @@
         "pages": [
           0
         ],
-        "n_all": 64,
+        "n_all": 58,
         "n_filtered": 0
       },
       "status": "ok"
@@ -518,30 +517,6 @@
     {
       "id": "R001_irs_f1040_schedule_c",
       "pdf": "corpus/compete_real/R001_irs_f1040_schedule_c.pdf",
-      "n_exp": 0,
-      "failure_families": [
-        "fp_form"
-      ],
-      "bucket": "fp",
-      "n_pred": 0,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {},
-      "scope_meta": {
-        "scope": "first_page",
-        "pages": [
-          0
-        ],
-        "n_all": 0,
-        "n_filtered": 0
-      },
-      "status": "ok"
-    },
-    {
-      "id": "R002_irs_f1040",
-      "pdf": "corpus/compete_real/R002_irs_f1040.pdf",
       "n_exp": 0,
       "failure_families": [
         "fp_form"
@@ -583,32 +558,7 @@
         "pages": [
           0
         ],
-        "n_all": 34,
-        "n_filtered": 0
-      },
-      "status": "ok"
-    },
-    {
-      "id": "R007_nist_fips197",
-      "pdf": "corpus/compete_real/R007_nist_fips197.pdf",
-      "n_exp": 0,
-      "failure_families": [
-        "fp_prose",
-        "over_detect"
-      ],
-      "bucket": "fp",
-      "n_pred": 0,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {},
-      "scope_meta": {
-        "scope": "first_page",
-        "pages": [
-          0
-        ],
-        "n_all": 65,
+        "n_all": 42,
         "n_filtered": 0
       },
       "status": "ok"
@@ -638,91 +588,18 @@
       "status": "ok"
     },
     {
-      "id": "R016_tabula_12s0324",
-      "pdf": "corpus/compete_real/R016_tabula_12s0324.pdf",
-      "n_exp": 2,
-      "failure_families": [
-        "ruled",
-        "multi_table"
-      ],
-      "bucket": "multi",
-      "n_pred": 2,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {
-        "lattice": 1,
-        "stream": 1
-      },
-      "scope_meta": {
-        "scope": "all_pages",
-        "pages": null,
-        "n_all": 2
-      },
-      "status": "ok"
-    },
-    {
-      "id": "R017_tabula_argentina",
-      "pdf": "corpus/compete_real/R017_tabula_argentina.pdf",
-      "n_exp": 1,
-      "failure_families": [
-        "ruled"
-      ],
-      "bucket": "single",
-      "n_pred": 1,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {
-        "lattice": 1
-      },
-      "scope_meta": {
-        "scope": "all_pages",
-        "pages": null,
-        "n_all": 1
-      },
-      "status": "ok"
-    },
-    {
-      "id": "R019_camelot_foo",
-      "pdf": "corpus/compete_real/R019_camelot_foo.pdf",
-      "n_exp": 1,
-      "failure_families": [
-        "ruled",
-        "over_detect_risk"
-      ],
-      "bucket": "single",
-      "n_pred": 1,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {
-        "lattice": 1
-      },
-      "scope_meta": {
-        "scope": "all_pages",
-        "pages": null,
-        "n_all": 1
-      },
-      "status": "ok"
-    },
-    {
       "id": "R008_cdc_mmwr_sample",
       "pdf": "corpus/compete_real/R008_cdc_mmwr_sample.pdf",
-      "n_exp": 1,
+      "n_exp": 0,
       "failure_families": [
-        "borderless",
-        "compete_real"
+        "fp_prose"
       ],
-      "bucket": "single",
+      "bucket": "fp",
       "n_pred": 1,
-      "exact": true,
-      "over": false,
+      "exact": false,
+      "over": true,
       "under": false,
-      "delta": 0,
+      "delta": 1,
       "method_mix": {
         "stream": 1
       },
@@ -739,27 +616,26 @@
     {
       "id": "R009_sec_10q_sample",
       "pdf": "corpus/compete_real/R009_sec_10q_sample.pdf",
-      "n_exp": 3,
+      "n_exp": 0,
       "failure_families": [
-        "multi_table",
-        "financial"
+        "fp_form"
       ],
-      "bucket": "multi",
-      "n_pred": 2,
+      "bucket": "fp",
+      "n_pred": 1,
       "exact": false,
-      "over": false,
-      "under": true,
-      "delta": -1,
+      "over": true,
+      "under": false,
+      "delta": 1,
       "method_mix": {
-        "stream": 2
+        "stream": 1
       },
       "scope_meta": {
         "scope": "first_page",
         "pages": [
           0
         ],
-        "n_all": 7,
-        "n_filtered": 2
+        "n_all": 4,
+        "n_filtered": 1
       },
       "status": "ok"
     },
@@ -783,109 +659,7 @@
         "pages": [
           0
         ],
-        "n_all": 96,
-        "n_filtered": 0
-      },
-      "status": "ok"
-    },
-    {
-      "id": "camelot_left_twocol",
-      "pdf": "downloads/camelot_left_twocol.pdf",
-      "n_exp": 2,
-      "failure_families": [
-        "multi_table",
-        "ruled"
-      ],
-      "bucket": "multi",
-      "n_pred": 2,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {
-        "lattice": 2
-      },
-      "scope_meta": {
-        "scope": "first_page",
-        "pages": [
-          0
-        ],
-        "n_all": 2,
-        "n_filtered": 2
-      },
-      "status": "ok"
-    },
-    {
-      "id": "arxiv_download",
-      "pdf": "downloads/arxiv_1603.04467.pdf",
-      "n_exp": 0,
-      "failure_families": [
-        "fp_prose",
-        "over_detect"
-      ],
-      "bucket": "fp",
-      "n_pred": 0,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {},
-      "scope_meta": {
-        "scope": "first_page",
-        "pages": [
-          0
-        ],
-        "n_all": 3,
-        "n_filtered": 0
-      },
-      "status": "ok"
-    },
-    {
-      "id": "nist_fips_download",
-      "pdf": "downloads/nist_fips197.pdf",
-      "n_exp": 0,
-      "failure_families": [
-        "fp_prose",
-        "over_detect"
-      ],
-      "bucket": "fp",
-      "n_pred": 0,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {},
-      "scope_meta": {
-        "scope": "first_page",
-        "pages": [
-          0
-        ],
-        "n_all": 64,
-        "n_filtered": 0
-      },
-      "status": "ok"
-    },
-    {
-      "id": "fed_beigebook_download",
-      "pdf": "downloads/fed_beigebook.pdf",
-      "n_exp": 0,
-      "failure_families": [
-        "fp_prose",
-        "over_detect"
-      ],
-      "bucket": "fp",
-      "n_pred": 0,
-      "exact": true,
-      "over": false,
-      "under": false,
-      "delta": 0,
-      "method_mix": {},
-      "scope_meta": {
-        "scope": "first_page",
-        "pages": [
-          0
-        ],
-        "n_all": 29,
+        "n_all": 98,
         "n_filtered": 0
       },
       "status": "ok"

@@ -2,20 +2,31 @@
   "id": "R009_sec_10q_sample",
   "schema_version": 1,
   "track": "detect_discipline",
-  "status": "reviewed",
   "source": "benchmark/corpus/compete_real/R009_sec_10q_sample.pdf",
   "pdf": "corpus/compete_real/R009_sec_10q_sample.pdf",
-  "expected_table_count": 3,
+  "expected_table_count": 0,
   "expected_table_count_tol": 0,
   "page_scope": "first_page",
   "failure_families": [
-    "multi_table",
-    "financial"
+    "fp_form"
   ],
-  "builder": "human_count_from_layout_review",
-  "reviewed_at": "2026-07-15T13:02:44.697869+00:00",
-  "notes": "Count-only gold for detect discipline gates. Not cell grids.",
   "gold_pages": [
     0
-  ]
+  ],
+  "zero_table_reason": "Page 0 is form instructions. The OMB box is a ruled key-value box with a title but no header row, so it is not a table under DEC-1.",
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [],
+    "scope": "Table count checked by eye against a rendered page.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "human_count_from_layout_review",
+      "reviewed_at": "2026-07-15T13:02:44.697869+00:00",
+      "notes": "Count-only gold for detect discipline gates. Not cell grids."
+    }
+  }
 }

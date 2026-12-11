@@ -1,0 +1,110 @@
+--- a/crates/pdfparser-content/src/vm/text.rs
++++ b/crates/pdfparser-content/src/vm/text.rs
+@@ -15,8 +15,8 @@
+             return (base.to_string(), f.clone());
+         }
+     }
+-    if let Some((k, f)) = fonts.iter().next() {
+-        return (k.clone(), f.clone());
++    if let Some(k) = fonts.keys().min() {
++        return (k.clone(), fonts[k].clone());
+     }
+     ("Helvetica".into(), LoadedFont::simple_latin("Helvetica"))
+ }
+@@ -55,10 +55,12 @@
+     fonts: &HashMap<String, LoadedFont>,
+     items: &[Token],
+     in_text: bool,
+-) -> Option<TextRun> {
++) -> Vec<TextRun> {
++    let mut out_runs: Vec<TextRun> = Vec::new();
+     if !in_text {
+-        return None;
++        return out_runs;
+     }
++    let split_at: f32 = std::env::var("TJ_SPLIT").ok().and_then(|v| v.parse().ok()).unwrap_or(f32::INFINITY);
+     let font_name = gs.text.font.clone().unwrap_or_else(|| "Helvetica".into());
+     let (resolved, font) = resolve_font(fonts, &font_name);
+     let font_name = resolved;
+@@ -67,7 +69,7 @@
+     let mut map_conf = 1.0f32;
+     let mut met_conf = 1.0f32;
+     // Text rendering matrix Trm = Tm × CTM (ISO 32000 §9.4.4).
+-    let transform = gs.text.tm.concat(gs.ctm);
++    let mut transform = gs.text.tm.concat(gs.ctm);
+     let fs = gs.text.font_size;
+     // IR contract: font_size is user-space (Trm linear scale × Tf).
+     let user_fs = (transform.linear_scale() * fs).abs().max(1e-3);
+@@ -111,30 +113,45 @@
+             }
+             Token::Number(n) => {
+                 let dx = -(*n / 1000.0) * fs * th;
++                if -*n >= split_at && !text.is_empty() {
++                    out_runs.push(TextRun {
++                        text: std::mem::take(&mut text),
++                        bbox: bbox.take().unwrap_or(Rect::zero()),
++                        transform,
++                        font_name: Some(font_name.clone()),
++                        font_size: user_fs,
++                        mapping_confidence: map_conf,
++                        metrics_confidence: met_conf,
++                        mcid: None,
++                        invisible,
++                        from_actual_text: false,
++                    });
++                }
+                 let adj = Matrix3x2 {
+                     m: [1.0, 0.0, 0.0, 1.0, dx, 0.0],
+                 };
+                 gs.text.tm = adj.concat(gs.text.tm);
++                if text.is_empty() { transform = gs.text.tm.concat(gs.ctm); }
+                 met_conf = met_conf.min(0.95);
+             }
+             _ => {}
+         }
+     }
+-    if text.is_empty() {
+-        return None;
++    if !text.is_empty() {
++        out_runs.push(TextRun {
++            text,
++            bbox: bbox.unwrap_or(Rect::zero()),
++            transform,
++            font_name: Some(font_name),
++            font_size: user_fs,
++            mapping_confidence: map_conf,
++            metrics_confidence: met_conf,
++            mcid: None,
++            invisible,
++            from_actual_text: false,
++        });
+     }
+-    Some(TextRun {
+-        text,
+-        bbox: bbox.unwrap_or(Rect::zero()),
+-        transform,
+-        font_name: Some(font_name),
+-        font_size: user_fs,
+-        mapping_confidence: map_conf,
+-        metrics_confidence: met_conf,
+-        mcid: None,
+-        invisible,
+-        from_actual_text: false,
+-    })
++    out_runs
+ }
+ 
+ fn show_codes(
+--- a/crates/pdfparser-content/src/vm/mod.rs
++++ b/crates/pdfparser-content/src/vm/mod.rs
+@@ -643,9 +643,7 @@
+                             }
+                         }
+                         items.reverse();
+-                        if let Some(run) = show_text_array(gs, state.fonts, &items, in_text) {
+-                            state.runs.push(run);
+-                        }
++                        state.runs.extend(show_text_array(gs, state.fonts, &items, in_text));
+                         stack.clear();
+                     }
+                     "c" | "v" | "y" => {

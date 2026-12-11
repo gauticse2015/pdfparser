@@ -1,8 +1,10 @@
 # Implementation Plan V3 — Phase-Gated Development
 
+> **Historical, not current.** Its phase numbers, commands, and `GATE-n` labels come from an earlier plan. For current work and validation commands, see [`implementation-plan-table-accuracy-cycle.md`](implementation-plan-table-accuracy-cycle.md).
+
 | Field | Value |
 |-------|-------|
-| **Status** | Binding process plan |
+| **Status** | Historical; replaced by the Table Accuracy plan |
 | **Date** | 2026-07-15 |
 | **Architecture** | `docs/design-table-engine-v3-industry.md` |
 | **Gate labels** | [`docs/STATUS.md`](STATUS.md) only. Do not claim GATE-3/4/5 green. |

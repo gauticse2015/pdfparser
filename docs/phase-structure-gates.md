@@ -1,5 +1,7 @@
 # Structure quality phases (TEDS / row / col) — success criteria
 
+> **Historical, not current.** Its phase numbers, commands, and `GATE-n` labels come from an earlier plan. For current work and validation commands, see [`implementation-plan-table-accuracy-cycle.md`](implementation-plan-table-accuracy-cycle.md).
+
 **Living gate board:** [`STATUS.md`](STATUS.md) only. This file defines quality-train criteria; it is not a second promotion board. GATE-3/4/5 are not green.
 
 Autonomous develop→assess loop. **No ICDAR doc-id coupling in engine code.** ICDAR is never CI.

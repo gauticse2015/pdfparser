@@ -2,7 +2,6 @@
   "id": "R010_bea_nipa_highlights",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "US government work (BEA)",
   "source_url": "https://www.bea.gov/sites/default/files/2024-01/gdp4q23-adv.pdf",
   "source": "benchmark/corpus/real/R010_bea_nipa_highlights.pdf",
@@ -17,14 +16,11 @@
     "multi_level_header",
     "dense_columns"
   ],
-  "builder": "vision_layout + camelot_stream_validate",
   "peer_primary": "camelot_stream",
   "peer_accuracy": 99.1416,
   "vision_page_png": "benchmark/real_track/gold/drafts/vision_h2/R010_bea_nipa_highlights_p8.png",
   "page_1based": 8,
-  "review_notes": "Vision confirms Table 1 Real GDP percent change — wide multi-year quarterly grid (page 8). Cell values from Camelot stream after vision structure check. Hard: multi-level headers 2020–2023 quarters. Spot-check GDP row, PCE, last disposable PI. Page 1 is press-release prose (not table gold). Human confirmed vision+peer draft perfect (H2 promote 2026-07-12). P0.3 (2026-08-08): Re-opened PDF. gold page 7 (0-based) = 1-based p8 is still ONE Table 1 grid; 51x22 shape kept. Discipline 2 vs 1 is lattice+stream over-detect on this page, not a second human table — do not change expected_table_count. Structure pred 4x3 vs gold 51x22 remains P5.1c quality residual (cell F1 ~0.002). Page 1 prose is not table gold.",
   "built_at": "2026-07-12T08:32:09.776234+00:00",
-  "policy": "Human confirmed vision+peer gold. Not from pdfparser extract. stitch_multipage=false for eval.",
   "expected_table_count": 1,
   "expected_table_count_tol": 0,
   "expected_tables": [
@@ -39,13 +35,13 @@
           "",
           "",
           "",
-          "",
-          "",
-          "",
-          "",
-          "",
-          "",
           "Seasonally adjusted at annual rates",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
           "",
           "",
           "",
@@ -63,8 +59,6 @@
           "2021",
           "2022",
           "2023",
-          "",
-          "",
           "2020",
           "",
           "",
@@ -78,6 +72,8 @@
           "",
           "",
           "2023",
+          "",
+          "",
           "",
           "Line"
         ],
@@ -779,7 +775,7 @@
         ],
         [
           "27",
-          "Gross domestic income (GDI) 1",
+          "Gross domestic income (GDI)",
           "6.1",
           "",
           "2.1 .........",
@@ -1258,7 +1254,26 @@
           "43"
         ]
       ],
-      "primary_source": "vision+camelot_stream"
+      "primary_source": "vision+camelot_stream",
+      "footnote_marks": [
+        {
+          "row": 31,
+          "col": 1,
+          "mark": "1"
+        }
+      ],
+      "bbox": {
+        "x0": 36.96,
+        "y0": 100.68,
+        "x1": 567.0,
+        "y1": 718.08
+      },
+      "known_omissions": {
+        "chars": {
+          "1": 1
+        },
+        "reason": "Superscript footnote mark on Gross domestic income, in footnote_marks (DEC-4)."
+      }
     }
   ],
   "quality": {
@@ -1273,5 +1288,23 @@
     "peer_accuracy": 99.14156684476181,
     "mismatches": []
   },
-  "reviewed_at": "2026-07-12T08:38:18.611499+00:00"
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "camelot",
+      "vision"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "vision_layout + camelot_stream_validate",
+      "review_notes": "Vision confirms Table 1 Real GDP percent change — wide multi-year quarterly grid (page 8). Cell values from Camelot stream after vision structure check. Hard: multi-level headers 2020–2023 quarters. Spot-check GDP row, PCE, last disposable PI. Page 1 is press-release prose (not table gold). Human confirmed vision+peer draft perfect (H2 promote 2026-07-12). P0.3 (2026-08-08): Re-opened PDF. gold page 7 (0-based) = 1-based p8 is still ONE Table 1 grid; 51x22 shape kept. Discipline 2 vs 1 is lattice+stream over-detect on this page, not a second human table — do not change expected_table_count. Structure pred 4x3 vs gold 51x22 remains P5.1c quality residual (cell F1 ~0.002). Page 1 prose is not table gold.",
+      "reviewed_at": "2026-07-12T08:38:18.611499+00:00",
+      "policy": "Human confirmed vision+peer gold. Not from pdfparser extract. stitch_multipage=false for eval."
+    }
+  }
 }

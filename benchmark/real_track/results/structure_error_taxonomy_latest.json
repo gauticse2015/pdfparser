@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-08-08T08:41:34.250603+00:00",
+  "generated_at": "2026-12-10T16:07:08.569854+00:00",
   "policy": "generic shape taxonomy; no engine doc-id coupling; default=real_structure only; --icdar-analysis external optional",
   "real_structure": {
     "source": "real_structure",
     "path": "benchmark/real_track/results/real_structure_latest.json",
-    "n_docs": 23,
-    "n_tables": 31,
+    "n_docs": 18,
+    "n_tables": 22,
     "mode_counts": {
-      "shape_exact": 17,
-      "over_row": 4,
-      "over_col": 6,
-      "wrong_shape": 11,
-      "under_row": 5,
+      "shape_exact": 14,
+      "over_row": 2,
+      "over_col": 2,
+      "wrong_shape": 5,
+      "row_explode": 3,
+      "under_row": 2,
       "under_col": 3,
-      "col_explode": 4,
-      "row_explode": 4,
-      "unmatched_gold": 3
+      "col_explode": 3,
+      "unknown": 3
     },
     "note": "shapes from metrics.per_table[].pred_shape/gold_shape; mode_counts are per-table",
     "census_shadow": {
@@ -23,46 +23,50 @@
       "documents": [
         {
           "id": "32_real_census_table324",
-          "doc_cell_f1": 0.49291784702549574,
+          "doc_cell_f1": 0.0037313432835820895,
           "n_pred": 2,
           "n_exp": 2,
           "tables": [
             {
               "gold_index": 0,
-              "pred_index": 0,
-              "pred_shape": [
-                34,
-                2
-              ],
-              "gold_shape": [
-                34,
-                10
-              ],
-              "cell_f1": 0.0059701492537313425,
-              "shape_exact": false,
-              "tags": [
-                "under_col",
-                "wrong_shape",
-                "col_explode"
-              ],
-              "unmatched_gold": null
-            },
-            {
-              "gold_index": 1,
               "pred_index": 1,
               "pred_shape": [
                 31,
                 6
               ],
               "gold_shape": [
-                33,
-                6
+                34,
+                10
               ],
-              "cell_f1": 0.9326145552560646,
+              "cell_f1": 0.00591715976331361,
               "shape_exact": false,
               "tags": [
                 "under_row",
-                "wrong_shape"
+                "under_col",
+                "wrong_shape",
+                "row_explode",
+                "col_explode"
+              ],
+              "unmatched_gold": null
+            },
+            {
+              "gold_index": 1,
+              "pred_index": 0,
+              "pred_shape": [
+                34,
+                2
+              ],
+              "gold_shape": [
+                33,
+                6
+              ],
+              "cell_f1": 0.0,
+              "shape_exact": false,
+              "tags": [
+                "over_row",
+                "under_col",
+                "wrong_shape",
+                "col_explode"
               ],
               "unmatched_gold": null
             }
@@ -70,27 +74,27 @@
         },
         {
           "id": "R005_census_acs_sample",
-          "doc_cell_f1": 0.0,
+          "doc_cell_f1": null,
           "n_pred": 0,
-          "n_exp": 1,
+          "n_exp": 0,
           "tables": [
             {
               "gold_index": 0,
               "pred_index": -1,
               "pred_shape": [
-                0,
-                0
+                null,
+                null
               ],
               "gold_shape": [
-                5,
-                1
+                null,
+                null
               ],
-              "cell_f1": 0.0,
-              "shape_exact": false,
+              "cell_f1": null,
+              "shape_exact": null,
               "tags": [
-                "unmatched_gold"
+                "unknown"
               ],
-              "unmatched_gold": true
+              "unmatched_gold": null
             }
           ]
         }
@@ -110,7 +114,7 @@
           37,
           7
         ],
-        "cell_f1": 0.8411633109619687,
+        "cell_f1": 0.8437499999999999,
         "tables": [
           {
             "gold_index": 0,
@@ -126,7 +130,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.8411633109619687,
+            "cell_f1": 0.8437499999999999,
             "shape_exact": true,
             "unmatched_gold": null
           }
@@ -145,7 +149,7 @@
           32,
           4
         ],
-        "cell_f1": 0.8956521739130435,
+        "cell_f1": 1.0,
         "tables": [
           {
             "gold_index": 0,
@@ -161,7 +165,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.8956521739130435,
+            "cell_f1": 1.0,
             "shape_exact": true,
             "unmatched_gold": null
           }
@@ -180,7 +184,7 @@
           46,
           10
         ],
-        "cell_f1": 0.46551724137931033,
+        "cell_f1": 0.1947261663286004,
         "tables": [
           {
             "gold_index": 0,
@@ -196,7 +200,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.46551724137931033,
+            "cell_f1": 0.1947261663286004,
             "shape_exact": true,
             "unmatched_gold": null
           }
@@ -215,7 +219,7 @@
           7,
           7
         ],
-        "cell_f1": 0.7164179104477612,
+        "cell_f1": 0.7352941176470588,
         "tables": [
           {
             "gold_index": 0,
@@ -231,7 +235,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.7164179104477612,
+            "cell_f1": 0.7352941176470588,
             "shape_exact": true,
             "unmatched_gold": null
           }
@@ -295,17 +299,18 @@
         "tags": [
           "over_row",
           "over_col",
-          "wrong_shape"
+          "wrong_shape",
+          "row_explode"
         ],
         "pred": [
           37,
           12
         ],
         "gold": [
-          36,
+          32,
           11
         ],
-        "cell_f1": 0.8069073783359497,
+        "cell_f1": 0.33569739952718675,
         "tables": [
           {
             "gold_index": 0,
@@ -315,15 +320,16 @@
               12
             ],
             "gold": [
-              36,
+              32,
               11
             ],
             "tags": [
               "over_row",
               "over_col",
-              "wrong_shape"
+              "wrong_shape",
+              "row_explode"
             ],
-            "cell_f1": 0.8069073783359497,
+            "cell_f1": 0.33569739952718675,
             "shape_exact": false,
             "unmatched_gold": null
           }
@@ -332,18 +338,17 @@
       {
         "id": "31_real_background_checks",
         "tags": [
-          "under_row",
-          "wrong_shape"
+          "shape_exact"
         ],
         "pred": [
           58,
           25
         ],
         "gold": [
-          59,
+          58,
           25
         ],
-        "cell_f1": 0.8235765838011228,
+        "cell_f1": 0.847930283224401,
         "tables": [
           {
             "gold_index": 0,
@@ -353,15 +358,14 @@
               25
             ],
             "gold": [
-              59,
+              58,
               25
             ],
             "tags": [
-              "under_row",
-              "wrong_shape"
+              "shape_exact"
             ],
-            "cell_f1": 0.8235765838011228,
-            "shape_exact": false,
+            "cell_f1": 0.847930283224401,
+            "shape_exact": true,
             "unmatched_gold": null
           }
         ]
@@ -369,57 +373,63 @@
       {
         "id": "32_real_census_table324",
         "tags": [
+          "under_row",
           "under_col",
           "wrong_shape",
+          "row_explode",
           "col_explode",
-          "under_row"
+          "over_row"
         ],
         "pred": [
-          34,
-          2
+          31,
+          6
         ],
         "gold": [
           34,
           10
         ],
-        "cell_f1": 0.49291784702549574,
+        "cell_f1": 0.0037313432835820895,
         "tables": [
           {
             "gold_index": 0,
-            "pred_index": 0,
-            "pred": [
-              34,
-              2
-            ],
-            "gold": [
-              34,
-              10
-            ],
-            "tags": [
-              "under_col",
-              "wrong_shape",
-              "col_explode"
-            ],
-            "cell_f1": 0.0059701492537313425,
-            "shape_exact": false,
-            "unmatched_gold": null
-          },
-          {
-            "gold_index": 1,
             "pred_index": 1,
             "pred": [
               31,
               6
             ],
             "gold": [
+              34,
+              10
+            ],
+            "tags": [
+              "under_row",
+              "under_col",
+              "wrong_shape",
+              "row_explode",
+              "col_explode"
+            ],
+            "cell_f1": 0.00591715976331361,
+            "shape_exact": false,
+            "unmatched_gold": null
+          },
+          {
+            "gold_index": 1,
+            "pred_index": 0,
+            "pred": [
+              34,
+              2
+            ],
+            "gold": [
               33,
               6
             ],
             "tags": [
-              "under_row",
-              "wrong_shape"
+              "over_row",
+              "under_col",
+              "wrong_shape",
+              "col_explode"
             ],
-            "cell_f1": 0.9326145552560646,
+            "cell_f1": 0.0,
             "shape_exact": false,
             "unmatched_gold": null
           }
@@ -438,7 +448,7 @@
           50,
           8
         ],
-        "cell_f1": 0.9948979591836734,
+        "cell_f1": 0.9923273657289001,
         "tables": [
           {
             "gold_index": 0,
@@ -454,7 +464,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.9948979591836734,
+            "cell_f1": 0.9923273657289001,
             "shape_exact": true,
             "unmatched_gold": null
           }
@@ -514,7 +524,7 @@
           51,
           22
         ],
-        "cell_f1": 0.002063983488132095,
+        "cell_f1": 0.0,
         "tables": [
           {
             "gold_index": 0,
@@ -534,7 +544,7 @@
               "row_explode",
               "col_explode"
             ],
-            "cell_f1": 0.002063983488132095,
+            "cell_f1": 0.0,
             "shape_exact": false,
             "unmatched_gold": null
           }
@@ -606,7 +616,7 @@
           40,
           4
         ],
-        "cell_f1": 0.9947089947089947,
+        "cell_f1": 0.9893617021276596,
         "tables": [
           {
             "gold_index": 0,
@@ -622,7 +632,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.9947089947089947,
+            "cell_f1": 0.9893617021276596,
             "shape_exact": true,
             "unmatched_gold": null
           }
@@ -641,7 +651,7 @@
           21,
           6
         ],
-        "cell_f1": 0.7064676616915423,
+        "cell_f1": 0.4615384615384615,
         "tables": [
           {
             "gold_index": 0,
@@ -657,7 +667,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.6545454545454547,
+            "cell_f1": 0.35555555555555557,
             "shape_exact": true,
             "unmatched_gold": null
           },
@@ -675,7 +685,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.9444444444444444,
+            "cell_f1": 0.8823529411764706,
             "shape_exact": true,
             "unmatched_gold": null
           }
@@ -694,7 +704,7 @@
           56,
           7
         ],
-        "cell_f1": 0.9433962264150944,
+        "cell_f1": 0.912621359223301,
         "tables": [
           {
             "gold_index": 0,
@@ -710,7 +720,7 @@
             "tags": [
               "shape_exact"
             ],
-            "cell_f1": 0.9433962264150944,
+            "cell_f1": 0.912621359223301,
             "shape_exact": true,
             "unmatched_gold": null
           }
@@ -719,77 +729,69 @@
       {
         "id": "R005_census_acs_sample",
         "tags": [
-          "unmatched_gold"
+          "unknown"
         ],
         "pred": [
-          0,
-          0
+          null,
+          null
         ],
         "gold": [
-          5,
-          1
+          null,
+          null
         ],
-        "cell_f1": 0.0,
+        "cell_f1": null,
         "tables": [
           {
             "gold_index": 0,
             "pred_index": -1,
             "pred": [
-              0,
-              0
+              null,
+              null
             ],
             "gold": [
-              5,
-              1
+              null,
+              null
             ],
             "tags": [
-              "unmatched_gold"
+              "unknown"
             ],
-            "cell_f1": 0.0,
-            "shape_exact": false,
-            "unmatched_gold": true
+            "cell_f1": null,
+            "shape_exact": null,
+            "unmatched_gold": null
           }
         ]
       },
       {
         "id": "R008_cdc_mmwr_sample",
         "tags": [
-          "under_row",
-          "over_col",
-          "wrong_shape",
-          "row_explode",
-          "col_explode"
+          "unknown"
         ],
         "pred": [
-          4,
-          5
+          null,
+          null
         ],
         "gold": [
-          47,
-          2
+          null,
+          null
         ],
-        "cell_f1": 0.0,
+        "cell_f1": null,
         "tables": [
           {
             "gold_index": 0,
-            "pred_index": 0,
+            "pred_index": -1,
             "pred": [
-              4,
-              5
+              null,
+              null
             ],
             "gold": [
-              47,
-              2
+              null,
+              null
             ],
             "tags": [
-              "under_row",
-              "over_col",
-              "wrong_shape",
-              "row_explode",
-              "col_explode"
+              "unknown"
             ],
-            "cell_f1": 0.0,
-            "shape_exact": false,
+            "cell_f1": null,
+            "shape_exact": null,
             "unmatched_gold": null
           }
         ]
@@ -797,302 +799,34 @@
       {
         "id": "R009_sec_10q_sample",
         "tags": [
-          "under_row",
-          "over_col",
-          "wrong_shape",
-          "col_explode",
-          "unmatched_gold"
+          "unknown"
         ],
         "pred": [
-          4,
-          4
+          null,
+          null
         ],
         "gold": [
-          6,
-          2
+          null,
+          null
         ],
-        "cell_f1": 0.0,
+        "cell_f1": null,
         "tables": [
           {
             "gold_index": 0,
-            "pred_index": 0,
-            "pred": [
-              4,
-              4
-            ],
-            "gold": [
-              6,
-              2
-            ],
-            "tags": [
-              "under_row",
-              "over_col",
-              "wrong_shape",
-              "col_explode"
-            ],
-            "cell_f1": 0.0,
-            "shape_exact": false,
-            "unmatched_gold": null
-          },
-          {
-            "gold_index": 1,
             "pred_index": -1,
             "pred": [
-              0,
-              0
+              null,
+              null
             ],
             "gold": [
-              8,
-              2
+              null,
+              null
             ],
             "tags": [
-              "unmatched_gold"
+              "unknown"
             ],
-            "cell_f1": 0.0,
-            "shape_exact": false,
-            "unmatched_gold": true
-          },
-          {
-            "gold_index": 2,
-            "pred_index": -1,
-            "pred": [
-              0,
-              0
-            ],
-            "gold": [
-              12,
-              2
-            ],
-            "tags": [
-              "unmatched_gold"
-            ],
-            "cell_f1": 0.0,
-            "shape_exact": false,
-            "unmatched_gold": true
-          }
-        ]
-      },
-      {
-        "id": "R016_tabula_12s0324",
-        "tags": [
-          "over_row",
-          "over_col",
-          "wrong_shape",
-          "row_explode",
-          "under_col"
-        ],
-        "pred": [
-          31,
-          6
-        ],
-        "gold": [
-          3,
-          4
-        ],
-        "cell_f1": 0.2,
-        "tables": [
-          {
-            "gold_index": 0,
-            "pred_index": 1,
-            "pred": [
-              31,
-              6
-            ],
-            "gold": [
-              3,
-              4
-            ],
-            "tags": [
-              "over_row",
-              "over_col",
-              "wrong_shape",
-              "row_explode"
-            ],
-            "cell_f1": 0.28571428571428575,
-            "shape_exact": false,
-            "unmatched_gold": null
-          },
-          {
-            "gold_index": 1,
-            "pred_index": 0,
-            "pred": [
-              34,
-              2
-            ],
-            "gold": [
-              2,
-              3
-            ],
-            "tags": [
-              "over_row",
-              "under_col",
-              "wrong_shape",
-              "row_explode"
-            ],
-            "cell_f1": 0.0,
-            "shape_exact": false,
-            "unmatched_gold": null
-          }
-        ]
-      },
-      {
-        "id": "R017_tabula_argentina",
-        "tags": [
-          "shape_exact"
-        ],
-        "pred": [
-          32,
-          4
-        ],
-        "gold": [
-          32,
-          4
-        ],
-        "cell_f1": 0.8956521739130435,
-        "tables": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "pred": [
-              32,
-              4
-            ],
-            "gold": [
-              32,
-              4
-            ],
-            "tags": [
-              "shape_exact"
-            ],
-            "cell_f1": 0.8956521739130435,
-            "shape_exact": true,
-            "unmatched_gold": null
-          }
-        ]
-      },
-      {
-        "id": "R019_camelot_foo",
-        "tags": [
-          "shape_exact"
-        ],
-        "pred": [
-          7,
-          7
-        ],
-        "gold": [
-          7,
-          7
-        ],
-        "cell_f1": 0.7164179104477612,
-        "tables": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "pred": [
-              7,
-              7
-            ],
-            "gold": [
-              7,
-              7
-            ],
-            "tags": [
-              "shape_exact"
-            ],
-            "cell_f1": 0.7164179104477612,
-            "shape_exact": true,
-            "unmatched_gold": null
-          }
-        ]
-      },
-      {
-        "id": "R021_camelot_left_twocol",
-        "tags": [
-          "shape_exact"
-        ],
-        "pred": [
-          3,
-          10
-        ],
-        "gold": [
-          3,
-          10
-        ],
-        "cell_f1": 0.9174311926605504,
-        "tables": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "pred": [
-              3,
-              10
-            ],
-            "gold": [
-              3,
-              10
-            ],
-            "tags": [
-              "shape_exact"
-            ],
-            "cell_f1": 0.9600000000000001,
-            "shape_exact": true,
-            "unmatched_gold": null
-          },
-          {
-            "gold_index": 1,
-            "pred_index": 1,
-            "pred": [
-              5,
-              9
-            ],
-            "gold": [
-              5,
-              9
-            ],
-            "tags": [
-              "shape_exact"
-            ],
-            "cell_f1": 0.8813559322033898,
-            "shape_exact": true,
-            "unmatched_gold": null
-          }
-        ]
-      },
-      {
-        "id": "R022_camelot_superscript",
-        "tags": [
-          "over_row",
-          "over_col",
-          "wrong_shape"
-        ],
-        "pred": [
-          37,
-          12
-        ],
-        "gold": [
-          36,
-          11
-        ],
-        "cell_f1": 0.8069073783359497,
-        "tables": [
-          {
-            "gold_index": 0,
-            "pred_index": 0,
-            "pred": [
-              37,
-              12
-            ],
-            "gold": [
-              36,
-              11
-            ],
-            "tags": [
-              "over_row",
-              "over_col",
-              "wrong_shape"
-            ],
-            "cell_f1": 0.8069073783359497,
-            "shape_exact": false,
+            "cell_f1": null,
+            "shape_exact": null,
             "unmatched_gold": null
           }
         ]

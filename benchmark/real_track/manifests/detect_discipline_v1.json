@@ -2,7 +2,7 @@
   "suite": "detect_discipline",
   "version": 1,
   "policy": "Strict table COUNT only (tol=0). Page scope per doc. No ICDAR. Primary gate for over-detect Phase 1.",
-  "n_docs": 34,
+  "n_docs": 25,
   "documents": [
     {
       "id": "30_real_ca_warn_report",
@@ -315,40 +315,9 @@
       "bucket": "fp"
     },
     {
-      "id": "R002_irs_f1040",
-      "pdf": "corpus/compete_real/R002_irs_f1040.pdf",
-      "gold": "gold/count/R002_irs_f1040.json",
-      "expected_table_count": 0,
-      "expected_table_count_tol": 0,
-      "page_scope": "first_page",
-      "gold_pages": [
-        0
-      ],
-      "failure_families": [
-        "fp_form"
-      ],
-      "bucket": "fp"
-    },
-    {
       "id": "R006_fed_beigebook",
       "pdf": "corpus/compete_real/R006_fed_beigebook.pdf",
       "gold": "gold/count/R006_fed_beigebook.json",
-      "expected_table_count": 0,
-      "expected_table_count_tol": 0,
-      "page_scope": "first_page",
-      "gold_pages": [
-        0
-      ],
-      "failure_families": [
-        "fp_prose",
-        "over_detect"
-      ],
-      "bucket": "fp"
-    },
-    {
-      "id": "R007_nist_fips197",
-      "pdf": "corpus/compete_real/R007_nist_fips197.pdf",
-      "gold": "gold/count/R007_nist_fips197.json",
       "expected_table_count": 0,
       "expected_table_count_tol": 0,
       "page_scope": "first_page",
@@ -377,77 +346,34 @@
       "bucket": "fp"
     },
     {
-      "id": "R016_tabula_12s0324",
-      "pdf": "corpus/compete_real/R016_tabula_12s0324.pdf",
-      "gold": "gold/count/R016_tabula_12s0324.json",
-      "expected_table_count": 2,
-      "expected_table_count_tol": 0,
-      "page_scope": "all_pages",
-      "gold_pages": null,
-      "failure_families": [
-        "ruled",
-        "multi_table"
-      ],
-      "bucket": "multi"
-    },
-    {
-      "id": "R017_tabula_argentina",
-      "pdf": "corpus/compete_real/R017_tabula_argentina.pdf",
-      "gold": "gold/count/R017_tabula_argentina.json",
-      "expected_table_count": 1,
-      "expected_table_count_tol": 0,
-      "page_scope": "all_pages",
-      "gold_pages": null,
-      "failure_families": [
-        "ruled"
-      ],
-      "bucket": "single"
-    },
-    {
-      "id": "R019_camelot_foo",
-      "pdf": "corpus/compete_real/R019_camelot_foo.pdf",
-      "gold": "gold/count/R019_camelot_foo.json",
-      "expected_table_count": 1,
-      "expected_table_count_tol": 0,
-      "page_scope": "all_pages",
-      "gold_pages": null,
-      "failure_families": [
-        "ruled",
-        "over_detect_risk"
-      ],
-      "bucket": "single"
-    },
-    {
       "id": "R008_cdc_mmwr_sample",
       "pdf": "corpus/compete_real/R008_cdc_mmwr_sample.pdf",
       "gold": "gold/count/R008_cdc_mmwr_sample.json",
-      "expected_table_count": 1,
+      "expected_table_count": 0,
       "expected_table_count_tol": 0,
       "page_scope": "first_page",
       "gold_pages": [
         0
       ],
       "failure_families": [
-        "borderless",
-        "compete_real"
+        "fp_prose"
       ],
-      "bucket": "single"
+      "bucket": "fp"
     },
     {
       "id": "R009_sec_10q_sample",
       "pdf": "corpus/compete_real/R009_sec_10q_sample.pdf",
       "gold": "gold/count/R009_sec_10q_sample.json",
-      "expected_table_count": 3,
+      "expected_table_count": 0,
       "expected_table_count_tol": 0,
       "page_scope": "first_page",
       "gold_pages": [
         0
       ],
       "failure_families": [
-        "multi_table",
-        "financial"
+        "fp_form"
       ],
-      "bucket": "multi"
+      "bucket": "fp"
     },
     {
       "id": "R005_census_acs_sample",
@@ -465,70 +391,6 @@
       ],
       "bucket": "fp",
       "notes": "P0.3 PDF open: first page is ACS title, not a table. Keep n_exp=0. Do not import structure's old 5x1 stub. n_pred_all_pages is later-page noise after filter."
-    },
-    {
-      "id": "camelot_left_twocol",
-      "pdf": "downloads/camelot_left_twocol.pdf",
-      "gold": "gold/count/camelot_left_twocol.json",
-      "expected_table_count": 2,
-      "expected_table_count_tol": 0,
-      "page_scope": "first_page",
-      "gold_pages": [
-        0
-      ],
-      "failure_families": [
-        "multi_table",
-        "ruled"
-      ],
-      "bucket": "multi"
-    },
-    {
-      "id": "arxiv_download",
-      "pdf": "downloads/arxiv_1603.04467.pdf",
-      "gold": "gold/count/arxiv_download.json",
-      "expected_table_count": 0,
-      "expected_table_count_tol": 0,
-      "page_scope": "first_page",
-      "gold_pages": [
-        0
-      ],
-      "failure_families": [
-        "fp_prose",
-        "over_detect"
-      ],
-      "bucket": "fp"
-    },
-    {
-      "id": "nist_fips_download",
-      "pdf": "downloads/nist_fips197.pdf",
-      "gold": "gold/count/nist_fips_download.json",
-      "expected_table_count": 0,
-      "expected_table_count_tol": 0,
-      "page_scope": "first_page",
-      "gold_pages": [
-        0
-      ],
-      "failure_families": [
-        "fp_prose",
-        "over_detect"
-      ],
-      "bucket": "fp"
-    },
-    {
-      "id": "fed_beigebook_download",
-      "pdf": "downloads/fed_beigebook.pdf",
-      "gold": "gold/count/fed_beigebook_download.json",
-      "expected_table_count": 0,
-      "expected_table_count_tol": 0,
-      "page_scope": "first_page",
-      "gold_pages": [
-        0
-      ],
-      "failure_families": [
-        "fp_prose",
-        "over_detect"
-      ],
-      "bucket": "fp"
     }
   ]
 }

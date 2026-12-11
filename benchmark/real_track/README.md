@@ -21,12 +21,14 @@ Synthetic multi-lib boards are **regression only**. Primary quality claims come 
 
 | Suite | Purpose | Gold |
 |-------|---------|------|
-| `real_detect_smoke` | Detection smoke (count + optional bbox IoU) | Soft count / bbox (promote to T1) |
+| `detect_discipline` | Strict table counts (tol=0) | Count gold |
 | `real_structure` | Structure quality (phased 5→15→25 **real** docs; soft-gold seed n=5, G1 locked) | Full cell grids (T3) |
-| `real_fp_smoke` | Forms / chrome / prose over-detect | Expect 0 or low table count |
+| `real_fp_smoke_v1_strict` | Forms / chrome / prose over-detect | Expect 0 tables |
 | `geom_unit` (under `corpus/`) | ≤20 synthetic geometry units | Not a market scoreboard |
 
 Manifest index: [`manifests/README.md`](manifests/README.md).
+
+Gold rules, including what counts as a table: [`GOLD_POLICY.md`](GOLD_POLICY.md).
 
 ## Provenance & demotion (C0)
 
@@ -46,14 +48,14 @@ See `schema/gold_table_v1.md`. Structure core docs require `expected_tables[].ce
 |---------|-------------------|-----------|
 | **Product** Auto default | typically **on** (when implemented) | End-user multipage ledgers |
 | **`real_structure` / structure metrics** | **must be off** | Page-local gold; K27 exclusive ownership is per-page |
-| **`real_detect_smoke` (this harness)** | `unknown_or_default` until CLI flag exists | Smoke counts document- or page-level tables and records the policy note; structure eval still needs stitch **false** |
+| **`detect_discipline`** | Per-doc page scope with `--no-stitch` where needed | Strict counts document- or page-level tables and records the policy note; structure eval still needs stitch **false** |
 
 The CLI may not yet expose a stitch toggle. When it lands, structure runners must pass stitch off explicitly. Do not score structure F1 under stitched root tables against page-local gold.
 
 ## Freezes
 
 `freezes/*.json` - Steady regression lock is **`g2.json`** (core cell Auto **0.637**).  
-`g3_industry.json` is **INVALID** / revoked. Do not claim phase5 PASS.  
+Retired freezes are in `freezes/archive/`, including the revoked `g3_industry.json`.  
 Gate PASS/FAIL: [`docs/STATUS.md`](../../docs/STATUS.md) only.
 
 ## Latency
@@ -63,36 +65,9 @@ Freeze: [`freezes/latency_fast_v0.json`](freezes/latency_fast_v0.json) (P0.5).
 Probe script `budget_p95_ms=30000` is **informational**. Nightly required: `.github/workflows/nightly-latency-fast.yml` (Fast never full-page-renders).  
 Do not claim 30s→0.6s tightening until ubuntu-latest sample exists. GATE-5 is not claimed.
 
-## Harness scripts (PR6a / Phase 3 live smoke)
+## Validating
 
-```bash
-# IoU metrics unit tests (no binary)
-python3 benchmark/scripts/test_iou_metrics.py
-
-# Detect smoke dry-run (no binary required)
-python3 benchmark/scripts/run_real_detect_smoke.py --dry-run
-python3 benchmark/scripts/run_real_detect_smoke.py --help
-
-# Live detect smoke — release binary required
-# Option A: build first, then run
-cargo build --release -p pdfparser-cli
-python3 benchmark/scripts/run_real_detect_smoke.py
-
-# Option B: let the runner build release if missing
-python3 benchmark/scripts/run_real_detect_smoke.py --build
-
-# Optional: exit 1 on count mismatches / extract failures
-python3 benchmark/scripts/run_real_detect_smoke.py --strict
-
-# Limit docs / custom out
-python3 benchmark/scripts/run_real_detect_smoke.py --limit 3
-# → benchmark/real_track/results/real_detect_smoke_latest.json
-#    per-doc: n_pred, n_exp, ok; summary det_proxy (count-based P/R);
-#    stitch_multipage: "unknown_or_default"; structure_eval_needs_stitch_false: true
-
-# ICDAR refuse (always green in this tree)
-python3 benchmark/scripts/assert_no_icdar.py
-```
+Use `benchmark/scripts/validate.py`; see the table in [the plan](../../docs/implementation-plan-table-accuracy-cycle.md) (section 1). It runs these suites without changing committed results.
 
 **Release CLI note:** build with `cargo build --release -p pdfparser-cli` (binary at
 `target/release/pdfparser`). There is no required `benchmark/scripts/build_release_cli.sh`;

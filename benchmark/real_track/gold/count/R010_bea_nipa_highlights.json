@@ -2,7 +2,6 @@
   "id": "R010_bea_nipa_highlights",
   "schema_version": 1,
   "track": "detect_discipline",
-  "status": "reviewed",
   "source": "benchmark/corpus/real/R010_bea_nipa_highlights.pdf",
   "pdf": "corpus/real/R010_bea_nipa_highlights.pdf",
   "expected_table_count": 1,
@@ -12,10 +11,22 @@
     "encoding",
     "over_detect_risk"
   ],
-  "builder": "human_pdf_open_p0.3",
-  "reviewed_at": "2026-08-08T12:00:00+00:00",
-  "notes": "P0.3 (2026-08-08): Opened corpus/real/R010_bea_nipa_highlights.pdf (18 pp BEA GDP advance 2024-01). gold_pages=[7] is 1-based page 8 = Table 1 Real GDP percent change — ONE wide ruled statistical grid (not 2). p1–3 press-release prose+chart; p7 is table-of-tables list (not a data table). Discipline live 2 vs 1 (lattice+stream) is genuine over-detect, not a gold-count error — keep n_exp=1. Structure T3 is 51x22 on the same page; pred 4x3 is P5.1c quality, not a count change. Do not silently bump expected count to match n_pred=2.",
   "gold_pages": [
     7
-  ]
+  ],
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [],
+    "scope": "Table count checked by eye against a rendered page.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "human_pdf_open_p0.3",
+      "reviewed_at": "2026-08-08T12:00:00+00:00",
+      "notes": "P0.3 (2026-08-08): Opened corpus/real/R010_bea_nipa_highlights.pdf (18 pp BEA GDP advance 2024-01). gold_pages=[7] is 1-based page 8 = Table 1 Real GDP percent change — ONE wide ruled statistical grid (not 2). p1–3 press-release prose+chart; p7 is table-of-tables list (not a data table). Discipline live 2 vs 1 (lattice+stream) is genuine over-detect, not a gold-count error — keep n_exp=1. Structure T3 is 51x22 on the same page; pred 4x3 is P5.1c quality, not a count change. Do not silently bump expected count to match n_pred=2."
+    }
+  }
 }

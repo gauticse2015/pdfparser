@@ -2,7 +2,6 @@
   "id": "44_real_spanning_cells",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "Tabula test fixture (spanning_cells.pdf)",
   "source_url": "https://github.com/tabulapdf/tabula-java/raw/master/src/test/resources/technology/tabula/spanning_cells.pdf",
   "source": "benchmark/corpus/real/44_real_spanning_cells.pdf",
@@ -16,12 +15,9 @@
     "col_span",
     "multi_table"
   ],
-  "builder": "vision_layout + camelot_lattice_validate",
   "peer_primary": "camelot_lattice",
   "vision_page_png": "benchmark/real_track/gold/drafts/vision_h2/44_real_spanning_cells_p1.png",
-  "review_notes": "Vision: Table A4-12 multi-scenario server UEC + Table A4-13 mid/high-end. Lattice peer for cell values. Spot-check Improved Server closets + High-end row. Quality-gate HIGH 21/21; promoted for G1 2026-07-12.",
   "built_at": "2026-07-12T08:48:08.477951+00:00",
-  "policy": "Human-process: vision+peer+quality HIGH. Not pdfparser. stitch_multipage=false.",
   "expected_table_count": 2,
   "expected_table_count_tol": 0,
   "expected_tables": [
@@ -265,5 +261,23 @@
     "mismatches": []
   },
   "struggle": true,
-  "reviewed_at": "2026-07-12T08:48:08.477951+00:00"
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "camelot",
+      "vision"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "vision_layout + camelot_lattice_validate",
+      "review_notes": "Vision: Table A4-12 multi-scenario server UEC + Table A4-13 mid/high-end. Lattice peer for cell values. Spot-check Improved Server closets + High-end row. Quality-gate HIGH 21/21; promoted for G1 2026-07-12.",
+      "reviewed_at": "2026-07-12T08:48:08.477951+00:00",
+      "policy": "Human-process: vision+peer+quality HIGH. Not pdfparser. stitch_multipage=false."
+    }
+  }
 }

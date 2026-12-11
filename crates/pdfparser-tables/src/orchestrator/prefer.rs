@@ -143,10 +143,7 @@ pub(crate) fn demote_lattice_column_slices(mut cands: Vec<Table>) -> Vec<Table> 
         let overlaps_wide = wide_streams
             .iter()
             .any(|&wb| region_overlap(t.bbox, wb) >= 0.25 || geom::iou(t.bbox, wb) >= 0.20);
-        if overlaps_wide {
-            return false;
-        }
-        true
+        !overlaps_wide
     });
     // Soft demote remaining overlapping 2-col lattices.
     for t in &mut cands {

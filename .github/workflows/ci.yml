@@ -67,16 +67,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: IoU unit tests
-        run: python3 benchmark/scripts/test_iou_metrics.py
-      - name: Latency freeze unit tests
-        run: python3 benchmark/scripts/test_latency_freeze.py
-      - name: Assert no ICDAR
-        run: python3 benchmark/scripts/assert_no_icdar.py
-      - name: Phase gate 0 (measurement foundation)
-        run: python3 benchmark/scripts/check_phase_gates.py --phase 0
-      - name: Owned-gate checker + dump-compare unit tests
-        run: python3 benchmark/scripts/test_check_phase_gates.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install what the gold checks need
+        run: pip install -r benchmark/requirements-validate.txt
+      # The list of checks lives in validate.py, so CI and local runs match.
+      - name: Python unit tests, policy and gold checks
+        run: python3 benchmark/scripts/validate.py pr --only python
 
   # Policy: never allow ICDAR competition PDFs/gold under benchmark data trees
   assert-no-icdar:
@@ -110,5 +108,5 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - name: Owned-only gates (no ICDAR metrics)
-        run: python3 benchmark/scripts/check_phase_gates.py --owned-only
+      - name: Owned gates (no ICDAR metrics)
+        run: python3 benchmark/scripts/check_owned_gates.py
