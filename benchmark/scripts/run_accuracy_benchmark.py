@@ -722,6 +722,8 @@ def main() -> None:
     lib_names = list(adapters.keys())
     out = {
         "benchmark": "pdfparser-accuracy-v2",
+        # Results with a different scorer_version (none before TA-2) aren't comparable.
+        "scorer_version": M.SCORER_VERSION,
         "suite": args.suite,
         "tier": args.tier,
         "libraries": lib_names,

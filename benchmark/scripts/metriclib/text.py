@@ -16,6 +16,10 @@ def normalize_text(s: str) -> str:
     return s.strip()
 
 
+# DEC-7: goldens keep the dash printed on the page; scoring treats these as one character.
+_DASHES = str.maketrans({c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d"})
+
+
 def normalize_cell(s: str) -> str:
     """Aggressive normalize for cell matching."""
     s = normalize_text(s)
@@ -23,15 +27,33 @@ def normalize_cell(s: str) -> str:
     s = re.sub(r"\s+", " ", s)
     # collapse common MuPDF underscore corruption: "TOKEN SIDE L" vs TOKEN_SIDE_L
     s = s.replace(" _", "_").replace("_ ", "_")
-    s = s.lower().strip()
-    # strip currency/comma noise for numeric soft match handled separately
-    return s
+    s = s.translate(_DASHES)
+    return s.lower().strip()
+
+
+# A number with an optional currency, sign or accounting parentheses, thousands groups
+# separated by a comma or a space, a decimal part, and an optional percent sign.
+_NUMBER = re.compile(
+    r"^(?P<open>\()?\s*(?P<sign1>[-+])?\s*(?P<cur>[$€£¥])?\s*(?P<sign2>[-+])?\s*"
+    r"(?P<int>\d{1,3}(?:[, ]\d{3})+|\d+)(?P<dec>\.\d+)?\s*(?P<pct>%)?\s*(?P<close>\))?$"
+)
 
 
 def normalize_numeric_soft(s: str) -> str:
-    s = normalize_cell(s)
-    s = s.replace(",", "").replace("$", "").replace("%", "")
-    return s
+    """Canonical form of a numeric cell, or "" when the cell isn't a single number.
+
+    Thousands separators (comma or space) are ignored, so `98 452`, `98,452` and `98452`
+    match. Units are kept: `100%`, `$100` and `100` are three different values. A comma
+    that isn't a thousands separator stops the match, so `1,5` never matches `15`.
+    """
+    m = _NUMBER.match(normalize_cell(s))
+    if not m or bool(m["open"]) != bool(m["close"]):
+        return ""
+    if m["sign1"] and m["sign2"]:
+        return ""
+    negative = bool(m["open"]) or (m["sign1"] or m["sign2"]) == "-"
+    digits = re.sub(r"[, ]", "", m["int"]) + (m["dec"] or "")
+    return f"{m['cur'] or ''}|{'-' if negative else ''}{digits}|{m['pct'] or ''}"
 
 
 # ─────────────────────────── text metrics ───────────────────────────

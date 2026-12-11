@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from .tables import table_detection_metrics
+from .tables import _max_weight_assignment, table_detection_metrics
 
 
 def rect_iou(a: dict, b: dict) -> float:
@@ -32,7 +32,7 @@ def table_detection_metrics_iou(
     gold_tables: list,
     iou_thresh: float = 0.5,
 ) -> dict[str, Any]:
-    """BBox IoU bipartite greedy matching for detection F1.
+    """BBox IoU one-to-one matching for detection F1.
 
     Each table is a dict with optional `bbox` {x0,y0,x1,y1} and optional `page`.
     Tables without bbox fall back to count-based metrics only (see match_mode).
@@ -83,27 +83,28 @@ def table_detection_metrics_iou(
         base["iou_thresh"] = iou_thresh
         return base
 
-    # Greedy: all (pred, gold) pairs sorted by IoU desc; same page required.
-    pairs_cand = []
+    # One-to-one pairing on the same page, above the threshold: as many pairs as possible,
+    # then the highest total IoU. Greedy by IoU could pair a box that overlaps two golds
+    # with the wrong one and lose a match.
+    iou = {}
     for pi, pp, pb in p_boxes:
         if pb is None:
             continue
         for gi, gp, gb in g_boxes:
-            if pp != gp:
-                continue
-            iou = rect_iou(pb, gb)
-            if iou >= iou_thresh:
-                pairs_cand.append((iou, pi, gi))
-    pairs_cand.sort(reverse=True)
-
-    used_p, used_g = set(), set()
+            if pp == gp:
+                v = rect_iou(pb, gb)
+                if v >= iou_thresh:
+                    iou[(pi, gi)] = v
     pairs = []
-    for iou, pi, gi in pairs_cand:
-        if pi in used_p or gi in used_g:
-            continue
-        used_p.add(pi)
-        used_g.add(gi)
-        pairs.append({"pred_i": pi, "gold_i": gi, "iou": iou})
+    if iou:
+        # Each IoU is at most 1, so one more pair always outweighs any IoU total.
+        per_pair = float(len(g_boxes) + 1)
+        weight = [[(per_pair + iou[(pi, gi)]) if (pi, gi) in iou else 0.0 for gi, _, _ in g_boxes] for pi, _, _ in p_boxes]
+        assignment = _max_weight_assignment(weight)
+        for pi, gi in enumerate(assignment):
+            if gi >= 0 and (pi, gi) in iou:
+                pairs.append({"pred_i": pi, "gold_i": gi, "iou": iou[(pi, gi)]})
+        pairs.sort(key=lambda x: -x["iou"])
 
     # Unmatched preds without bbox count as FP; unmatched gold as FN.
     n_pred = len(p_boxes)
