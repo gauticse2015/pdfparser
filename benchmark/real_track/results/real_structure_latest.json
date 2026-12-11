@@ -1,8 +1,8 @@
 {
   "suite": "real_structure",
   "version": 1,
-  "generated_at": "2026-12-10T16:07:08.088171+00:00",
-  "binary": "target/release/pdfparser",
+  "generated_at": "2026-12-11T07:23:43.200185+00:00",
+  "binary": "/Users/gautam/Desktop/DataAnnotation/pdfparser/target/release/pdfparser",
   "manifest": "benchmark/real_track/manifests/real_structure_v0.json",
   "g1_ready": true,
   "g1_min_docs": 15,
@@ -21,11 +21,11 @@
         "n_docs": 18,
         "n_ok": 18,
         "n_fail": 0,
-        "micro_cell_f1": 0.6789606260859801,
-        "micro_shape_exact_rate": 0.7333333333333333,
-        "micro_det_count_f1": 0.8888888888888888,
-        "micro_det_iou_f1": 0.9666666666666667,
-        "micro_score_0_100": 72.63202086953267,
+        "micro_cell_f1": 0.6122939594193134,
+        "micro_shape_exact_rate": 0.6666666666666666,
+        "micro_det_count_f1": 0.8611111111111112,
+        "micro_det_iou_f1": 0.9333333333333333,
+        "micro_score_0_100": 68.04868753619934,
         "note": "soft progressive scores; G1 not claimed"
       },
       "documents": [
@@ -39,7 +39,7 @@
             "multi_page",
             "government_layout"
           ],
-          "elapsed_s": 0.085,
+          "elapsed_s": 0.087,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -241,40 +241,40 @@
             "irregular_grid",
             "visible_rules"
           ],
-          "elapsed_s": 0.009,
+          "elapsed_s": 0.011,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
           "metrics": {
             "detection_count": {
               "skipped": false,
-              "expected": 1,
+              "expected": 3,
               "predicted": 1,
               "tp": 1,
               "fp": 0,
-              "fn": 0,
+              "fn": 2,
               "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "exact": true,
-              "within_tolerance": true,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "exact": false,
+              "within_tolerance": false,
               "tolerance": 0
             },
             "detection_iou": {
               "skipped": false,
               "match_mode": "iou",
-              "expected": 1,
+              "expected": 3,
               "predicted": 1,
               "tp": 1,
               "fp": 0,
-              "fn": 0,
+              "fn": 2,
               "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
               "pairs": [
                 {
                   "pred_i": 0,
-                  "gold_i": 0,
+                  "gold_i": 2,
                   "iou": 0.9966936954177747
                 }
               ],
@@ -282,49 +282,97 @@
             },
             "structure": {
               "skipped": false,
-              "row_accuracy": 1.0,
-              "col_accuracy": 1.0,
-              "shape_exact_rate": 1.0,
-              "n_gold_tables": 1,
+              "row_accuracy": 0.0,
+              "col_accuracy": 0.3333333333333333,
+              "shape_exact_rate": 0.0,
+              "n_gold_tables": 3,
               "n_pred_tables": 1
             },
             "cell": {
               "skipped": false,
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "tp": 127,
-              "fp": 0,
-              "fn": 0
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 3,
+              "fn": 154
             },
             "per_table": [
               {
                 "gold_index": 0,
                 "pred_index": 0,
                 "gold_shape": [
-                  32,
+                  3,
                   4
                 ],
                 "pred_shape": [
                   32,
                   4
                 ],
-                "row_exact": true,
+                "row_exact": false,
                 "col_exact": true,
-                "shape_exact": true,
-                "cell_precision": 1.0,
-                "cell_recall": 1.0,
-                "cell_f1": 1.0,
-                "cells_matched": 127,
-                "gold_nonzero_cells": 127,
-                "tp": 127,
+                "shape_exact": false,
+                "cell_precision": 0.0,
+                "cell_recall": 0.0,
+                "cell_f1": 0.0,
+                "cells_matched": 0,
+                "gold_nonzero_cells": 9,
+                "tp": 0,
+                "fp": 3,
+                "fn": 9
+              },
+              {
+                "gold_index": 1,
+                "pred_index": -1,
+                "gold_shape": [
+                  4,
+                  5
+                ],
+                "pred_shape": [
+                  0,
+                  0
+                ],
+                "row_exact": false,
+                "col_exact": false,
+                "shape_exact": false,
+                "cell_precision": 0.0,
+                "cell_recall": 0.0,
+                "cell_f1": 0.0,
+                "cells_matched": 0,
+                "gold_nonzero_cells": 18,
+                "tp": 0,
                 "fp": 0,
-                "fn": 0
+                "fn": 18,
+                "unmatched_gold": true
+              },
+              {
+                "gold_index": 2,
+                "pred_index": -1,
+                "gold_shape": [
+                  32,
+                  4
+                ],
+                "pred_shape": [
+                  0,
+                  0
+                ],
+                "row_exact": false,
+                "col_exact": false,
+                "shape_exact": false,
+                "cell_precision": 0.0,
+                "cell_recall": 0.0,
+                "cell_f1": 0.0,
+                "cells_matched": 0,
+                "gold_nonzero_cells": 127,
+                "tp": 0,
+                "fp": 0,
+                "fn": 127,
+                "unmatched_gold": true
               }
             ],
-            "score_0_100": 100.0,
+            "score_0_100": 17.5,
             "n_pred": 1,
-            "n_exp": 1,
+            "n_exp": 3,
             "page_filter": {
               "gold_pages": [
                 0
@@ -353,7 +401,7 @@
             "name_address_money",
             "col_merge"
           ],
-          "elapsed_s": 0.048,
+          "elapsed_s": 0.043,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -599,7 +647,7 @@
             "multi_table",
             "government_health"
           ],
-          "elapsed_s": 0.006,
+          "elapsed_s": 0.007,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -745,7 +793,7 @@
             "financial_columns",
             "continued_table"
           ],
-          "elapsed_s": 0.006,
+          "elapsed_s": 0.007,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -969,7 +1017,7 @@
             "col_collapse",
             "multi_level_header"
           ],
-          "elapsed_s": 0.016,
+          "elapsed_s": 0.014,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -1109,7 +1157,7 @@
             "visible_rules",
             "multi_level_header"
           ],
-          "elapsed_s": 0.008,
+          "elapsed_s": 0.007,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -1221,7 +1269,7 @@
             "government_layout",
             "wide_tables"
           ],
-          "elapsed_s": 0.739,
+          "elapsed_s": 0.718,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -2372,7 +2420,7 @@
             "government_layout",
             "col_collapse"
           ],
-          "elapsed_s": 0.59,
+          "elapsed_s": 0.582,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -2746,7 +2794,7 @@
             "government_health",
             "multi_level_structure"
           ],
-          "elapsed_s": 0.008,
+          "elapsed_s": 0.007,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -3006,7 +3054,7 @@
             "dense_rows",
             "borderless_like"
           ],
-          "elapsed_s": 0.459,
+          "elapsed_s": 0.456,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -3118,7 +3166,7 @@
             "compete_real",
             "title_page_not_table"
           ],
-          "elapsed_s": 46.646,
+          "elapsed_s": 46.268,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -3757,7 +3805,7 @@
             "phase2_expand",
             "compete_real"
           ],
-          "elapsed_s": 1.282,
+          "elapsed_s": 1.28,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -3832,7 +3880,7 @@
             "phase2_expand",
             "compete_real"
           ],
-          "elapsed_s": 2.32,
+          "elapsed_s": 2.371,
           "cli_preset": "Auto",
           "cli_stitch_multipage": false,
           "status": "ok",
@@ -3906,11 +3954,11 @@
     "n_docs": 18,
     "n_ok": 18,
     "n_fail": 0,
-    "micro_cell_f1": 0.6789606260859801,
-    "micro_shape_exact_rate": 0.7333333333333333,
-    "micro_det_count_f1": 0.8888888888888888,
-    "micro_det_iou_f1": 0.9666666666666667,
-    "micro_score_0_100": 72.63202086953267,
+    "micro_cell_f1": 0.6122939594193134,
+    "micro_shape_exact_rate": 0.6666666666666666,
+    "micro_det_count_f1": 0.8611111111111112,
+    "micro_det_iou_f1": 0.9333333333333333,
+    "micro_score_0_100": 68.04868753619934,
     "note": "soft progressive scores; G1 not claimed"
   },
   "documents": [
@@ -3924,7 +3972,7 @@
         "multi_page",
         "government_layout"
       ],
-      "elapsed_s": 0.085,
+      "elapsed_s": 0.087,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -4126,40 +4174,40 @@
         "irregular_grid",
         "visible_rules"
       ],
-      "elapsed_s": 0.009,
+      "elapsed_s": 0.011,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
       "metrics": {
         "detection_count": {
           "skipped": false,
-          "expected": 1,
+          "expected": 3,
           "predicted": 1,
           "tp": 1,
           "fp": 0,
-          "fn": 0,
+          "fn": 2,
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "exact": true,
-          "within_tolerance": true,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "exact": false,
+          "within_tolerance": false,
           "tolerance": 0
         },
         "detection_iou": {
           "skipped": false,
           "match_mode": "iou",
-          "expected": 1,
+          "expected": 3,
           "predicted": 1,
           "tp": 1,
           "fp": 0,
-          "fn": 0,
+          "fn": 2,
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
           "pairs": [
             {
               "pred_i": 0,
-              "gold_i": 0,
+              "gold_i": 2,
               "iou": 0.9966936954177747
             }
           ],
@@ -4167,49 +4215,97 @@
         },
         "structure": {
           "skipped": false,
-          "row_accuracy": 1.0,
-          "col_accuracy": 1.0,
-          "shape_exact_rate": 1.0,
-          "n_gold_tables": 1,
+          "row_accuracy": 0.0,
+          "col_accuracy": 0.3333333333333333,
+          "shape_exact_rate": 0.0,
+          "n_gold_tables": 3,
           "n_pred_tables": 1
         },
         "cell": {
           "skipped": false,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 127,
-          "fp": 0,
-          "fn": 0
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 154
         },
         "per_table": [
           {
             "gold_index": 0,
             "pred_index": 0,
             "gold_shape": [
-              32,
+              3,
               4
             ],
             "pred_shape": [
               32,
               4
             ],
-            "row_exact": true,
+            "row_exact": false,
             "col_exact": true,
-            "shape_exact": true,
-            "cell_precision": 1.0,
-            "cell_recall": 1.0,
-            "cell_f1": 1.0,
-            "cells_matched": 127,
-            "gold_nonzero_cells": 127,
-            "tp": 127,
+            "shape_exact": false,
+            "cell_precision": 0.0,
+            "cell_recall": 0.0,
+            "cell_f1": 0.0,
+            "cells_matched": 0,
+            "gold_nonzero_cells": 9,
+            "tp": 0,
+            "fp": 3,
+            "fn": 9
+          },
+          {
+            "gold_index": 1,
+            "pred_index": -1,
+            "gold_shape": [
+              4,
+              5
+            ],
+            "pred_shape": [
+              0,
+              0
+            ],
+            "row_exact": false,
+            "col_exact": false,
+            "shape_exact": false,
+            "cell_precision": 0.0,
+            "cell_recall": 0.0,
+            "cell_f1": 0.0,
+            "cells_matched": 0,
+            "gold_nonzero_cells": 18,
+            "tp": 0,
             "fp": 0,
-            "fn": 0
+            "fn": 18,
+            "unmatched_gold": true
+          },
+          {
+            "gold_index": 2,
+            "pred_index": -1,
+            "gold_shape": [
+              32,
+              4
+            ],
+            "pred_shape": [
+              0,
+              0
+            ],
+            "row_exact": false,
+            "col_exact": false,
+            "shape_exact": false,
+            "cell_precision": 0.0,
+            "cell_recall": 0.0,
+            "cell_f1": 0.0,
+            "cells_matched": 0,
+            "gold_nonzero_cells": 127,
+            "tp": 0,
+            "fp": 0,
+            "fn": 127,
+            "unmatched_gold": true
           }
         ],
-        "score_0_100": 100.0,
+        "score_0_100": 17.5,
         "n_pred": 1,
-        "n_exp": 1,
+        "n_exp": 3,
         "page_filter": {
           "gold_pages": [
             0
@@ -4238,7 +4334,7 @@
         "name_address_money",
         "col_merge"
       ],
-      "elapsed_s": 0.048,
+      "elapsed_s": 0.043,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -4484,7 +4580,7 @@
         "multi_table",
         "government_health"
       ],
-      "elapsed_s": 0.006,
+      "elapsed_s": 0.007,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -4630,7 +4726,7 @@
         "financial_columns",
         "continued_table"
       ],
-      "elapsed_s": 0.006,
+      "elapsed_s": 0.007,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -4854,7 +4950,7 @@
         "col_collapse",
         "multi_level_header"
       ],
-      "elapsed_s": 0.016,
+      "elapsed_s": 0.014,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -4994,7 +5090,7 @@
         "visible_rules",
         "multi_level_header"
       ],
-      "elapsed_s": 0.008,
+      "elapsed_s": 0.007,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -5106,7 +5202,7 @@
         "government_layout",
         "wide_tables"
       ],
-      "elapsed_s": 0.739,
+      "elapsed_s": 0.718,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -6257,7 +6353,7 @@
         "government_layout",
         "col_collapse"
       ],
-      "elapsed_s": 0.59,
+      "elapsed_s": 0.582,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -6631,7 +6727,7 @@
         "government_health",
         "multi_level_structure"
       ],
-      "elapsed_s": 0.008,
+      "elapsed_s": 0.007,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -6891,7 +6987,7 @@
         "dense_rows",
         "borderless_like"
       ],
-      "elapsed_s": 0.459,
+      "elapsed_s": 0.456,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -7003,7 +7099,7 @@
         "compete_real",
         "title_page_not_table"
       ],
-      "elapsed_s": 46.646,
+      "elapsed_s": 46.268,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -7642,7 +7738,7 @@
         "phase2_expand",
         "compete_real"
       ],
-      "elapsed_s": 1.282,
+      "elapsed_s": 1.28,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",
@@ -7717,7 +7813,7 @@
         "phase2_expand",
         "compete_real"
       ],
-      "elapsed_s": 2.32,
+      "elapsed_s": 2.371,
       "cli_preset": "Auto",
       "cli_stitch_multipage": false,
       "status": "ok",

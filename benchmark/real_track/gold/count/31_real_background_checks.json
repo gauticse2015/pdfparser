@@ -13,14 +13,17 @@
   "gold_pages": [
     0
   ],
-  "status": "ai_reviewed",
+  "status": "human_reviewed",
   "provenance": {
     "reviewer": "Claude Opus 5.5 (AI)",
     "method": "pdf_visual",
-    "reviewed_at": "2026-12-10",
+    "reviewed_at": "2026-12-11",
     "draft_tools": [],
     "scope": "Table count checked by eye against a rendered page.",
-    "human_signoff": null,
+    "human_signoff": {
+      "by": "gauticse2015",
+      "at": "2026-12-11"
+    },
     "prior_claims": {
       "status": "reviewed",
       "builder": "human_count_from_layout_review",

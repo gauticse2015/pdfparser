@@ -138,17 +138,20 @@
     "rationale": "Nested tables may be extracted as separate tables. Gold records the parent link via nested_in / cell_annotations so eval and humans know table 1 lives inside table 0 row 5. Full nested cell JSON not required.",
     "parser_requirement": "Detecting two tables on the page is sufficient. Nested-in-cell extraction is optional; if only separate tables are returned, match both grids."
   },
-  "status": "ai_reviewed",
+  "status": "human_reviewed",
   "provenance": {
     "reviewer": "Claude Opus 5.5 (AI)",
     "method": "pdf_visual",
-    "reviewed_at": "2026-12-10",
+    "reviewed_at": "2026-12-11",
     "draft_tools": [
       "pdfplumber",
       "vision"
     ],
     "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
-    "human_signoff": null,
+    "human_signoff": {
+      "by": "gauticse2015",
+      "at": "2026-12-11"
+    },
     "prior_claims": {
       "status": "reviewed",
       "builder": "vision_layout + pdfplumber_validate",

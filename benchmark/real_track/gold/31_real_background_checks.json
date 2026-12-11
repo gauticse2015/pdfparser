@@ -1617,17 +1617,20 @@
     "Pre-Pawn *Other": "stream col 9 header, value often col 10",
     "Redemption *Other": "stream col 13 header, value often col 14"
   },
-  "status": "ai_reviewed",
+  "status": "human_reviewed",
   "provenance": {
     "reviewer": "Claude Opus 5.5 (AI)",
     "method": "pdf_visual",
-    "reviewed_at": "2026-12-10",
+    "reviewed_at": "2026-12-11",
     "draft_tools": [
       "camelot",
       "vision"
     ],
     "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
-    "human_signoff": null,
+    "human_signoff": {
+      "by": "gauticse2015",
+      "at": "2026-12-11"
+    },
     "prior_claims": {
       "status": "reviewed",
       "builder": "vision_primary + camelot_stream_verify",

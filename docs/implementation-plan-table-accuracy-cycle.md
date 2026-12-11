@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| **Status** | Active. TA-0 and TA-1 published in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56), with all 8 CI checks passing; TA-0 closes when it merges. TA-1: every item but GLD-16 is done and re-verified; human sign-off (GLD-16) is open |
-| **Date** | 2026-12-10; re-verified and published 2026-12-11 |
-| **Base commit** | `511bfef` (`main`) |
+| **Status** | Active. TA-0 and TA-1 complete on 2026-12-11 (TA-0 merged in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56); GLD-16 signed off). TA-2 in progress |
+| **Date** | 2026-12-10; TA-0 and TA-1 closed 2026-12-11 |
+| **Base commit** | `511bfef` (`main`) at the start of the cycle; TA-0 and TA-1 merged as `028265e` |
 | **Scope** | Goldens, validation, benchmark and gate fixes, crash hardening, data-loss fixes, font fixes, `TJ` split, cleanup, accuracy improvements |
 | **Evidence** | [`library-review-2026-12-10.md`](library-review-2026-12-10.md), [`table-accuracy-assessment-2026-12-10.md`](table-accuracy-assessment-2026-12-10.md) |
 | **Gate board** | [`STATUS.md`](STATUS.md) stays the only place for gate PASS/FAIL |
@@ -80,7 +80,7 @@ These figures were measured on `511bfef`, with `cargo test` at 280 passing. Mean
 | Measure | Value | Note |
 |---|--:|---|
 | Core cell F1, old goldens | 0.706 | Docs claim 0.770; not reproducible |
-| Cell F1, corrected goldens (TA-1) | **0.679** | Current scorer; 15 docs with cell scores |
+| Cell F1, corrected goldens (TA-1) | **0.679** | Current scorer; 15 docs with cell scores. 0.612 after doc 33 gained 2 tables at GLD-16 sign-off |
 | Cell F1, corrected goldens and false-positive fix | About 0.63 | Estimate: 0.655 measured before DEC-3 changed doc 37. TA-2 measures it |
 | Shape exact, corrected goldens | 0.733 | 0.667 on the old goldens |
 | Detection count F1, corrected goldens | 0.889 | R008 and R009 false positives now visible (DEC-1); 18 docs |
@@ -189,9 +189,9 @@ All answered by the project owner on 2026-12-10. Each took the recommendation.
 ### Setup
 
 - [x] **SET-1** [S] Revert the modified `real_structure_latest.json` in the working tree, since its score came from uncorrected goldens. Done 2026-12-10. It can be regenerated with `run_real_structure.py`.
-- [ ] **SET-2** [S] Commit this plan, the review, and the assessment, and merge to `main`. Done when: merged to `main`.
+- [x] **SET-2** [S] Commit this plan, the review, and the assessment, and merge to `main`. Done when: merged to `main`.
   Deferred: by owner's choice, all TA-0 changes stay local and uncommitted until the owner publishes them at the end of the session, 2026-12-10.
-  Published 2026-12-11: TA-0 and TA-1 are one commit, `11dd059`, on branch `ta-0-1-goldens-validation`, in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) against `main`. All 8 CI checks pass. Tick this item when the PR merges.
+  Published 2026-12-11: TA-0 and TA-1 are one commit, `11dd059`, on branch `ta-0-1-goldens-validation`, in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) against `main`. All 8 CI checks pass. Merged to `main` as `028265e` on 2026-12-11.
 - [x] **SET-3** [S] Save the crash files and review code from temporary storage. Done 2026-12-10:
   - `benchmark/corpus/robustness/`: 58 PDFs (55 `default`, 3 `stress`), generators, and reviewer repros. **Local only and gitignored,** following the disclosure decision below.
   - `MANIFEST.json` (SHA-256 and baseline outcome per file) and `README.md`: tracked.
@@ -208,9 +208,9 @@ The repo is public, and `SECURITY.md` asks that exploitable issues not be disclo
 
 - [x] All decisions have a recorded answer. See above.
 - [x] Crash corpus saved and failure counts reproduce. Three runs of `run_robustness_corpus.py --check` gave 39 exit 0, 8 aborts, 2 panics, 4 hangs, 2 refusals. *Amended from "committed" by the disclosure decision.*
-- [ ] Working tree clean; plan on `main`. The working tree is clean, and everything is committed in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56). **Still open: the plan reaches `main` only when that PR merges.**
+- [x] Working tree clean; plan on `main`. Merged in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) as `028265e`. `validate.py exit ta-0` passed on 2026-12-11: robustness, and the plan is on `origin/main`.
 
-**Baseline note:** VLD-1 replaced this snapshot with `freezes/baseline_dump_auto.json.gz`, which includes the FNT-1 and FNT-30 changes. It was recorded from uncommitted sources, which the environment record shows. **After publishing, run `validate.py identical --update-baseline`** to re-record it from a clean commit.
+**Baseline note:** VLD-1 replaced this snapshot with `freezes/baseline_dump_auto.json.gz`, which includes the FNT-1 and FNT-30 changes. It was recorded from uncommitted sources, which the environment record shows. **After publishing, run `validate.py identical --update-baseline`** to re-record it from a clean commit. **Done 2026-12-11:** re-recorded at `028265e` with clean engine sources. The dump content is byte-identical; only its environment record changed.
 
 ## 6. TA-1: Golden corrections and validation
 
@@ -255,10 +255,10 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
 - [x] **GLD-13** [M] Add bboxes to the 6 core golds without one: 31, 32, R003, R010, 42, 45. [B8] Done when: every gold table in the suite has a bbox, checked against a rendered overlay. Done 2026-12-10. Derived from PDF text and rule positions, and checked on overlays; the method reproduced four existing bboxes at IoU 0.96 or better.
 - [x] **GLD-14** [M] Rewrite provenance fields. Replace `reviewed`-by-stamp with `reviewer`, `method` (`pdf_visual`, `generator`, `peer_draft`), and `reviewed_at`. Mark anything not actually checked as `unverified`. [M3] Done when: all 25 structure and 36 count goldens carry honest fields, and the 28 batch-stamped count goldens are reviewed or marked `unverified`. Done 2026-12-10. Earlier claims moved to `provenance.prior_claims`. All live goldens say `ai_reviewed` or `generator`, and none claims a human.
 - [x] **GLD-15** [S] Keep suite sizes meaningful after de-duplication. Update `owned_gates_v0.json` to use unique counts, and track the gap to 12 false-positive docs as a TA-7 task (HLD-3). `--phase 0` and its minimums are gone by then (VLD-3). [M6] Done when: gates pass on unique counts, and nothing silently lowers a bar without a note. Done 2026-12-10: FP strict floor is `n: 7`, with a note in `owned_gates_v0.json`.
-- [ ] **GLD-16** [M] Row-by-row human review of goldens built with vision input: 31, 32, R003, R010, 42, 43, 44, 45, R018. [Rev] Done when: each is signed off, with its `reviewed_at` updated.
-  **Open: this needs a person.** An AI review was done on 2026-12-10: each page viewed, with rows and characters machine-checked against the PDF text layer, though not every number was read by eye. To sign off, run `gold_review_sheet.py`, open `target/gold-review/index.html`, then in each gold set `status` to `human_reviewed` and `provenance.human_signoff` to `{"by": ..., "at": ...}`.
-  **Decide at sign-off:** doc 33's page has two small borderless summary blocks above the main table (`Presentes/Ausentes`, `Votos Afirmativos/Negativos`), and the gold counts only the main table. See `open_question` in that gold.
-  Re-checked 2026-12-11: none of the 9 goldens has `human_signoff` yet. The review sheet is regenerated at `target/gold-review/index.html`.
+- [x] **GLD-16** [M] Row-by-row human review of goldens built with vision input: 31, 32, R003, R010, 42, 43, 44, 45, R018. [Rev] Done when: each is signed off, with its `reviewed_at` updated.
+  An AI review was done on 2026-12-10: each page viewed, with rows and characters machine-checked against the PDF text layer. **Signed off 2026-12-11 by gauticse2015:** each of the 9 goldens is `human_reviewed`, with `provenance.human_signoff` and `reviewed_at` set. `validate.py exit ta-1` now checks this (`gold_signoff`), so it can't silently regress.
+  **Doc 33, decided at sign-off:** the two summary blocks above the vote grid are tables, because each has a header row (DEC-1). The gold now has 3 tables in reading order: attendance 3x4, vote totals 4x5, then the main grid. Bboxes come from the rules framing the blocks. `gold_content_check` passes, and `GOLD_POLICY.md` has a row for the case. The new cells were written by AI after the decision, so doc 33 stays `ai_reviewed` until a person checks them. **Effect:** the engine finds only the main grid, and the greedy pairing gives it to the first gold table, so doc 33 scores 0. MET-3 fixes the pairing.
+  Also updated: count gold, discipline manifest (count 3, bucket `multi`) and legacy `ground_truth` for doc 33.
 - [x] **GLD-17** [M] Review the 8 remaining FP pages and reclassify under DEC-1. [Rev] Done when: every zero-table gold has a reason recorded. Done 2026-12-10: each zero-table gold has `zero_table_reason`.
 
 ### Policy and validation
@@ -283,18 +283,18 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
 
 ### Exit criteria
 
-**Validate:** `validate.py exit ta-1`. It passed on 2026-12-10. Automated: validators, duplicates, gold content, and dry-run scores. Manual: human sign-off (GLD-16), still open.
+**Validate:** `validate.py exit ta-1`. It passed on 2026-12-11 with no manual items: `pr`, dry-run scores, and `gold_signoff` (GLD-16).
 
 `pr` needs `pdfplumber`: `python3 -m venv .venv && .venv/bin/pip install -r benchmark/requirements-validate.txt`. `validate.py` finds `.venv` itself.
 
-**TA-1 isn't complete until GLD-16 is signed off or explicitly deferred.**
+**TA-1 is complete:** GLD-16 was signed off on 2026-12-11.
 
 - [x] `validate_structure_gold.py` passes on all goldens, with no warnings.
 - [x] No duplicate PDFs in any suite.
 - [x] No gold contains tokens missing from its page (allow-list only for documented normalization).
 - [x] All golds carry honest provenance; none claims a human review that didn't happen.
-- [x] **Dry-run check:** cell 0.679, shape 0.733, detection 0.889. The first estimate for cell was 0.710; the 0.031 difference is exactly doc 37 under DEC-3 (GLD-11).
-- [ ] **Human sign-off (GLD-16)** on all 9 vision-built goldens, or an explicit deferral.
+- [x] **Dry-run check:** cell 0.612, shape 0.667, detection 0.861 after doc 33 gained its summary tables at sign-off (0.679, 0.733 and 0.889 before). The first estimate for cell was 0.710; the 0.031 gap to 0.679 is exactly doc 37 under DEC-3 (GLD-11), and the rest is doc 33 (see GLD-16).
+- [x] **Human sign-off (GLD-16)** on all 9 vision-built goldens. Signed off 2026-12-11; checked by `exit ta-1`.
 
 **Re-verification, 2026-12-11.** Each ticked item's "Done when" was checked against the files, not just its tick:
 - `exit ta-1`: PASS. `pr`: PASS. Live scores match the dry-run values, with 0 per-document changes against the previous `output` run.
@@ -322,7 +322,7 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
 - [x] **FNT-30** [M] Resolve compressed objects through the xref, and disable `lopdf`'s `rayon` feature. `core/object_streams.rs`, `Cargo.toml`. Found during FNT-1: `lopdf` 0.34 merges all object streams in a racy order and can keep a superseded revision, so doc 41 and R007 flipped between 51 and 52 pages. Done 2026-12-10: 0 of 247 corpus PDFs vary over 6 runs (full JSON output, timing excluded), and page counts match MuPDF on 232 of 232.
 - [ ] **MET-1** [S] Count wrong text as both FP and FN. Fix the unreachable branch in `metriclib/tables.py:122-129`. [B1] Done when: gold `[[a,b],[c,d]]` and pred `[[a,X],[Y,Z]]` gives precision 0.25, F1 0.25.
 - [ ] **MET-2** [S] Count predicted content outside the gold grid, and unmatched predicted tables, as false positives. `tables.py:100-105,239-241`. [B2] Done when: a correct 2x2 plus junk rows scores below 1.0, and R003's extra column is no longer free.
-- [ ] **MET-3** [S] Use optimal table assignment, in pure Python with no new dependency. Replace `_best_table_assignment`. [M2] Done when: census at `511bfef` gets the higher of the two pairings, regardless of near-ties.
+- [ ] **MET-3** [S] Use optimal table assignment, in pure Python with no new dependency. Replace `_best_table_assignment`. [M2] Done when: census at `511bfef` gets the higher of the two pairings, regardless of near-ties, and doc 33's main grid is paired with its own gold table rather than the attendance block.
 - [ ] **MET-4** [S] Normalize typographic dashes, following DEC-7. Done when: `-`, `–`, `—`, `−` match.
 - [ ] **MET-5** [S] Make soft numeric matching respect units, so `100%` no longer matches `$100`, and `1,5` no longer matches `15`. `tables.py:91`, `text.py:33`. [B10] Also accept a space as a thousands separator: the page prints `98 452` in doc 31, and the scorer currently treats it as different from `98452`. Done when: tests cover these cases, and thousands separators still match.
 - [ ] **MET-6** [S] Score zero predictions on a page with gold as IoU 0, not as skipped. `run_real_structure.py:267-279`. [B8] Done when: a doc with no predictions lowers the mean.
@@ -381,7 +381,7 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
 - [ ] 0 non-deterministic docs over 8 runs.
 - [ ] All suites run from a clean checkout, including `regression`.
 - [ ] Nightly live job green on `main`.
-- [ ] New freeze and floors committed; `STATUS.md` updated. Expect cell F1 near or below 0.655 because of MET-2. A lower number is not a regression.
+- [ ] New freeze and floors committed; `STATUS.md` updated. Expect cell F1 below the TA-1 value of 0.612 because of MET-1 and MET-2, partly offset by MET-3 on doc 33. A lower number is not a regression.
 - [ ] R003's default output loss is reported as a failure by MET-18.
 
 ## 8. TA-3: Crash and resource hardening
@@ -832,8 +832,8 @@ Update when a phase exits. `STATUS.md` remains the gate board.
 
 | TA phase | Completed | Commit | Freeze | Cell F1 | Shape | Notes |
 |---|---|---|---|--:|--:|---|
-| 0 | Published 2026-12-11; awaiting merge | `11dd059`, [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) | `baseline_dump_auto` | 0.706 (published goldens) | 0.667 | Decisions and setup done 2026-12-10. CI green: 8 of 8. Closes on merge, then run `validate.py identical --update-baseline` |
-| 1 | Automated exit passes; re-verified and published 2026-12-11; awaiting GLD-16 | `11dd059`, [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) | `baseline_dump_auto` | 0.679 | 0.733 | All other items done; CI green. Human sign-off (GLD-16) still open |
+| 0 | 2026-12-11 | `028265e`, [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) | `baseline_dump_auto` at `028265e` | 0.706 (published goldens) | 0.667 | Decisions and setup. `exit ta-0` PASS; CI 8 of 8; baseline re-recorded from a clean commit |
+| 1 | 2026-12-11 | `028265e`, then the GLD-16 PR | `baseline_dump_auto` at `028265e` | 0.612 | 0.667 | `exit ta-1` PASS, nothing manual. GLD-16 signed off; doc 33 has 3 tables (0.679 and 0.733 before) |
 | 2 | | | | | | |
 | 3 | | | | | | |
 | 4 | | | | | | |

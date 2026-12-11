@@ -54,7 +54,7 @@
       "id": "33_real_argentina_votes",
       "pdf": "corpus/real/33_real_argentina_votes.pdf",
       "gold": "gold/count/33_real_argentina_votes.json",
-      "expected_table_count": 1,
+      "expected_table_count": 3,
       "expected_table_count_tol": 0,
       "page_scope": "gold_pages",
       "gold_pages": [
@@ -63,7 +63,7 @@
       "failure_families": [
         "ruled"
       ],
-      "bucket": "single"
+      "bucket": "multi"
     },
     {
       "id": "34_real_schools_contributions",

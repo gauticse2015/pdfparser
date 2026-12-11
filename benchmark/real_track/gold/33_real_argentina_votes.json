@@ -15,9 +15,83 @@
     "phase3_topology"
   ],
   "peer_primary": "camelot_lattice",
-  "expected_table_count": 1,
+  "expected_table_count": 3,
   "expected_table_count_tol": 0,
   "expected_tables": [
+    {
+      "page": 0,
+      "rows": 3,
+      "cols": 4,
+      "cells": [
+        [
+          "",
+          "Identificados",
+          "Sin Identificar",
+          "Total"
+        ],
+        [
+          "Presentes",
+          "217",
+          "0",
+          "217"
+        ],
+        [
+          "Ausentes",
+          "",
+          "",
+          "40"
+        ]
+      ],
+      "bbox": {
+        "x0": 18.0,
+        "y0": 591.6,
+        "x1": 288.0,
+        "y1": 657.3
+      },
+      "note": "Attendance summary above the vote grid. Ausentes has only a total."
+    },
+    {
+      "page": 0,
+      "rows": 4,
+      "cols": 5,
+      "cells": [
+        [
+          "",
+          "Diputados",
+          "Presidente",
+          "Desempate",
+          "Total"
+        ],
+        [
+          "Votos Afirmativos",
+          "129",
+          "0",
+          "0",
+          "129"
+        ],
+        [
+          "Votos Negativos",
+          "65",
+          "0",
+          "0",
+          "65"
+        ],
+        [
+          "Abstenciones",
+          "22",
+          "0",
+          "",
+          "22"
+        ]
+      ],
+      "bbox": {
+        "x0": 288.0,
+        "y0": 591.6,
+        "x1": 570.0,
+        "y1": 657.3
+      },
+      "note": "Vote summary above the vote grid. Abstenciones has no Desempate value."
+    },
     {
       "page": 0,
       "rows": 32,
@@ -244,7 +318,7 @@
   "provenance": {
     "reviewer": "Claude Opus 5.5 (AI)",
     "method": "pdf_visual",
-    "reviewed_at": "2026-12-10",
+    "reviewed_at": "2026-12-11",
     "draft_tools": [
       "camelot",
       "pdfplumber"
@@ -257,7 +331,14 @@
       "review_notes": "Human OK: Spanish vote grid looks good.",
       "reviewed_at": "2026-07-12T07:27:09.422911+00:00",
       "policy": "Human confirmed peer/vision draft. Not from pdfparser extract. stitch_multipage=false for eval."
-    }
+    },
+    "scope_note_2026_12_11": "The two summary tables were added by Claude Opus 5.5 (AI) after the owner decided they are tables; their cells await a person's check."
   },
-  "open_question": "Above the main table the page has two small borderless summary blocks (Presentes/Ausentes, Votos Afirmativos/Negativos). The gold counts only the main table. Decide at sign-off whether these are tables."
+  "decisions": [
+    {
+      "at": "2026-12-11",
+      "by": "gauticse2015",
+      "decision": "The two summary blocks above the vote grid (Presentes/Ausentes, Votos Afirmativos/Negativos/Abstenciones) are tables: each has a header row (DEC-1). Gold now has 3 tables in reading order."
+    }
+  ]
 }
