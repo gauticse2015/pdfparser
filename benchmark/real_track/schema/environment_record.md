@@ -12,7 +12,7 @@ Create a record with `benchmark/scripts/env_record.py`. Every result runner writ
 | `generated_at` | UTC time, ISO 8601 |
 | `commit` | `git rev-parse HEAD` |
 | `engine_sources_dirty` | True if `crates/`, `Cargo.toml` or `Cargo.lock` have uncommitted changes. A dirty result can't be used as a baseline |
-| `engine_tree_hash` | SHA-256 over the engine sources on disk (`crates/`, `Cargo.toml`, `Cargo.lock`, tracked and untracked), line endings normalized. `check_owned_gates.py` rejects results whose hash differs from the checkout: the engine changed after they were produced (CHK-3) |
+| `engine_tree_hash` | SHA-256 over the engine sources on disk (`crates/`, `Cargo.toml`, `Cargo.lock`, tracked and untracked, except `tests/`, `benches/` and `examples/` folders, which can't change output), line endings normalized. `check_owned_gates.py` rejects results whose hash differs from the checkout: the engine changed after they were produced (CHK-3) |
 | `binary_sha256` | SHA-256 of the `pdfparser` binary measured |
 | `preset` | Table preset, such as `auto` |
 | `os`, `os_release`, `cpu` | Machine class |

@@ -279,6 +279,17 @@ def test_ci_yml_uses_current_commands() -> None:
     check("ci has no --phase", "--phase" not in ci)
     check("ci has no check_phase_gates", "check_phase_gates" not in ci)
     check("ci keeps assert_no_icdar", "assert_no_icdar" in ci)
+    # CHK-11 and MET-14: PRs run the suites live and check determinism on a sample.
+    check("ci runs the owned suites live", "validate.py output" in ci)
+    check("ci checks determinism on a sample", "validate.py stable --sample" in ci)
+    nightly = REPO / ".github" / "workflows" / "nightly.yml"
+    check("nightly workflow exists (CHK-10)", nightly.is_file())
+    if nightly.is_file():
+        text = nightly.read_text(encoding="utf-8")
+        check("nightly is scheduled", "schedule:" in text and "cron:" in text)
+        check("nightly runs the owned suites live", "validate.py output" in text)
+        check("nightly checks determinism over 8 runs", "validate.py stable --runs 8" in text)
+        check("nightly publishes results", "upload-artifact" in text)
 
 
 def test_notes_not_control_plane() -> None:

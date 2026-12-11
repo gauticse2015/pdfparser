@@ -96,8 +96,8 @@ fn form_xobject_rules_enable_lattice_table() {
     );
     let t = &tabs[0];
     assert!(
-        t.rows >= 3 && t.cols >= 3,
-        "expected at least 3x3, got {}x{}",
+        t.rows == 3 && t.cols == 3,
+        "the Form draws a 3x3 grid, got {}x{}",
         t.rows,
         t.cols
     );

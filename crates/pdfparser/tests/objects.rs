@@ -54,8 +54,8 @@ fn mixed_document_has_image() {
     let doc = Document::open(corpus("10_mixed_document.pdf")).unwrap();
     let objs = doc.objects().unwrap();
     assert!(
-        objs.image_count() >= 1,
-        "expected >=1 image, got {:?}",
+        objs.image_count() == 1,
+        "gold has 1 image, got {:?}",
         objs.images
     );
 }

@@ -67,12 +67,15 @@ def renderers_found() -> dict[str, Optional[str]]:
 
 
 ENGINE_PATHS = ("crates", "Cargo.toml", "Cargo.lock")
+# Folders that can't change engine output: integration tests, benchmarks and examples.
+NOT_ENGINE_DIRS = {"tests", "benches", "examples"}
 
 
 def engine_tree_hash(repo: Path = REPO) -> Optional[str]:
     """SHA-256 over the engine sources as they are on disk, committed or not.
 
-    Covers tracked and untracked, non-ignored files under ENGINE_PATHS. Results record it,
+    Covers tracked and untracked, non-ignored files under ENGINE_PATHS, except those in
+    NOT_ENGINE_DIRS, so a test-only change doesn't make results stale. Results record it,
     and check_owned_gates.py compares it with the checkout: a mismatch means the engine
     changed after the results were produced (CHK-3). Line endings are normalized, so a
     Windows checkout hashes the same.
@@ -88,6 +91,8 @@ def engine_tree_hash(repo: Path = REPO) -> Optional[str]:
         return None
     h = hashlib.sha256()
     for rel in sorted({r for r in p.stdout.decode("utf-8").split("\0") if r}):
+        if NOT_ENGINE_DIRS & set(rel.split("/")[:-1]):
+            continue
         path = repo / rel
         if not path.is_file():
             continue

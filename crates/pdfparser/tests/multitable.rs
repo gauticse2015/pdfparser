@@ -17,21 +17,16 @@ fn disease_two_tables_36_finds_two() {
         .unwrap()
         .tables(&TextOptions::default(), &opts)
         .unwrap();
-    assert!(
-        tabs.len() >= 2,
-        "expected ≥2 tables on 36, got {} {:?}",
-        tabs.len(),
-        tabs.iter().map(|t| (t.rows, t.cols)).collect::<Vec<_>>()
-    );
-    assert!(
-        tabs.iter().all(|t| t.cols >= 3),
-        "tables should be multi-col: {:?}",
-        tabs.iter().map(|t| t.cols).collect::<Vec<_>>()
+    // Gold: exactly two tables, 3x10 and 5x9.
+    assert_eq!(
+        tabs.iter().map(|t| (t.rows, t.cols)).collect::<Vec<_>>(),
+        vec![(3, 10), (5, 9)],
+        "36 should give the two gold tables"
     );
 }
 
 #[test]
-fn census_32_finds_at_least_one() {
+fn census_32_finds_both_tables() {
     let doc = Document::open(corpus("32_real_census_table324.pdf")).unwrap();
     let opts = TableOptions::from_preset(TablePreset::Auto);
     let tabs = doc
@@ -39,5 +34,5 @@ fn census_32_finds_at_least_one() {
         .unwrap()
         .tables(&TextOptions::default(), &opts)
         .unwrap();
-    assert!(!tabs.is_empty());
+    assert_eq!(tabs.len(), 2, "gold has 2 tables");
 }

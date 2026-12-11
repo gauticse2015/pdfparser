@@ -99,6 +99,33 @@ jobs:
           cargo build --release -p pdfparser-cli
           ./target/release/pdfparser extract benchmark/corpus/01_simple_text.pdf | grep -q SIMPLE_TOKEN_ALPHA
 
+  # CHK-11 and MET-14: run the owned suites live on this PR's engine, so a change that
+  # breaks table output fails CI without anyone re-running the suites by hand.
+  live-suites:
+    name: Live owned suites
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build release CLI
+        run: cargo build --release -p pdfparser-cli
+      - name: Owned suites and gates, live
+        run: python3 benchmark/scripts/validate.py output
+      - name: Determinism on a corpus sample
+        run: python3 benchmark/scripts/validate.py stable --sample 25 --runs 2
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-suites
+          path: target/validate
+          retention-days: 14
+
   # Real-track freeze gates (G5.5 / P0.6). Uses **committed** latest JSON so PR
   # CI never needs a live extract. Never load ICDAR metrics (H8). Detector PRs
   # must re-run live `--binary` locally; nightly on main is required (H15).

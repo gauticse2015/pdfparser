@@ -1,13 +1,13 @@
 {
   "suite": "detect_discipline",
   "version": 1,
-  "generated_at": "2026-12-11T07:45:26.210371+00:00",
+  "generated_at": "2026-12-11T09:01:43.922526+00:00",
   "environment": {
     "schema": "pdfparser_env_record_v1",
-    "generated_at": "2026-12-11T07:45:26+00:00",
-    "commit": "2dadea3ab343adace0c4aad5afbcc9cea6a9b727",
-    "engine_sources_dirty": false,
-    "engine_tree_hash": "eab3027f8ca86a10ecf321af90a154ca867ac0ef94bb04c4b5696dce83455ed2",
+    "generated_at": "2026-12-11T09:01:43+00:00",
+    "commit": "81e3ab63271bb40f46ab12752a054ddce39d8044",
+    "engine_sources_dirty": true,
+    "engine_tree_hash": "7ecea370e2fff0be3c1d7eea149a0dd70afcfd4142f8a2a48129fa0ece28bdcf",
     "binary_sha256": "5c75ff181a520035492816c6d38db3e4740a6587d3fc27a1801445b197c8e154",
     "preset": "auto",
     "os": "Darwin",
