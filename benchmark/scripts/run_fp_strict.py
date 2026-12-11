@@ -13,7 +13,7 @@ SCRIPTS = Path(__file__).resolve().parent
 BENCH = SCRIPTS.parent
 REPO = BENCH.parent
 sys.path.insert(0, str(SCRIPTS))
-from run_real_detect_smoke import find_binary, try_build_release, resolve_pdf  # noqa: E402
+from benchlib import find_binary, try_build_release, resolve_pdf  # noqa: E402
 
 MANIFEST = BENCH / "real_track" / "manifests" / "real_fp_smoke_v1_strict.json"
 OUT = BENCH / "real_track" / "results" / "real_fp_strict_latest.json"
@@ -27,6 +27,7 @@ def main() -> int:
         default=None,
         help="pdfparser binary (default: discover target/release/pdfparser)",
     )
+    ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
@@ -92,14 +93,14 @@ def main() -> int:
         "fp_zero_rate": n_pass / max(len(out_docs), 1),
         "pass_rate": n_pass / max(len(out_docs), 1),
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps({
         "suite": "real_fp_smoke_strict",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "summary": summary,
         "documents": out_docs,
     }, indent=2) + "\n")
-    print(f"wrote {OUT} zero_rate={summary['fp_zero_rate']:.3f}")
+    print(f"wrote {args.out} zero_rate={summary['fp_zero_rate']:.3f}")
     if args.strict and summary["n_fail"]:
         return 1
     return 0

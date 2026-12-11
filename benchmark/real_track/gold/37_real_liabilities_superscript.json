@@ -2,7 +2,6 @@
   "id": "37_real_liabilities_superscript",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "Camelot test fixture",
   "source_url": "camelot superscript.pdf",
   "source": "benchmark/corpus/real/37_real_liabilities_superscript.pdf",
@@ -15,96 +14,40 @@
   "struggle_tags": [
     "phase3_topology"
   ],
-  "builder": "peer_camelot_pdfplumber + human_review",
   "peer_primary": "camelot_stream",
-  "review_notes": "Human OK: first 25+ rows look good (Camelot stream state liabilities grid).",
-  "reviewed_at": "2026-07-12T07:27:09.425430+00:00",
-  "policy": "Human confirmed peer/vision draft. Not from pdfparser extract. stitch_multipage=false for eval.",
   "expected_table_count": 1,
   "expected_table_count_tol": 0,
   "expected_tables": [
     {
       "page": 0,
-      "rows": 36,
+      "rows": 32,
       "cols": 11,
       "cells": [
         [
           "States",
-          "Total",
-          "Market",
+          "Total Internal Debt",
+          "Market Loans",
           "NSSF",
-          "WMA",
-          "Loans",
-          "Loans",
-          "Loans",
-          "Loans",
-          "Loans",
-          "Loans"
-        ],
-        [
-          "",
-          "Internal",
-          "Loans",
-          "",
-          "from",
-          "from",
-          "from",
-          "from",
-          "from",
-          "from SBI",
-          "from"
-        ],
-        [
-          "",
-          "Debt",
-          "",
-          "",
-          "RBI",
-          "Banks",
-          "LIC",
-          "GIC",
-          "NABARD",
-          "& Other",
-          "NCDC"
-        ],
-        [
-          "",
-          "",
-          "",
-          "",
-          "",
-          "& FIs",
-          "",
-          "",
-          "",
-          "Banks",
-          ""
+          "WMA from RBI",
+          "Loans from Banks & FIs",
+          "Loans from LIC",
+          "Loans from GIC",
+          "Loans from NABARD",
+          "Loans from SBI & Other Banks",
+          "Loans from NCDC"
         ],
         [
           "1",
-          "2=",
+          "2= (3 to 6)+14",
           "3",
           "4",
           "5",
-          "6=",
+          "6= (7 to13)",
           "7",
           "8",
           "9",
           "10",
           "11"
-        ],
-        [
-          "",
-          "(3 to 6)+14",
-          "",
-          "",
-          "",
-          "(7 to13)",
-          "",
-          "",
-          "",
-          "",
-          ""
         ],
         [
           "Andhra Pradesh",
@@ -265,7 +208,7 @@
         [
           "Kerala",
           "29.03",
-          "24.912",
+          "24.91",
           "-",
           "-",
           "4.11",
@@ -508,6 +451,19 @@
         "y0": 167.257,
         "x1": 619.3223999999999,
         "y1": 747.713443478836
+      },
+      "footnote_marks": [
+        {
+          "row": 14,
+          "col": 2,
+          "mark": "2"
+        }
+      ],
+      "known_omissions": {
+        "chars": {
+          "2": 1
+        },
+        "reason": "Superscript footnote mark on Kerala is in footnote_marks, not the value (DEC-4)."
       }
     }
   ],
@@ -519,5 +475,24 @@
     "cell_interest": true,
     "topology": "single",
     "notes": "Tagged for Phase-3 shape/cell tracking"
+  },
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "camelot",
+      "pdfplumber"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "peer_camelot_pdfplumber + human_review",
+      "review_notes": "Human OK: first 25+ rows look good (Camelot stream state liabilities grid).",
+      "reviewed_at": "2026-07-12T07:27:09.425430+00:00",
+      "policy": "Human confirmed peer/vision draft. Not from pdfparser extract. stitch_multipage=false for eval."
+    }
   }
 }

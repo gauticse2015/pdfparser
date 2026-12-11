@@ -3,7 +3,7 @@
   "id": "owned_gates_v0",
   "policy": {
     "icdar": "not_a_gate",
-    "note": "H21 SSOT for check_phase_gates.py --owned-only. Floors from g2 auto minus bands. No live-main relative floors. ICDAR never a merge bar."
+    "note": "H21 SSOT for check_owned_gates.py. Floors from g2 auto minus bands. No live-main relative floors. ICDAR never a merge bar."
   },
   "source_freeze": "g2.json",
   "core_ids_from": "documents_auto",
@@ -35,7 +35,8 @@
   "fp_strict": {
     "suite": "real_fp_smoke_v1_strict",
     "zero_rate_min": 1.0,
-    "n": 12
+    "n": 7,
+    "n_note": "Was 12 with 5 byte-identical duplicates: 7 unique PDFs, same documents covered. Rebuilding to 12 unique is HLD-3."
   },
   "nested_doc_42": {
     "id": "42_real_insurance_italian",

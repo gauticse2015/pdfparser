@@ -1,5 +1,7 @@
 # Autonomous gated development progress
 
+> **Historical, not current.** Its phase numbers, commands, and `GATE-n` labels come from an earlier plan. For current work and validation commands, see [`implementation-plan-table-accuracy-cycle.md`](implementation-plan-table-accuracy-cycle.md).
+
 **Superseded as a status plane.** Gate PASS/FAIL: [`STATUS.md`](STATUS.md) only.
 
 **Date:** 2026-07-18 - historical notes. **GATE-3 / GATE-4 / GATE-5 are NOT green.**  

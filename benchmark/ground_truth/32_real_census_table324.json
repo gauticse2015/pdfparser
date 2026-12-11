@@ -28,7 +28,7 @@
   "expected_pages_min": 1,
   "page_count_observed": 1,
   "our_library_priority": "stress real-world",
-  "expected_table_count": 1,
+  "expected_table_count": 2,
   "table_count_tolerance": 1,
   "weight_text": 0.3,
   "weight_tables": 0.7,

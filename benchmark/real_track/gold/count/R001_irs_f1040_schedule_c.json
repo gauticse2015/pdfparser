@@ -2,7 +2,6 @@
   "id": "R001_irs_f1040_schedule_c",
   "schema_version": 1,
   "track": "detect_discipline",
-  "status": "reviewed",
   "source": "benchmark/corpus/compete_real/R001_irs_f1040_schedule_c.pdf",
   "pdf": "corpus/compete_real/R001_irs_f1040_schedule_c.pdf",
   "expected_table_count": 0,
@@ -11,10 +10,23 @@
   "failure_families": [
     "fp_form"
   ],
-  "builder": "human_count_from_layout_review",
-  "reviewed_at": "2026-07-15T13:02:44.697184+00:00",
-  "notes": "Count-only gold for detect discipline gates. Not cell grids.",
   "gold_pages": [
     0
-  ]
+  ],
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [],
+    "scope": "Table count checked by eye against a rendered page.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "human_count_from_layout_review",
+      "reviewed_at": "2026-07-15T13:02:44.697184+00:00",
+      "notes": "Count-only gold for detect discipline gates. Not cell grids."
+    }
+  },
+  "zero_table_reason": "First page is a tax form: not a table under DEC-1."
 }

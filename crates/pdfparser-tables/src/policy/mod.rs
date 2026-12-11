@@ -169,10 +169,8 @@ pub fn is_nested_table_pair(a: Rect, b: Rect, policy: &ProposalPolicy) -> bool {
     }
     let sw = small_r.width().abs();
     let sh = small_r.height().abs();
-    if sw < policy.nested_min_child_side || sh < policy.nested_min_child_side {
-        return false;
-    }
-    true
+    // Negated `<`, not `>=`: this keeps today's result if a side is NaN.
+    !(sw < policy.nested_min_child_side || sh < policy.nested_min_child_side)
 }
 
 /// Ownership test: does `owner` (hard kind) block claim bbox `b` under `policy`?

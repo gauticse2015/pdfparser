@@ -2,7 +2,6 @@
   "id": "R005_census_acs_sample",
   "schema_version": 1,
   "track": "detect_discipline",
-  "status": "reviewed",
   "source": "benchmark/corpus/compete_real/R005_census_acs_sample.pdf",
   "pdf": "corpus/compete_real/R005_census_acs_sample.pdf",
   "expected_table_count": 0,
@@ -12,10 +11,23 @@
     "borderless",
     "dense"
   ],
-  "builder": "human_pdf_open_p0.3",
-  "reviewed_at": "2026-08-08T12:00:00+00:00",
-  "notes": "P0.3 (2026-08-08): Opened PDF. first_page (p0) is the ACS title page — not a table. n_exp=0 confirmed. Do not copy structure's old 5x1 stub here. n_pred_all_pages≈96–99 is later-page TOC/list noise; after first_page filter n_pred=0. Not an ACS detect miss. Later pages are out of scope.",
   "gold_pages": [
     0
-  ]
+  ],
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [],
+    "scope": "Table count checked by eye against a rendered page.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "human_pdf_open_p0.3",
+      "reviewed_at": "2026-08-08T12:00:00+00:00",
+      "notes": "P0.3 (2026-08-08): Opened PDF. first_page (p0) is the ACS title page — not a table. n_exp=0 confirmed. Do not copy structure's old 5x1 stub here. n_pred_all_pages≈96–99 is later-page TOC/list noise; after first_page filter n_pred=0. Not an ACS detect miss. Later pages are out of scope."
+    }
+  },
+  "zero_table_reason": "Title page."
 }

@@ -2,7 +2,6 @@
   "id": "33_real_argentina_votes",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "Tabula test fixture",
   "source_url": "tabula-java argentina_diputados_voting_record.pdf",
   "source": "benchmark/corpus/real/33_real_argentina_votes.pdf",
@@ -15,11 +14,7 @@
   "struggle_tags": [
     "phase3_topology"
   ],
-  "builder": "peer_camelot_pdfplumber + human_review",
   "peer_primary": "camelot_lattice",
-  "review_notes": "Human OK: Spanish vote grid looks good.",
-  "reviewed_at": "2026-07-12T07:27:09.422911+00:00",
-  "policy": "Human confirmed peer/vision draft. Not from pdfparser extract. stitch_multipage=false for eval.",
   "expected_table_count": 1,
   "expected_table_count_tol": 0,
   "expected_tables": [
@@ -244,5 +239,25 @@
     "cell_interest": true,
     "topology": "single",
     "notes": "Tagged for Phase-3 shape/cell tracking"
-  }
+  },
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "camelot",
+      "pdfplumber"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "peer_camelot_pdfplumber + human_review",
+      "review_notes": "Human OK: Spanish vote grid looks good.",
+      "reviewed_at": "2026-07-12T07:27:09.422911+00:00",
+      "policy": "Human confirmed peer/vision draft. Not from pdfparser extract. stitch_multipage=false for eval."
+    }
+  },
+  "open_question": "Above the main table the page has two small borderless summary blocks (Presentes/Ausentes, Votos Afirmativos/Negativos). The gold counts only the main table. Decide at sign-off whether these are tables."
 }

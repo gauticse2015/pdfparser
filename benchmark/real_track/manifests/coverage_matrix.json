@@ -7,8 +7,7 @@
     "visible_rules": {
       "detect_docs": [
         "35_real_camelot_fuel",
-        "37_real_liabilities_superscript",
-        "R019_camelot_foo"
+        "37_real_liabilities_superscript"
       ],
       "structure_docs": [
         "35_real_camelot_fuel",
@@ -113,7 +112,7 @@
     "borderless_prose_fp": {
       "detect_docs": [
         "40_real_arxiv_tensorflow",
-        "R007_nist_fips197"
+        "41_real_nist_withdrawn_notice"
       ],
       "structure_docs": [],
       "waiver": null,
@@ -187,7 +186,7 @@
     "modes_empty_no_waiver": 0
   },
   "notes": "structure_docs empty until T3 gold lands (C4/C5). Fill detect_docs with new real PDFs in C3. Missing modes must keep explicit waiver strings \u2014 silence is not allowed.",
-  "fp_smoke_suite": "manifests/real_fp_smoke_v0.json",
-  "detect_smoke_suite": "manifests/real_detect_smoke_v0.json",
+  "fp_suite": "manifests/real_fp_smoke_v1_strict.json",
+  "detect_suite": "manifests/detect_discipline_v1.json",
   "structure_suite": "manifests/real_structure_v0.json"
 }

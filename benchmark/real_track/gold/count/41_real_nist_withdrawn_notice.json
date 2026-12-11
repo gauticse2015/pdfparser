@@ -2,7 +2,6 @@
   "id": "41_real_nist_withdrawn_notice",
   "schema_version": 1,
   "track": "detect_discipline",
-  "status": "reviewed",
   "source": "benchmark/corpus/real/41_real_nist_withdrawn_notice.pdf",
   "pdf": "corpus/real/41_real_nist_withdrawn_notice.pdf",
   "expected_table_count": 0,
@@ -12,10 +11,23 @@
     "over_detect",
     "chrome"
   ],
-  "builder": "human_count_from_layout_review",
-  "reviewed_at": "2026-07-15T13:02:44.697094+00:00",
-  "notes": "Count-only gold for detect discipline gates. Not cell grids.",
   "gold_pages": [
     0
-  ]
+  ],
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [],
+    "scope": "Table count checked by eye against a rendered page.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "human_count_from_layout_review",
+      "reviewed_at": "2026-07-15T13:02:44.697094+00:00",
+      "notes": "Count-only gold for detect discipline gates. Not cell grids."
+    }
+  },
+  "zero_table_reason": "Withdrawal notice: ruled key-value boxes with no header row, not tables under DEC-1."
 }

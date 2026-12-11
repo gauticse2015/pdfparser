@@ -31,7 +31,9 @@ pdfparser-export = { path = "crates/pdfparser-export", version = "0.1.0" }
 pdfparser-tables = { path = "crates/pdfparser-tables", version = "0.1.0" }
 pdfparser = { path = "crates/pdfparser", version = "0.1.0" }
 
-lopdf = "0.34"
+# No default `rayon` feature: parallel loading merges object streams in a racy order,
+# which changed the output between runs on multi-revision PDFs.
+lopdf = { version = "0.34", default-features = false, features = ["chrono_time", "nom_parser"] }
 flate2 = "1.0"
 thiserror = "2.0"
 serde = { version = "1.0", features = ["derive"] }

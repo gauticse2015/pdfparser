@@ -1,0 +1,2 @@
+# What `validate.py pr` needs: the gold checks read PDFs with pdfplumber, not our engine.
+pdfplumber==0.11.11

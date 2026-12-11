@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Unit tests for validate.py and its helpers. Needs no binary and no local PDFs.
+
+Run: python3 benchmark/scripts/test_validation_tools.py
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import signal
+import sys
+import tempfile
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
+
+import compare_table_dumps as cmp  # noqa: E402
+import env_record  # noqa: E402
+import run_robustness_corpus as robust  # noqa: E402
+import validate  # noqa: E402
+
+failed = 0
+passed = 0
+
+
+def check(name: str, cond: bool) -> None:
+    global failed, passed
+    if cond:
+        passed += 1
+    else:
+        failed += 1
+        print(f"FAIL {name}")
+
+
+# Outcome classification
+check("classify ok", robust.classify(0) == "ok")
+check("classify refused", robust.classify(2) == "refused")
+check("classify panic", robust.classify(101) == "panic")
+check("classify abort", robust.classify(-signal.SIGABRT) == "abort")
+check("classify segv", robust.classify(-signal.SIGSEGV) == "abort")
+check("classify hang", robust.classify(None) == "hang")
+check("classify other", robust.classify(1) == "other")
+
+# A regression and an improvement must both be reported
+check("no diffs", robust.differences({"a": "ok"}, {"a": "ok"}) == [])
+check("regression", len(robust.differences({"a": "ok"}, {"a": "abort"})) == 1)
+check("improvement", len(robust.differences({"a": "abort"}, {"a": "ok"})) == 1)
+check("unknown file", len(robust.differences({}, {"a": "ok"})) == 1)
+
+# Environment record
+with tempfile.TemporaryDirectory() as td:
+    binary = Path(td) / "pdfparser"
+    binary.write_bytes(b"abc")
+    rec = env_record.environment_record(binary, "auto")
+    check("record schema", rec["schema"] == env_record.SCHEMA)
+    check(
+        "record binary hash",
+        rec["binary_sha256"]
+        == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    )
+    check("record preset", rec["preset"] == "auto")
+    check("record renderers", set(rec["renderers"]) == set(env_record.RENDERERS))
+    check("record has no local path", td not in json.dumps(rec))
+    check(
+        "record missing binary",
+        env_record.environment_record(Path(td) / "nope", None)["binary_sha256"] is None,
+    )
+
+# Dump loading: plain and gzip give the same data
+with tempfile.TemporaryDirectory() as td:
+    data = {"schema": cmp.SCHEMA, "documents": []}
+    plain = Path(td) / "d.json"
+    plain.write_text(json.dumps(data), encoding="utf-8")
+    packed = Path(td) / "d.json.gz"
+    with gzip.open(packed, "wt", encoding="utf-8") as f:
+        json.dump(data, f)
+    check("load plain", cmp.load_dump(plain) == data)
+    check("load gz", cmp.load_dump(packed) == data)
+
+# Per-document change report
+old = {"a": {"cell": 0.5, "shape": 1.0}, "b": {"cell": 0.9, "shape": 1.0}, "c": {"cell": 0.1, "shape": 0.0}}
+new = {"a": {"cell": 0.5, "shape": 1.0}, "b": {"cell": 0.2, "shape": 1.0}, "d": {"cell": 0.3, "shape": 0.0}}
+changes = validate.score_changes(old, new)
+check("no change, no line", not any(line.startswith("a:") for line in changes))
+check("changed doc reported", any(line.startswith("b:") and "0.9 -> 0.2" in line for line in changes))
+check("removed doc reported", "c: removed" in changes)
+check("added doc reported", "d: added" in changes)
+check("identical scores report nothing", validate.score_changes(old, old) == [])
+check("tiny float noise ignored", validate.score_changes({"a": {"cell": 0.5}}, {"a": {"cell": 0.5 + 1e-9}}) == [])
+
+# Stability
+check("timing ignored", validate.strip_timing({"elapsed_ms": 1, "a": [{"elapsed_ms": 2, "b": 3}]}) == {"a": [{"b": 3}]})
+check("same results are stable", validate.unstable_docs({"a": ["x", "x"]}) == [])
+check("different results are unstable", validate.unstable_docs({"a": ["x", "y"], "b": ["z", "z"]}) == ["a"])
+check("a run that fails once is unstable", validate.unstable_docs({"a": ["x", "exit 2"]}) == ["a"])
+
+# A phase can't pass while something is failing or not automated yet
+check("exit pass", validate.exit_outcome({"pr": True}, []) == validate.PASS)
+check("exit pending never passes", validate.exit_outcome({"pr": True}, ["todo"]) == validate.CANNOT_RUN)
+check("exit failure outranks pending", validate.exit_outcome({"pr": False}, ["todo"]) == validate.FAIL)
+check("every TA phase has criteria", sorted(validate.EXIT_CRITERIA) == list(range(11)))
+known_checks = {"pr", "output", "identical", "stable", "robustness", "plan_on_main", "dry_run"}
+for number, spec in validate.EXIT_CRITERIA.items():
+    check(f"ta-{number} uses known checks", set(spec["checks"]) <= known_checks)
+    check(f"ta-{number} lists manual items", bool(spec["manual"]))
+
+# pr: every script exists, and CI can't drift from the one list of checks
+for script in validate.PYTHON_CHECKS:
+    check(f"{script} exists", (SCRIPTS / script).is_file())
+ci = (SCRIPTS.parents[1] / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+for name, cmd in validate.RUST_CHECKS:
+    check(f"ci runs {name}", " ".join(cmd) in ci)
+check("ci runs the python checks", "validate.py pr --only python" in ci)
+
+# The guard must see a further edit to a file that's already modified
+with tempfile.TemporaryDirectory() as td:
+    import subprocess as sp
+
+    original_repo = validate.REPO
+    validate.REPO = Path(td)
+    sp.run(["git", "init", "-q"], cwd=td, check=True)
+    tracked = Path(td) / "f.txt"
+    tracked.write_text("one\n")
+    sp.run(["git", "add", "f.txt"], cwd=td, check=True)
+    sp.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "x"], cwd=td, check=True)
+    tracked.write_text("two\n")
+    first = validate.git_status()
+    check("guard reads a git tree", first is not None)
+    tracked.write_text("three\n")
+    check("guard sees further edit to a modified file", validate.git_status() != first)
+    tracked.write_text("two\n")
+    check("guard is stable when nothing changes", validate.git_status() == first)
+    validate.REPO = original_repo
+
+# The corpus scan must leave out files meant to misbehave
+check("stable skips robustness files", not any("robustness" in p.parts for p in validate.corpus_pdfs()))
+check("stable finds the corpus", len(validate.corpus_pdfs()) > 100)
+
+print(f"test_validation_tools: {passed} passed, {failed} failed")
+sys.exit(1 if failed else 0)

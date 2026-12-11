@@ -2,7 +2,6 @@
   "id": "32_real_census_table324",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "US government work / Tabula fixture",
   "source_url": "tabula-java 12s0324.pdf",
   "source": "benchmark/corpus/real/32_real_census_table324.pdf",
@@ -19,16 +18,6 @@
     "peer_lattice_fails",
     "multi_table"
   ],
-  "builder": "vision_primary + camelot_stream_verify",
-  "review_notes": "Rebuilt as struggle gold: Table 324 (sex/age 10-col) + Table 325 (race 6-col). Camelot lattice packs multi-header into few cells (FAIL). Stream body matches vision Total row. Spot-check Total, Violent crime, and Table 325 Total. Human confirmed 32 perfect.",
-  "reviewed_at": "2026-07-12T07:37:51.309164+00:00",
-  "human_spotcheck_requested": false,
-  "policy": "Vision + Camelot stream. NOT pdfparser. Lattice peers fail — struggle gold. Please spot-check HTML.",
-  "peer_struggle_evidence": {
-    "camelot_lattice": "FAIL 3x4 packed",
-    "camelot_stream": "USE T324 n=32 T325 n=32",
-    "vision": "PASS multi-header readable"
-  },
   "expected_table_count": 2,
   "expected_table_count_tol": 0,
   "expected_tables": [
@@ -86,7 +75,7 @@
           "75.2"
         ],
         [
-          "manslaughter",
+          "Murder and nonnegligent manslaughter",
           "10.0",
           "0.9",
           "9.1",
@@ -94,7 +83,7 @@
           "0.9",
           "8.1",
           "1.1",
-          "-",
+          "–",
           "1.0"
         ],
         [
@@ -105,9 +94,9 @@
           "17.2",
           "2.5",
           "14.7",
-          "-",
-          "-",
-          "-"
+          "–",
+          "–",
+          "–"
         ],
         [
           "Robbery",
@@ -232,17 +221,17 @@
         [
           "Embezzlement",
           "14.6",
-          "-",
+          "–",
           "14.1",
           "7.2",
-          "-",
+          "–",
           "6.9",
           "7.4",
-          "-",
+          "–",
           "7.2"
         ],
         [
-          "Stolen property 1",
+          "Stolen property",
           "84.3",
           "15.1",
           "69.2",
@@ -283,14 +272,14 @@
           "1.1",
           "55.8",
           "17.3",
-          "-",
+          "–",
           "17.1",
           "39.6",
           "0.8",
           "38.7"
         ],
         [
-          "Sex offenses 2",
+          "Sex offenses",
           "61.5",
           "10.7",
           "50.7",
@@ -322,11 +311,11 @@
           "1.4",
           "5.9",
           "0.9",
-          "-",
+          "–",
           "0.9"
         ],
         [
-          "children",
+          "Offenses against the family and children",
           "92.4",
           "3.7",
           "88.7",
@@ -412,14 +401,14 @@
         [
           "Suspicion",
           "1.6",
-          "-",
+          "–",
           "1.4",
           "1.2",
-          "-",
+          "–",
           "1.0",
-          "-",
-          "-",
-          "-"
+          "–",
+          "–",
+          "–"
         ],
         [
           "Curfew and loitering law violations",
@@ -450,7 +439,33 @@
       "supporting_sources": [
         "vision_session",
         "camelot_stream"
-      ]
+      ],
+      "footnote_marks": [
+        {
+          "row": 17,
+          "col": 0,
+          "mark": "1"
+        },
+        {
+          "row": 21,
+          "col": 0,
+          "mark": "2"
+        }
+      ],
+      "bbox": {
+        "x0": 36.0,
+        "y0": 343.25,
+        "x1": 381.75,
+        "y1": 592.5
+      },
+      "known_omissions": {
+        "chars": {
+          "1": 2,
+          ".": 1300,
+          "2": 1
+        },
+        "reason": "Dot leaders, trailing periods on labels, and superscript footnote marks (in footnote_marks). See known_omissions rules in GOLD_POLICY.md."
+      }
     },
     {
       "page": 0,
@@ -618,7 +633,7 @@
           "1,413"
         ],
         [
-          "Sex offenses 1",
+          "Sex offenses",
           "60,175",
           "44,240",
           "14,347",
@@ -726,13 +741,51 @@
       "supporting_sources": [
         "vision_session",
         "camelot_stream"
-      ]
+      ],
+      "footnote_marks": [
+        {
+          "row": 20,
+          "col": 0,
+          "mark": "1"
+        }
+      ],
+      "bbox": {
+        "x0": 36.0,
+        "y0": 65.48,
+        "x1": 381.75,
+        "y1": 297.48
+      }
     }
   ],
   "eval": {
     "stitch_multipage": false
   },
-  "vision_stream_checks": null,
-  "human_confirmed": true,
-  "human_confirmed_at": "2026-07-12T07:45:32.906283+00:00"
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "camelot",
+      "vision"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "vision_primary + camelot_stream_verify",
+      "review_notes": "Rebuilt as struggle gold: Table 324 (sex/age 10-col) + Table 325 (race 6-col). Camelot lattice packs multi-header into few cells (FAIL). Stream body matches vision Total row. Spot-check Total, Violent crime, and Table 325 Total. Human confirmed 32 perfect.",
+      "reviewed_at": "2026-07-12T07:37:51.309164+00:00",
+      "policy": "Vision + Camelot stream. NOT pdfparser. Lattice peers fail — struggle gold. Please spot-check HTML.",
+      "human_confirmed": true,
+      "human_confirmed_at": "2026-07-12T07:45:32.906283+00:00",
+      "human_spotcheck_requested": false,
+      "peer_struggle_evidence": {
+        "camelot_lattice": "FAIL 3x4 packed",
+        "camelot_stream": "USE T324 n=32 T325 n=32",
+        "vision": "PASS multi-header readable"
+      },
+      "vision_stream_checks": null
+    }
+  }
 }

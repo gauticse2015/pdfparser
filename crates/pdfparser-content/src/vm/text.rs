@@ -15,9 +15,10 @@ fn resolve_font(fonts: &HashMap<String, LoadedFont>, name: &str) -> (String, Loa
             return (base.to_string(), f.clone());
         }
     }
-    if let Some((k, f)) = fonts.iter().next() {
-        return (k.clone(), f.clone());
-    }
+    // Name not in this scope. Don't borrow another font: `HashMap` order is randomly
+    // seeded, so that changed output between runs, and a composite font reads
+    // single-byte text as 2-byte codes ("Page" became CJK). Scoping form fonts
+    // correctly, so this is reached less often, is FNT-14.
     ("Helvetica".into(), LoadedFont::simple_latin("Helvetica"))
 }
 
@@ -198,4 +199,39 @@ fn show_codes(
         invisible,
         from_actual_text: false,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn fonts(names: &[&str]) -> HashMap<String, LoadedFont> {
+        names
+            .iter()
+            .map(|n| ((*n).to_string(), LoadedFont::simple_latin(n)))
+            .collect()
+    }
+
+    #[test]
+    fn unknown_font_never_borrows_another_font() {
+        // Each map has its own random seed, so borrowing shows up within a few tries.
+        for _ in 0..64 {
+            let map = fonts(&["F3", "F1", "F2", "F10", "G1"]);
+            let (name, _) = resolve_font(&map, "Missing");
+            assert_eq!(name, "Helvetica");
+        }
+    }
+
+    #[test]
+    fn exact_and_subset_names_are_not_affected_by_fallback() {
+        let map = fonts(&["F1", "Base"]);
+        assert_eq!(resolve_font(&map, "F1").0, "F1");
+        assert_eq!(resolve_font(&map, "Base").0, "Base");
+        assert_eq!(resolve_font(&map, "ABCDEF+Base").0, "Base");
+    }
+
+    #[test]
+    fn no_fonts_falls_back_to_helvetica() {
+        assert_eq!(resolve_font(&HashMap::new(), "Missing").0, "Helvetica");
+    }
 }

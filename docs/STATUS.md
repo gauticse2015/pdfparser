@@ -1,8 +1,10 @@
 # Status (single source of truth)
 
 **Updated:** 2026-08-08 (P0.1 through P0.6)  
-**This file is the only place that may say PASS/FAIL for gates.**  
+**This file is the only place that may say PASS/FAIL for gates.** `GATE-n` labels below come from an older plan and are retired at VLD-9.  
 Other docs (README, CHANGELOG, AUTONOMOUS_PROGRESS, freeze notes, phase reports) must not invent a second status plane. Point here.
+
+**Numbers below predate the TA-1 gold corrections (2026-12-10).** Current figures are in section 2 of [the plan](implementation-plan-table-accuracy-cycle.md); TA-2 records the new baseline here.
 
 As-built hardening bible: [`design-zero-regression-hardening.md`](design-zero-regression-hardening.md) (A1.12 / A3.23 / A4.8 evidence columns are **pre-P0.1**; living board is this file).  
 As-built pointer (not status): [`ARCHITECTURE.md`](ARCHITECTURE.md).
@@ -16,7 +18,7 @@ As-built pointer (not status): [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Do **not** claim GATE-3 / GATE-4 / GATE-5 green | Shape, cells, industry polish are **not** promoted |
 | `g3_industry.json` is **INVALID** | Revoked (`revoked_at` set). Do not cite as PASS or as a freeze lock |
 | Core cell freeze = `g2.json` | Auto micro cell F1 **0.637** (n=15). That is the regression lock |
-| README **0.738** is not a freeze | Dated 2026-07-18 snapshot in `phase_ab_baseline.json` `real_core_cell_f1` (also `phase1_structure_framework.json`). **Not** `real_structure_latest.json` |
+| README **0.738** is not a freeze | Dated 2026-07-18 snapshot in `results/archive/phase_ab_baseline.json` `real_core_cell_f1` (also `phase1_structure_framework.json`). **Not** `real_structure_latest.json` |
 | ICDAR never in CI / corpus / tuning | External honesty check only. Never a PR merge bar |
 | No `impl Deref` on `TableOptions` | Advanced knobs live on `opts.advanced` (serde flatten only) |
 | Fast preset never full-page-renders | `allow_auto_render=false` and `enable_full_page_render=false` |
@@ -38,7 +40,7 @@ Owned detection is the strength. Quality (shape / cells / TEDS) is not.
 | **GATE-4** cells / TEDS | **NOT green** | Freeze core cell **0.637**; census / NIPA cell F1 still near-zero on live structure; ICDAR TEDS ~0.46 | GATE-4 PASS; g3 cell **0.787** |
 | **GATE-5** industry / production polish | **NOT green** | `g3_industry.json` phase4/5 **INVALID**; freeze README must not cite it | GATE-5 PASS; production-ready |
 
-CI merge bar is `check_phase_gates.py --phase 0` + `--owned-only` on committed JSON (H8/H21). `--phase 1` / `--phase 2` still load ICDAR metrics for **external** promotion only — CI must not call them. Phase 3–5 are **not** green; do not label them PASS.
+CI merge bar is `validate.py pr --only python` plus `check_owned_gates.py` on committed JSON (H8/H21). The older `--phase N` commands are retired; see [the plan](implementation-plan-table-accuracy-cycle.md), section 13. Phase 3-5 of the old plan are **not** green; do not label them PASS.
 
 ---
 
@@ -47,10 +49,10 @@ CI merge bar is `check_phase_gates.py --phase 0` + `--owned-only` on committed J
 | Artifact | Role | Core cell (Auto) | Notes |
 |----------|------|-----------------:|-------|
 | [`g2.json`](../benchmark/real_track/freezes/g2.json) | **Steady freeze / regression lock** | **0.637** | Active. Shape exact **0.533**; det count F1 **0.964** |
-| [`phase_ab_baseline.json`](../benchmark/real_track/results/phase_ab_baseline.json) | Dated 2026-07-18 snapshot | **0.738** | Field `real_core_cell_f1`. Same value in `phase1_structure_framework.json`. **Not** latest. **Not** a freeze |
+| [`phase_ab_baseline.json`](../benchmark/real_track/results/archive/phase_ab_baseline.json) | Dated 2026-07-18 snapshot | **0.738** | Field `real_core_cell_f1`. Same value in `phase1_structure_framework.json`. **Not** latest. **Not** a freeze |
 | [`real_structure_latest.json`](../benchmark/real_track/results/real_structure_latest.json) | Latest committed run (2026-07-19) | core mean **0.770** / full **0.656** | Core = equal-weight mean of 15 g2 ids; full = summary n=23 (cell 0.656, shape 0.565, det 0.935, IoU 0.844). **Not** a freeze |
 | AUTONOMOUS_PROGRESS "core 0.820" | Retracted claim | - | Ignore |
-| [`g3_industry.json`](../benchmark/real_track/freezes/g3_industry.json) | Revoked industry freeze | claimed 0.787 | **INVALID** |
+| [`g3_industry.json`](../benchmark/real_track/freezes/archive/g3_industry.json) | Revoked industry freeze | claimed 0.787 | **INVALID** |
 
 No-regress floor (G1.7): live core cell >= **g2 auto - 0.03** (0.607). Do not invent a `live-main - 0.02` floor.
 
@@ -136,4 +138,4 @@ Committed `real_structure_latest.json` still scores R005 as 0 vs 1 (stale until 
 
 ## What is still open (not this PR)
 
-Phase 0 complete: `--owned-only`, `--binary` on runners, dump-compare, `owned_gates_v0.json`. Next: Phase 1 bit-identical SOLID.
+Current work and ordering: [implementation-plan-table-accuracy-cycle.md](implementation-plan-table-accuracy-cycle.md).

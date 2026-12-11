@@ -11,6 +11,7 @@ Allowed to differ: notes text, confidence <=1e-4, elapsed, diagnostics pretty-pr
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -151,7 +152,12 @@ def compare_dumps(before: dict, after: dict) -> list[str]:
 
 
 def load_dump(path: Path) -> dict[str, Any]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    """Load a dump. ``.gz`` is supported because full dumps run to tens of MB."""
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            data = json.load(f)
+    else:
+        data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise SystemExit(f"{path} is not a JSON object")
     return data

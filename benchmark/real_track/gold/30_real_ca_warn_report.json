@@ -2,7 +2,6 @@
   "id": "30_real_ca_warn_report",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "pdfplumber examples / CA WARN public data",
   "source_url": "https://github.com/jsvine/pdfplumber/blob/stable/examples/pdfs/ca-warn-report.pdf",
   "source": "benchmark/corpus/real/30_real_ca_warn_report.pdf",
@@ -15,11 +14,7 @@
   "struggle_tags": [
     "phase3_topology"
   ],
-  "builder": "peer_camelot_pdfplumber + human_review",
   "peer_primary": "camelot_lattice",
-  "review_notes": "Human OK: peer lattice headers+rows look good (page 1).",
-  "reviewed_at": "2026-07-12T07:27:09.422232+00:00",
-  "policy": "Human confirmed peer/vision draft. Not from pdfparser extract. stitch_multipage=false for eval.",
   "expected_table_count": 1,
   "expected_table_count_tol": 0,
   "expected_tables": [
@@ -328,7 +323,7 @@
         [
           "07/15/2015",
           "07/15/2015",
-          "",
+          "07/15/2015",
           "TaylorMade Golf Company",
           "Carlsbad",
           "64",
@@ -385,5 +380,24 @@
     "cell_interest": true,
     "topology": "single",
     "notes": "Tagged for Phase-3 shape/cell tracking"
+  },
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "camelot",
+      "pdfplumber"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "peer_camelot_pdfplumber + human_review",
+      "review_notes": "Human OK: peer lattice headers+rows look good (page 1).",
+      "reviewed_at": "2026-07-12T07:27:09.422232+00:00",
+      "policy": "Human confirmed peer/vision draft. Not from pdfparser extract. stitch_multipage=false for eval."
+    }
   }
 }

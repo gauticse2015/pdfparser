@@ -92,6 +92,21 @@ def test_rule1_independent_when_drift_would_pass() -> None:
     assert by["same_class_drift"][0] is True  # 800 <= 780 * 1.10 = 858
 
 
+def test_freeze_records_hardware_and_required_nightly() -> None:
+    """Moved from the retired G0.9 checks."""
+    freeze = json.loads((ROOT / "benchmark" / "real_track" / "freezes" / "latency_fast_v0.json").read_text())
+    hardware = freeze.get("hardware") or {}
+    assert hardware.get("runner_os") and hardware.get("note")
+    nightly = (ROOT / ".github" / "workflows" / "nightly-latency-fast.yml").read_text(encoding="utf-8")
+    keys = [line.split("#", 1)[0].strip() for line in nightly.splitlines()]
+    assert not any(k.startswith("continue-on-error:") for k in keys), "nightly must be required"
+    assert "actions: write" in keys, "actions/cache and rust-cache need actions: write"
+    for required in ("check_latency_freeze.py", "run_latency_probe.py", "schedule:"):
+        assert required in nightly, required
+    lowered = nightly.lower()
+    assert "run_icdar_competitive" not in lowered and "icdar2013" not in lowered, "no ICDAR in nightly"
+
+
 def test_do_not_gate_vs_recorded_p95_x_110() -> None:
     """Live p95 above recorded*1.10 but under budget must PASS both rules.
 
@@ -355,6 +370,7 @@ def main() -> int:
         test_rule1_fails_over_budget,
         test_rule2_independent_of_budget,
         test_rule1_independent_when_drift_would_pass,
+        test_freeze_records_hardware_and_required_nightly,
         test_do_not_gate_vs_recorded_p95_x_110,
         test_first_sample_on_class_skips_drift,
         test_fast_never_renders_rejects_hq,

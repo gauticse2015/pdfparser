@@ -2,7 +2,7 @@
 """P0.6 unit tests: --owned-only, dump-compare, --binary argparse.
 
 No live binary required. Exit 0 on success.
-Run: python3 benchmark/scripts/test_check_phase_gates.py
+Run: python3 benchmark/scripts/test_check_owned_gates.py
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ BENCH = SCRIPTS.parent
 REPO = BENCH.parent
 sys.path.insert(0, str(SCRIPTS))
 
-import check_phase_gates as gates  # noqa: E402
+import check_owned_gates as gates  # noqa: E402
 import compare_table_dumps as cmp  # noqa: E402
 
 failed = 0
@@ -54,9 +54,9 @@ def test_argparse_binary_and_owned() -> None:
     ):
         out = _help(script)
         check(f"{script} --binary", "--binary" in out, out[:200])
-    out = _help("check_phase_gates.py")
-    check("check_phase_gates --owned-only", "--owned-only" in out, out[:200])
-    check("check_phase_gates --phase still listed", "--phase" in out)
+    out = _help("check_owned_gates.py")
+    check("check_owned_gates --structure", "--structure" in out, out[:200])
+    check("check_owned_gates has no --phase", "--phase" not in out, out[:200])
     dump_h = _help("dump_product_tables.py")
     check("dump --binary", "--binary" in dump_h)
     check("dump --freeze", "--freeze" in dump_h)
@@ -248,33 +248,37 @@ def test_dump_dry_run() -> None:
         check("no g2_core manifest created", not (BENCH / "real_track" / "manifests" / "g2_core.json").exists())
 
 
-def test_check_phase_gates_cli_owned() -> None:
+def test_check_owned_gates_cli() -> None:
     r = subprocess.run(
-        [sys.executable, str(SCRIPTS / "check_phase_gates.py"), "--owned-only"],
+        [sys.executable, str(SCRIPTS / "check_owned_gates.py")],
         capture_output=True,
         text=True,
         cwd=str(REPO),
     )
     out = r.stdout + r.stderr
-    check("cli --owned-only exit 0", r.returncode == 0, out[-500:])
+    check("cli exit 0", r.returncode == 0, out[-500:])
     check("cli RESULT PASS", "RESULT: PASS" in out, out[-200:])
-    check("cli no ICDAR gate names", "G1.10" not in out and "G1.11" not in out and "G2.6" not in out)
-    r0 = subprocess.run(
-        [sys.executable, str(SCRIPTS / "check_phase_gates.py"), "--phase", "0"],
-        capture_output=True,
-        text=True,
-        cwd=str(REPO),
-    )
-    check("cli --phase 0 still works", r0.returncode == 0, (r0.stdout + r0.stderr)[-300:])
+    check("cli no ICDAR gate names", "G1.10" not in out and "G1.11" not in out and "G2.6" not in out, out[-500:])
 
 
-def test_ci_yml_no_phase_12() -> None:
+def test_retired_command_points_to_replacement() -> None:
+    for argv in (["--phase", "0"], ["--phase", "3"], ["--owned-only"]):
+        r = subprocess.run(
+            [sys.executable, str(SCRIPTS / "check_phase_gates.py"), *argv],
+            capture_output=True,
+            text=True,
+            cwd=str(REPO),
+        )
+        check(f"retired {argv} exits 2", r.returncode == 2, str(r.returncode))
+        check(f"retired {argv} names replacement", "check_owned_gates.py" in r.stderr, r.stderr)
+
+
+def test_ci_yml_uses_current_commands() -> None:
     ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    check("ci has --owned-only", "--owned-only" in ci)
-    check("ci not hard --phase 1", "--phase 1" not in ci)
-    check("ci not hard --phase 2", "--phase 2" not in ci)
+    check("ci runs owned gates", "check_owned_gates.py" in ci)
+    check("ci has no --phase", "--phase" not in ci)
+    check("ci has no check_phase_gates", "check_phase_gates" not in ci)
     check("ci keeps assert_no_icdar", "assert_no_icdar" in ci)
-    check("ci keeps --phase 0", "--phase 0" in ci)
 
 
 def test_notes_not_control_plane() -> None:
@@ -296,20 +300,21 @@ def test_notes_not_control_plane() -> None:
 
 
 def main() -> int:
-    print("test_check_phase_gates: P0.6 owned contract...")
+    print("test_check_owned_gates: P0.6 owned contract...")
     test_argparse_binary_and_owned()
     test_owned_gates_file()
     test_owned_only_no_icdar_load()
     test_compare_dumps()
     test_compare_cli_roundtrip()
     test_dump_dry_run()
-    test_check_phase_gates_cli_owned()
-    test_ci_yml_no_phase_12()
+    test_check_owned_gates_cli()
+    test_retired_command_points_to_replacement()
+    test_ci_yml_uses_current_commands()
     test_notes_not_control_plane()
-    print(f"test_check_phase_gates: {passed} passed, {failed} failed")
+    print(f"test_check_owned_gates: {passed} passed, {failed} failed")
     if failed:
         return 1
-    print(f"test_check_phase_gates: OK ({passed} cases)")
+    print(f"test_check_owned_gates: OK ({passed} cases)")
     return 0
 
 

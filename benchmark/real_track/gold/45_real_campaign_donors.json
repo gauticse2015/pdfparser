@@ -2,7 +2,6 @@
   "id": "45_real_campaign_donors",
   "schema_version": 1,
   "track": "real_structure",
-  "status": "reviewed",
   "license": "Tabula test fixture (campaign_donors.pdf)",
   "source_url": "https://github.com/tabulapdf/tabula-java/raw/master/src/test/resources/technology/tabula/campaign_donors.pdf",
   "source": "benchmark/corpus/real/45_real_campaign_donors.pdf",
@@ -16,18 +15,20 @@
     "stream_like",
     "spanish"
   ],
-  "builder": "vision_layout + camelot_stream_validate",
   "peer_primary": "camelot_stream",
   "vision_page_png": "benchmark/real_track/gold/drafts/vision_h2/45_real_campaign_donors_p1.png",
-  "review_notes": "Vision: Argentine campaign donor list 7-col (Apellido…Importe). Stream peer. Spot-check MENA first row + BOGADO last + AMBURI $20k. Quality-gate HIGH 15/15; promoted for G1 2026-07-12.",
   "built_at": "2026-07-12T08:48:08.477951+00:00",
-  "policy": "Human-process: vision+peer+quality HIGH. Not pdfparser. stitch_multipage=false.",
   "expected_table_count": 1,
   "expected_table_count_tol": 0,
   "expected_tables": [
     {
       "page": 0,
-      "bbox": null,
+      "bbox": {
+        "x0": 42.85,
+        "y0": 67.4,
+        "x1": 558.85,
+        "y1": 965.45
+      },
       "rows": 56,
       "cols": 7,
       "cells": [
@@ -550,5 +551,23 @@
     "mismatches": []
   },
   "struggle": true,
-  "reviewed_at": "2026-07-12T08:48:08.477951+00:00"
+  "status": "ai_reviewed",
+  "provenance": {
+    "reviewer": "Claude Opus 5.5 (AI)",
+    "method": "pdf_visual",
+    "reviewed_at": "2026-12-10",
+    "draft_tools": [
+      "camelot",
+      "vision"
+    ],
+    "scope": "Rendered page and bbox overlay checked by eye; every row and character checked against the PDF text layer by gold_content_check.py. Not every number was read by eye.",
+    "human_signoff": null,
+    "prior_claims": {
+      "status": "reviewed",
+      "builder": "vision_layout + camelot_stream_validate",
+      "review_notes": "Vision: Argentine campaign donor list 7-col (Apellido…Importe). Stream peer. Spot-check MENA first row + BOGADO last + AMBURI $20k. Quality-gate HIGH 15/15; promoted for G1 2026-07-12.",
+      "reviewed_at": "2026-07-12T08:48:08.477951+00:00",
+      "policy": "Human-process: vision+peer+quality HIGH. Not pdfparser. stitch_multipage=false."
+    }
+  }
 }

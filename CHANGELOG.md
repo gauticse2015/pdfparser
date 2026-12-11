@@ -7,6 +7,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Gold -- corrected goldens, content validation, honest provenance (TA-1) (2026-12-10)
+
+- **Corrected:** docs 30, 31, 32, 37, 42, R008, R009, R010, with reasons in `docs/library-review-2026-12-10.md`. The fixes include a wrong total, invented zeros, a fake footnote row, a missing date, a placeholder cell, and prose stored as tables.
+- **Removed duplicates:** the structure suite goes from 23 to 18 entries, discipline from 34 to 25, FP strict from 12 to 7. Same documents, each counted once.
+- **New:** `gold_content_check.py` compares goldens with PDF text, using pdfplumber rather than our engine. `GOLD_POLICY.md` defines what counts as a table and how to write cells. `gold_review_sheet.py` makes a review page.
+- **Stricter:** `validate_structure_gold.py` checks schema, provenance, and duplicates. Every gold now records who actually checked it; none claims a human review.
+- **Scores change because the goldens changed, not the engine:** cell F1 0.648 to 0.679, shape 0.591 to 0.733, detection 0.978 to 0.889, IoU 0.844 to 0.967. Committed `*_latest.json` files are refreshed.
+- `normalize_cell` import fixed in `metriclib/objects.py`, so the `regression` suite runs again (MET-0).
+
+### Bench -- one validation command; older phase commands retired (VLD-1 to VLD-8) (2026-12-10)
+
+- **New:** `benchmark/scripts/validate.py` with `pr`, `output`, `identical`, `stable`, `robustness`, and `exit ta-N`. It writes under `target/validate/`, and fails if a file in the repo changes. CI's Python job calls `validate.py pr --only python`.
+- **Renamed:** `check_phase_gates.py --owned-only` is now `check_owned_gates.py`, with the same logic and floors.
+- **Retired:** `check_phase_gates.py --phase N` and `--with-icdar`. The old name now exits 2 and prints the replacement.
+- **Removed, because newer checks replace them:** `assess_phase_progress.py`, `run_real_fp_smoke.py`, `run_real_detect_smoke.py`, `check_g1_golds_reviewed.py`, `run_table_extractor_bakeoff.py`, `run_hq_vs_auto.py`, and the two smoke manifests. Their documents stay covered by the discipline and strict suites.
+- **Moved:** retired freezes and phase results are in `archive/` folders. Older plans have a "Historical" banner.
+- No engine or score changes. Reasoning: section 13 of `docs/implementation-plan-table-accuracy-cycle.md`.
+
+### Core -- resolve compressed objects through the xref (FNT-30) (2026-12-10)
+
+- Multi-revision PDFs now use the object revision the xref names. `lopdf` 0.34 could keep a superseded copy, so a page tree could lose pages (one NIST PDF flipped between 51 and 52 pages).
+- `lopdf`'s `rayon` feature is off, because its merge order changed output between runs. Opening a document takes 1-10 ms longer on the files measured.
+
+### Content -- unresolved fonts use plain Latin (FNT-1) (2026-12-10)
+
+- A font name missing from the current scope no longer borrows an arbitrary page font. That choice varied per run, and composite fonts decoded single-byte text as CJK garbage.
+- **Output changes:** garbled text is corrected on the affected files, such as BEA footers. One false-positive table on a figure page is gone (arXiv 1603.04467, page 12). Form fonts still need proper scoping (FNT-14).
+
+### Tables -- clippy `needless_bool` cleanup (CHK-14) (2026-12-10)
+
+- No behaviour change. CI's stable toolchain fails `-D warnings` without it.
+
+### Bench -- robustness runner, environment record, dump snapshot (TA-0) (2026-12-10)
+
+- `run_robustness_corpus.py` reports each PDF's outcome against `corpus/robustness/MANIFEST.json`. The PDFs stay local until their fixes land.
+- `env_record.py` and `schema/environment_record.md` define what every result must record.
+- `compare_table_dumps.py` reads `.gz`.
+- Plan: `docs/implementation-plan-table-accuracy-cycle.md`. No engine change.
+
 ### Fonts -- emit MissingToUnicode warning (P2.7b) (2026-08-08)
 
 - Extract emits `WarningCode::MissingToUnicode` once per Type0/CID font with no ToUnicode map (A2.17).
