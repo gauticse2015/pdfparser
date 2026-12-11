@@ -1,0 +1,979 @@
+{
+  "schema": "pdfparser_freeze_v2",
+  "id": "g4_baseline",
+  "generated_at": "2026-12-11T09:29:10+00:00",
+  "environment": {
+    "schema": "pdfparser_env_record_v1",
+    "generated_at": "2026-12-11T09:23:09+00:00",
+    "commit": "964d722b52c79930a6c6be3b6ac05b06e32194f3",
+    "engine_sources_dirty": false,
+    "engine_tree_hash": "7ecea370e2fff0be3c1d7eea149a0dd70afcfd4142f8a2a48129fa0ece28bdcf",
+    "binary_sha256": "5c75ff181a520035492816c6d38db3e4740a6587d3fc27a1801445b197c8e154",
+    "preset": "auto",
+    "os": "Darwin",
+    "os_release": "25.6.0",
+    "cpu": "arm64",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "python": "3.15.3",
+    "renderers": {
+      "pdftoppm": "pdftoppm version 26.12.0",
+      "mutool": null,
+      "gs": null
+    }
+  },
+  "scorer_version": 2,
+  "source_run": "20261211T092309-output",
+  "policy": "TA-2 baseline (BASE-1): corrected goldens, honest scorer; ICDAR is not a gate.",
+  "summaries": {
+    "real_structure": {
+      "n_docs": 18,
+      "n_ok": 18,
+      "n_fail": 0,
+      "failed_ids": [],
+      "mean_cell_f1": 0.6505291731124846,
+      "mean_shape_exact_rate": 0.6888888888888889,
+      "mean_det_count_f1": 0.8611111111111112,
+      "mean_det_iou_f1": 0.8333333333333334,
+      "mean_score_0_100": 69.78615762226801,
+      "micro_cell_f1": 0.6004352557127312,
+      "micro_det_count_f1": 0.9047619047619048,
+      "micro_det_iou_f1": 0.8571428571428571,
+      "micro_shape_exact_rate": 0.6666666666666666,
+      "note": "mean_* average per-doc values; micro_* pool counts over all docs"
+    },
+    "detect_discipline": {
+      "n_docs": 25,
+      "n_scored": 25,
+      "exact_count_rate": 0.88,
+      "over_doc_rate": 0.08,
+      "under_doc_rate": 0.04,
+      "n_exact": 22,
+      "n_over": 2,
+      "n_under": 1,
+      "sum_pred": 21,
+      "sum_exp": 21,
+      "pred_gt_ratio": 1.0,
+      "failed_ids": [],
+      "n_severe_over": 0
+    },
+    "fp_strict": {
+      "n_docs": 7,
+      "n_scored": 7,
+      "n_pass": 7,
+      "n_fail": 0,
+      "fp_zero_rate": 1.0,
+      "pass_rate": 1.0,
+      "failed_ids": []
+    },
+    "latency_fast": {
+      "preset": "fast",
+      "n_ok": 8,
+      "n_docs": 8,
+      "p50_ms": 11.410791499656625,
+      "p95_ms": 70.9500664514053,
+      "mean_ms": 24.708932124667626,
+      "max_ms": 85.16333300212864,
+      "budget_p95_ms": 30000.0,
+      "budget_p95_informational": true,
+      "enable_full_page_render": false,
+      "allow_auto_render": false,
+      "fast_never_render_verified": true,
+      "cli_preset": "fast",
+      "cli_args": [
+        "extract",
+        "--tables",
+        "--table-preset",
+        "fast"
+      ],
+      "note": "Invoked TablePreset::Fast; Fast hard-disables full-page render (G5.6). budget_p95_ms here is informational (default 30000). Freeze ceiling is freezes/latency_fast_v0.json - do not claim 30s->0.6s tightening until ubuntu-latest sample exists. Incomplete n_ok!=n_docs is a hard fail."
+    },
+    "accuracy_regression_pdfparser": {
+      "n_docs": 33,
+      "n_success": 32,
+      "n_failed": 1,
+      "n_skipped": 0,
+      "overall_score_mean": 95.4432,
+      "text_score_mean": 96.9697,
+      "text_token_f1_mean": 0.9697,
+      "text_cer_mean": 0.0,
+      "table_score_mean": 95.1257,
+      "table_detect_f1_mean": 0.9596,
+      "table_cell_f1_mean": 0.9618,
+      "table_shape_exact_rate_mean": 0.9792,
+      "objects_score_mean": 100.0,
+      "wall_ms_mean": 25.79,
+      "by_tier": {
+        "basic": {
+          "n": 12,
+          "overall_score_mean": 91.6667,
+          "text_score_mean": 91.6667,
+          "table_score_mean": 91.6667,
+          "table_detect_f1_mean": 0.9167,
+          "table_cell_f1_mean": 1.0,
+          "table_shape_exact_rate_mean": 1.0,
+          "table_row_accuracy_mean": 1.0,
+          "table_col_accuracy_mean": 1.0,
+          "objects_score_mean": 100.0
+        },
+        "stress": {
+          "n": 8,
+          "overall_score_mean": 97.8648,
+          "text_score_mean": 100.0,
+          "table_score_mean": 97.2894,
+          "table_detect_f1_mean": 1.0,
+          "table_cell_f1_mean": 0.9097,
+          "table_shape_exact_rate_mean": 1.0,
+          "table_row_accuracy_mean": 1.0,
+          "table_col_accuracy_mean": 1.0,
+          "objects_score_mean": 100.0
+        },
+        "hard": {
+          "n": 13,
+          "overall_score_mean": 97.4391,
+          "text_score_mean": 100.0,
+          "table_score_mean": 96.9872,
+          "table_detect_f1_mean": 0.9744,
+          "table_cell_f1_mean": 0.9712,
+          "table_shape_exact_rate_mean": 0.9615,
+          "table_row_accuracy_mean": 0.9615,
+          "table_col_accuracy_mean": 0.9615,
+          "objects_score_mean": 100.0
+        }
+      },
+      "grid_gold_subset": {
+        "n": 24,
+        "table_cell_f1_mean": 0.9618,
+        "table_shape_exact_rate_mean": 0.9792,
+        "table_detect_f1_mean": 0.9861,
+        "table_row_accuracy_mean": 0.9792,
+        "table_col_accuracy_mean": 0.9792,
+        "table_score_mean": 97.4645
+      },
+      "table_row_accuracy_mean": 0.9792,
+      "table_col_accuracy_mean": 0.9792
+    },
+    "default_output": {
+      "n_docs": 25,
+      "n_ok": 25,
+      "page_tables": 468,
+      "default_output_tables": 68,
+      "merged_by_stitching": 17,
+      "dropped_by_scrub": 383,
+      "n_lost_all": 1,
+      "n_not_in_reading_order": 7,
+      "failing_ids": [
+        "32_real_census_table324",
+        "R003_bea_gdp_sample",
+        "R010_bea_nipa_highlights",
+        "R005_census_acs_sample",
+        "R009_sec_10q_sample",
+        "39_real_fed_beigebook",
+        "41_real_nist_withdrawn_notice",
+        "R006_fed_beigebook"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "id": "30_real_ca_warn_report",
+      "status": "ok",
+      "cell_f1": 0.7297297297297297,
+      "cell_f1_row_tolerant": 0.7297297297297297,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 0,
+        "wrong_column": 70,
+        "glued_other_column": 0,
+        "split_across_columns": 0,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 0
+      }
+    },
+    {
+      "id": "33_real_argentina_votes",
+      "status": "ok",
+      "cell_f1": 0.9039145907473309,
+      "cell_f1_row_tolerant": 0.9039145907473309,
+      "shape_exact_rate": 0.3333333333333333,
+      "det_f1": 0.5,
+      "det_iou_f1": 0.5,
+      "n_pred": 1,
+      "n_exp": 3,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 0,
+        "wrong_column": 0,
+        "glued_other_column": 0,
+        "split_across_columns": 0,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 27
+      }
+    },
+    {
+      "id": "34_real_schools_contributions",
+      "status": "ok",
+      "cell_f1": 0.14159292035398227,
+      "cell_f1_row_tolerant": 0.14159292035398227,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 86,
+        "wrong_column": 0,
+        "glued_other_column": 156,
+        "split_across_columns": 112,
+        "row_shift": 0,
+        "elsewhere": 6,
+        "absent": 14
+      }
+    },
+    {
+      "id": "35_real_camelot_fuel",
+      "status": "ok",
+      "cell_f1": 0.7674418604651162,
+      "cell_f1_row_tolerant": 0.7674418604651162,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 6,
+        "glued": 2,
+        "wrong_column": 0,
+        "glued_other_column": 0,
+        "split_across_columns": 2,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 0
+      }
+    },
+    {
+      "id": "36_real_two_tables",
+      "status": "ok",
+      "cell_f1": 0.847457627118644,
+      "cell_f1_row_tolerant": 0.847457627118644,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 2,
+      "n_exp": 2,
+      "missed_cells": {
+        "whitespace_only": 9,
+        "glued": 0,
+        "wrong_column": 0,
+        "glued_other_column": 0,
+        "split_across_columns": 0,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 0
+      }
+    },
+    {
+      "id": "37_real_liabilities_superscript",
+      "status": "ok",
+      "cell_f1": 0.20760233918128654,
+      "cell_f1_row_tolerant": 0.7192982456140351,
+      "shape_exact_rate": 0.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 2,
+        "wrong_column": 44,
+        "glued_other_column": 9,
+        "split_across_columns": 0,
+        "row_shift": 174,
+        "elsewhere": 42,
+        "absent": 10
+      }
+    },
+    {
+      "id": "31_real_background_checks",
+      "status": "ok",
+      "cell_f1": 0.7814622453056332,
+      "cell_f1_row_tolerant": 0.7814622453056332,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 119,
+        "wrong_column": 145,
+        "glued_other_column": 73,
+        "split_across_columns": 0,
+        "row_shift": 0,
+        "elsewhere": 6,
+        "absent": 0
+      }
+    },
+    {
+      "id": "32_real_census_table324",
+      "status": "ok",
+      "cell_f1": 0.3596938775510204,
+      "cell_f1_row_tolerant": 0.38520408163265313,
+      "shape_exact_rate": 0.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 0.5,
+      "n_pred": 2,
+      "n_exp": 2,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 31,
+        "wrong_column": 0,
+        "glued_other_column": 1,
+        "split_across_columns": 0,
+        "row_shift": 10,
+        "elsewhere": 2,
+        "absent": 346
+      }
+    },
+    {
+      "id": "R018_camelot_health",
+      "status": "ok",
+      "cell_f1": 0.9897959183673469,
+      "cell_f1_row_tolerant": 0.9897959183673469,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 2,
+        "wrong_column": 0,
+        "glued_other_column": 4,
+        "split_across_columns": 0,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 0
+      }
+    },
+    {
+      "id": "R003_bea_gdp_sample",
+      "status": "ok",
+      "cell_f1": 1.0,
+      "cell_f1_row_tolerant": 1.0,
+      "shape_exact_rate": 0.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 0,
+        "wrong_column": 0,
+        "glued_other_column": 0,
+        "split_across_columns": 0,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 0
+      }
+    },
+    {
+      "id": "R010_bea_nipa_highlights",
+      "status": "ok",
+      "cell_f1": 0.0,
+      "cell_f1_row_tolerant": 0.0,
+      "shape_exact_rate": 0.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 0,
+        "wrong_column": 0,
+        "glued_other_column": 0,
+        "split_across_columns": 0,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 964
+      }
+    },
+    {
+      "id": "42_real_insurance_italian",
+      "status": "ok",
+      "cell_f1": 0.9047619047619048,
+      "cell_f1_row_tolerant": 0.9047619047619048,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 2,
+      "n_exp": 2,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 0,
+        "wrong_column": 0,
+        "glued_other_column": 0,
+        "split_across_columns": 0,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 2
+      }
+    },
+    {
+      "id": "43_real_row_span_gmc",
+      "status": "ok",
+      "cell_f1": 0.9841269841269842,
+      "cell_f1_row_tolerant": 0.9841269841269842,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 0,
+        "glued": 0,
+        "wrong_column": 0,
+        "glued_other_column": 0,
+        "split_across_columns": 1,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 0
+      }
+    },
+    {
+      "id": "44_real_spanning_cells",
+      "status": "ok",
+      "cell_f1": 0.3,
+      "cell_f1_row_tolerant": 0.3,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 2,
+      "n_exp": 2,
+      "missed_cells": {
+        "whitespace_only": 3,
+        "glued": 19,
+        "wrong_column": 31,
+        "glued_other_column": 19,
+        "split_across_columns": 19,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 0
+      }
+    },
+    {
+      "id": "45_real_campaign_donors",
+      "status": "ok",
+      "cell_f1": 0.8403575989782888,
+      "cell_f1_row_tolerant": 0.8403575989782888,
+      "shape_exact_rate": 1.0,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 1,
+      "n_exp": 1,
+      "missed_cells": {
+        "whitespace_only": 35,
+        "glued": 11,
+        "wrong_column": 0,
+        "glued_other_column": 0,
+        "split_across_columns": 16,
+        "row_shift": 0,
+        "elsewhere": 0,
+        "absent": 0
+      }
+    },
+    {
+      "id": "R005_census_acs_sample",
+      "status": "ok",
+      "cell_f1": null,
+      "cell_f1_row_tolerant": null,
+      "shape_exact_rate": null,
+      "det_f1": 1.0,
+      "det_iou_f1": 1.0,
+      "n_pred": 0,
+      "n_exp": 0,
+      "missed_cells": null
+    },
+    {
+      "id": "R008_cdc_mmwr_sample",
+      "status": "ok",
+      "cell_f1": null,
+      "cell_f1_row_tolerant": null,
+      "shape_exact_rate": null,
+      "det_f1": 0.0,
+      "det_iou_f1": 0.0,
+      "n_pred": 1,
+      "n_exp": 0,
+      "missed_cells": null
+    },
+    {
+      "id": "R009_sec_10q_sample",
+      "status": "ok",
+      "cell_f1": null,
+      "cell_f1_row_tolerant": null,
+      "shape_exact_rate": null,
+      "det_f1": 0.0,
+      "det_iou_f1": 0.0,
+      "n_pred": 1,
+      "n_exp": 0,
+      "missed_cells": null
+    }
+  ],
+  "discipline_documents": [
+    {
+      "id": "30_real_ca_warn_report",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "31_real_background_checks",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "32_real_census_table324",
+      "status": "ok",
+      "n_pred": 2,
+      "n_exp": 2,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "33_real_argentina_votes",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 3,
+      "exact": false,
+      "over": false,
+      "under": true
+    },
+    {
+      "id": "34_real_schools_contributions",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "35_real_camelot_fuel",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "36_real_two_tables",
+      "status": "ok",
+      "n_pred": 2,
+      "n_exp": 2,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "37_real_liabilities_superscript",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "42_real_insurance_italian",
+      "status": "ok",
+      "n_pred": 2,
+      "n_exp": 2,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "43_real_row_span_gmc",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "44_real_spanning_cells",
+      "status": "ok",
+      "n_pred": 2,
+      "n_exp": 2,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "45_real_campaign_donors",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "R003_bea_gdp_sample",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "R010_bea_nipa_highlights",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "R018_camelot_health",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 1,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "38_real_irs_f1040",
+      "status": "ok",
+      "n_pred": 0,
+      "n_exp": 0,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "39_real_fed_beigebook",
+      "status": "ok",
+      "n_pred": 0,
+      "n_exp": 0,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "40_real_arxiv_tensorflow",
+      "status": "ok",
+      "n_pred": 0,
+      "n_exp": 0,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "41_real_nist_withdrawn_notice",
+      "status": "ok",
+      "n_pred": 0,
+      "n_exp": 0,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "R001_irs_f1040_schedule_c",
+      "status": "ok",
+      "n_pred": 0,
+      "n_exp": 0,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "R006_fed_beigebook",
+      "status": "ok",
+      "n_pred": 0,
+      "n_exp": 0,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "R020_irs_schedule_d",
+      "status": "ok",
+      "n_pred": 0,
+      "n_exp": 0,
+      "exact": true,
+      "over": false,
+      "under": false
+    },
+    {
+      "id": "R008_cdc_mmwr_sample",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 0,
+      "exact": false,
+      "over": true,
+      "under": false
+    },
+    {
+      "id": "R009_sec_10q_sample",
+      "status": "ok",
+      "n_pred": 1,
+      "n_exp": 0,
+      "exact": false,
+      "over": true,
+      "under": false
+    },
+    {
+      "id": "R005_census_acs_sample",
+      "status": "ok",
+      "n_pred": 0,
+      "n_exp": 0,
+      "exact": true,
+      "over": false,
+      "under": false
+    }
+  ],
+  "default_output_documents": [
+    {
+      "id": "30_real_ca_warn_report",
+      "page_tables": 16,
+      "default_output_tables": 3,
+      "merged_by_stitching": 13,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "33_real_argentina_votes",
+      "page_tables": 1,
+      "default_output_tables": 1,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "34_real_schools_contributions",
+      "page_tables": 5,
+      "default_output_tables": 1,
+      "merged_by_stitching": 4,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "35_real_camelot_fuel",
+      "page_tables": 1,
+      "default_output_tables": 1,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "36_real_two_tables",
+      "page_tables": 2,
+      "default_output_tables": 2,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "37_real_liabilities_superscript",
+      "page_tables": 1,
+      "default_output_tables": 1,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "31_real_background_checks",
+      "page_tables": 1,
+      "default_output_tables": 1,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "32_real_census_table324",
+      "page_tables": 2,
+      "default_output_tables": 2,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": [
+        "not_in_reading_order"
+      ]
+    },
+    {
+      "id": "R018_camelot_health",
+      "page_tables": 1,
+      "default_output_tables": 1,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "R003_bea_gdp_sample",
+      "page_tables": 174,
+      "default_output_tables": 0,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 174,
+      "failures": [
+        "lost_all: 174 page tables, 0 in default output"
+      ]
+    },
+    {
+      "id": "R010_bea_nipa_highlights",
+      "page_tables": 20,
+      "default_output_tables": 8,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 12,
+      "failures": [
+        "dropped: 12 of 20 page tables removed by the scrub",
+        "not_in_reading_order"
+      ]
+    },
+    {
+      "id": "42_real_insurance_italian",
+      "page_tables": 2,
+      "default_output_tables": 2,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "43_real_row_span_gmc",
+      "page_tables": 1,
+      "default_output_tables": 1,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "44_real_spanning_cells",
+      "page_tables": 2,
+      "default_output_tables": 2,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "45_real_campaign_donors",
+      "page_tables": 1,
+      "default_output_tables": 1,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "R005_census_acs_sample",
+      "page_tables": 98,
+      "default_output_tables": 8,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 90,
+      "failures": [
+        "dropped: 90 of 98 page tables removed by the scrub",
+        "not_in_reading_order"
+      ]
+    },
+    {
+      "id": "R008_cdc_mmwr_sample",
+      "page_tables": 4,
+      "default_output_tables": 4,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "R009_sec_10q_sample",
+      "page_tables": 4,
+      "default_output_tables": 4,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": [
+        "not_in_reading_order"
+      ]
+    },
+    {
+      "id": "38_real_irs_f1040",
+      "page_tables": 0,
+      "default_output_tables": 0,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "39_real_fed_beigebook",
+      "page_tables": 28,
+      "default_output_tables": 8,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 20,
+      "failures": [
+        "dropped: 20 of 28 page tables removed by the scrub",
+        "not_in_reading_order"
+      ]
+    },
+    {
+      "id": "40_real_arxiv_tensorflow",
+      "page_tables": 4,
+      "default_output_tables": 4,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "41_real_nist_withdrawn_notice",
+      "page_tables": 58,
+      "default_output_tables": 5,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 53,
+      "failures": [
+        "dropped: 53 of 58 page tables removed by the scrub",
+        "not_in_reading_order"
+      ]
+    },
+    {
+      "id": "R001_irs_f1040_schedule_c",
+      "page_tables": 0,
+      "default_output_tables": 0,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    },
+    {
+      "id": "R006_fed_beigebook",
+      "page_tables": 42,
+      "default_output_tables": 8,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 34,
+      "failures": [
+        "dropped: 34 of 42 page tables removed by the scrub",
+        "not_in_reading_order"
+      ]
+    },
+    {
+      "id": "R020_irs_schedule_d",
+      "page_tables": 0,
+      "default_output_tables": 0,
+      "merged_by_stitching": 0,
+      "dropped_by_scrub": 0,
+      "failures": []
+    }
+  ]
+}

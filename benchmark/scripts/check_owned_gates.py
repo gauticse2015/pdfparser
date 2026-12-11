@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Owned quality gates: discipline, fp_strict, g2 core floors, nested doc 42.
+"""Owned quality gates: discipline, fp_strict, baseline floors, per-doc floors, nested doc 42.
+
+Floors come from freezes/owned_gates_v1.json, set from the g4_baseline freeze (BASE-2).
+The g2 freeze and owned_gates_v0.json are kept for history only.
 
 The CI merge bar. Never loads ICDAR files (H8). `benchmark/scripts/validate.py output`
-runs this on fresh results; with no arguments it checks the committed JSON.
+runs this on fresh results, as CI does. Results aren't committed (VLD-10): with no
+arguments it reads the last local run of each suite under real_track/results.
 
   python3 benchmark/scripts/check_owned_gates.py
 """
@@ -79,11 +83,13 @@ def ok(name, cond, detail=""):
 def _core_structure_stats(struct, freeze):
     """Per-doc means over the freeze's core docs, plus the core docs missing or failed.
 
-    The g2 freeze calls these means micro_*; they are per-doc means (MET-9).
+    Core docs are every doc in the freeze (`documents`; the retired g2 freeze used
+    `documents_auto`).
     """
     if not struct or not freeze:
         return None
-    core_ids = [d.get("id") for d in (freeze.get("documents_auto") or []) if d.get("id")]
+    frozen = freeze.get("documents") or freeze.get("documents_auto") or []
+    core_ids = [d.get("id") for d in frozen if d.get("id")]
     by_id = {d.get("id"): d for d in structure_docs(struct)}
     missing = [i for i in core_ids if i not in by_id]
     failed = [i for i in core_ids if i in by_id and by_id[i].get("status") != "ok"]
@@ -113,36 +119,37 @@ def _core_structure_stats(struct, freeze):
     }
 
 
-def _freeze_doc42_cell(freeze) -> float | None:
-    for d in (freeze or {}).get("documents_auto") or []:
-        if d.get("id") == "42_real_insurance_italian" and d.get("cell_f1") is not None:
-            return float(d["cell_f1"])
-    return None
+def _freeze_doc(freeze, doc_id: str) -> dict:
+    for d in (freeze or {}).get("documents") or (freeze or {}).get("documents_auto") or []:
+        if d.get("id") == doc_id:
+            return d
+    return {}
 
 
-def _owned_floor_cell(floors: dict, freeze) -> float:
-    g2 = (freeze or {}).get("summaries", {}).get("auto") or {}
-    band = float((floors.get("bands") or {}).get("micro_cell_f1", 0.03))
-    if g2.get("micro_cell_f1") is not None:
-        return float(g2["micro_cell_f1"]) - band
-    return float((floors.get("floors") or {}).get("micro_cell_f1", 0.607))
+def _floor(floors: dict, key: str) -> float | None:
+    v = (floors.get("floors") or {}).get(key)
+    return float(v) if v is not None else None
 
 
-def _owned_floor_det(floors: dict, freeze) -> float:
-    g2 = (freeze or {}).get("summaries", {}).get("auto") or {}
-    band = float((floors.get("bands") or {}).get("micro_det_count_f1", 0.02))
-    if g2.get("micro_det_count_f1") is not None:
-        return float(g2["micro_det_count_f1"]) - band
-    return float((floors.get("floors") or {}).get("micro_det_count_f1", 0.944))
+def per_doc_drops(struct, freeze, max_drop: float, exceptions: dict) -> list[str]:
+    """CHK-7: docs whose cell F1 fell more than max_drop below the freeze, minus exceptions.
 
-
-def _owned_floor_iou(floors: dict, freeze) -> float | None:
-    g2 = (freeze or {}).get("summaries", {}).get("auto") or {}
-    if g2.get("micro_det_iou_f1") is None:
-        stored = (floors.get("floors") or {}).get("micro_det_iou_f1")
-        return float(stored) if stored is not None else None
-    band = float((floors.get("bands") or {}).get("micro_det_iou_f1", 0.03))
-    return float(g2["micro_det_iou_f1"]) - band
+    An exception names the doc and gives a reason in per_doc_exceptions.json, committed in
+    the PR that causes the drop.
+    """
+    live = {d.get("id"): d for d in structure_docs(struct)}
+    drops = []
+    for f in (freeze or {}).get("documents") or []:
+        base = f.get("cell_f1")
+        d = live.get(f.get("id"))
+        if base is None or d is None or d.get("status") != "ok":
+            continue  # missing and failed docs fail CHK-1
+        cell = ((d.get("metrics") or {}).get("cell") or {}).get("f1")
+        if cell is None:
+            cell = 0.0
+        if cell < base - max_drop and f["id"] not in exceptions:
+            drops.append(f"{f['id']} {base:.3f} -> {cell:.3f}")
+    return drops
 
 
 def gate_owned_only(
@@ -155,22 +162,22 @@ def gate_owned_only(
 ) -> bool:
     """ICDAR-free merge bar (H8/H21). Must not load any ICDAR artifacts."""
     print("=== OWNED-ONLY (H21; ICDAR is not a gate) ===")
-    floors = load(floors_path or (RT / "freezes" / "owned_gates_v0.json"))
-    freeze = load(freeze_path or (RT / "freezes" / "g2.json"))
+    floors = load(floors_path or (RT / "freezes" / "owned_gates_v1.json"))
+    freeze = load(freeze_path or (RT / "freezes" / "g4_baseline.json"))
     disc = load(discipline_path or (RT / "results" / "detect_discipline_latest.json"))
     fp = load(fp_path or (RT / "results" / "real_fp_strict_latest.json"))
     struct = load(structure_path or (RT / "results" / "real_structure_latest.json"))
     results = []
-    results.append(ok("owned_gates_v0.json present", floors is not None))
+    results.append(ok("owned gate floors present", floors is not None))
     if not floors:
         return False
 
     disc_cfg = floors.get("discipline") or {}
-    exact_min = float(disc_cfg.get("exact_count_rate_min", (floors.get("floors") or {}).get("exact_count_rate", 0.88)))
-    over_max = float(disc_cfg.get("over_doc_rate_max", (floors.get("floors") or {}).get("over_doc_rate", 0.12)))
+    exact_min = float(disc_cfg.get("exact_count_rate_min", _floor(floors, "exact_count_rate") or 0.88))
+    over_max = float(disc_cfg.get("over_doc_rate_max", _floor(floors, "over_doc_rate") or 0.12))
     under_max = float(disc_cfg.get("under_doc_rate_max", over_max))
     if not disc or not (disc.get("summary") or {}).get("n_docs"):
-        results.append(ok("discipline results present and non-empty", False, "run run_detect_discipline.py"))
+        results.append(ok("discipline results present and non-empty", False, "run validate.py output, or pass --discipline"))
     else:
         s = disc.get("summary") or {}
         check_provenance("discipline", disc, scored=False, results=results)
@@ -206,10 +213,10 @@ def gate_owned_only(
         )
 
     fp_cfg = floors.get("fp_strict") or {}
-    zero_min = float(fp_cfg.get("zero_rate_min", (floors.get("floors") or {}).get("fp_strict_zero_rate", 1.0)))
-    n_fp_req = int(fp_cfg.get("n", 12))
+    zero_min = float(fp_cfg.get("zero_rate_min", _floor(floors, "fp_strict_zero_rate") or 1.0))
+    n_fp_req = int(fp_cfg.get("n", 7))
     if not fp or not (fp.get("summary") or {}).get("n_docs"):
-        results.append(ok("fp_strict results present and non-empty", False, "run run_fp_strict.py"))
+        results.append(ok("fp_strict results present and non-empty", False, "run validate.py output, or pass --fp-strict"))
     else:
         fs = fp.get("summary") or {}
         n_docs = int(fs.get("n_docs") or 0)
@@ -237,11 +244,11 @@ def gate_owned_only(
         )
 
     if not freeze:
-        results.append(ok("g2.json freeze present", False))
+        results.append(ok("baseline freeze present", False))
         return all(results)
 
     if not structure_docs(struct):
-        results.append(ok("real_structure results present and non-empty", False, "run run_real_structure.py"))
+        results.append(ok("real_structure results present and non-empty", False, "run validate.py output, or pass --structure"))
     else:
         check_provenance("real_structure", struct, scored=True, results=results)
     core = _core_structure_stats(struct, freeze)
@@ -258,35 +265,47 @@ def gate_owned_only(
                 + (f"; failed {core['failed']}" if core["failed"] else ""),
             )
         )
-        cell_floor = _owned_floor_cell(floors, freeze)
-        det_floor = _owned_floor_det(floors, freeze)
+        cell_floor = _floor(floors, "mean_cell_f1")
+        det_floor = _floor(floors, "mean_det_count_f1")
         cell = core.get("mean_cell_f1")
         det = core.get("mean_det_count_f1")
         results.append(
             ok(
-                f"mean cell F1 over core docs >= g2 auto − band ({cell_floor:.4f})",
+                f"mean cell F1 over core docs >= floor ({cell_floor:.4f})",
                 cell is not None and cell >= cell_floor,
                 f"{cell} vs floor {cell_floor:.4f} (n_core={core.get('n')})",
             )
         )
         results.append(
             ok(
-                f"mean det count F1 over core docs >= g2 auto − band ({det_floor:.4f})",
+                f"mean det count F1 over core docs >= floor ({det_floor:.4f})",
                 det is not None and det >= det_floor,
                 f"{det} vs floor {det_floor:.4f}",
             )
         )
-        iou_floor = _owned_floor_iou(floors, freeze)
+        iou_floor = _floor(floors, "mean_det_iou_f1")
         iou = core.get("mean_det_iou_f1")
         if iou_floor is not None:
             # A floor with no live value fails rather than being skipped (CHK-9).
             results.append(
                 ok(
-                    f"mean det IoU F1 over core docs >= g2 − band ({iou_floor:.4f})",
+                    f"mean det IoU F1 over core docs >= floor ({iou_floor:.4f})",
                     iou is not None and iou >= iou_floor,
                     f"{iou} vs floor {iou_floor:.4f}",
                 )
             )
+
+    per_doc = floors.get("per_doc") or {}
+    if per_doc and struct and freeze:
+        exceptions = load(RT / "freezes" / per_doc.get("exceptions_file", "per_doc_exceptions.json")) or {}
+        drops = per_doc_drops(struct, freeze, float(per_doc.get("cell_f1_max_drop", 0.05)), exceptions.get("documents") or {})
+        results.append(
+            ok(
+                f"no doc's cell F1 fell more than {per_doc.get('cell_f1_max_drop', 0.05)} below the freeze (CHK-7)",
+                not drops,
+                "; ".join(drops) if drops else f"{len(exceptions.get('documents') or {})} named exceptions",
+            )
+        )
 
     nest = floors.get("nested_doc_42") or {}
     nest_id = nest.get("id") or "42_real_insurance_italian"
@@ -309,7 +328,7 @@ def gate_owned_only(
             )
             freeze_42 = nest.get("freeze_cell_f1")
             if freeze_42 is None:
-                freeze_42 = _freeze_doc42_cell(freeze)
+                freeze_42 = _freeze_doc(freeze, nest_id).get("cell_f1")
             if freeze_42 is not None:
                 band42 = float(nest.get("cell_f1_band", 0.05))
                 live_cell = (m.get("cell") or {}).get("f1")
@@ -334,8 +353,8 @@ def main() -> int:
     ap.add_argument("--discipline", type=Path, default=None, help="Override detect_discipline JSON")
     ap.add_argument("--fp-strict", type=Path, default=None, help="Override fp_strict JSON")
     ap.add_argument("--structure", type=Path, default=None, help="Override real_structure JSON")
-    ap.add_argument("--freeze", type=Path, default=None, help="Override g2 freeze JSON")
-    ap.add_argument("--owned-gates", type=Path, default=None, help="Override owned_gates_v0.json")
+    ap.add_argument("--freeze", type=Path, default=None, help="Override the g4_baseline freeze JSON")
+    ap.add_argument("--owned-gates", type=Path, default=None, help="Override owned_gates_v1.json")
     args = ap.parse_args()
     passed = gate_owned_only(
         discipline_path=args.discipline,

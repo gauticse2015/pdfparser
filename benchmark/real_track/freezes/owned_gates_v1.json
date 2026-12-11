@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "owned_gates_v1",
+  "policy": {
+    "icdar": "not_a_gate",
+    "note": "BASE-2 (2026-12-11): floors from freezes/g4_baseline.json, scorer 2, all 18 real-track docs as core. Replaces owned_gates_v0.json and g2.json, which stay for history. Means are per-doc means (MET-9)."
+  },
+  "source_freeze": "g4_baseline.json",
+  "source_commit": "964d722b52c79930a6c6be3b6ac05b06e32194f3",
+  "scorer_version": 2,
+  "baseline": {
+    "mean_cell_f1": 0.650529,
+    "mean_det_count_f1": 0.861111,
+    "mean_det_iou_f1": 0.833333
+  },
+  "bands": {
+    "mean_cell_f1": 0.03,
+    "mean_det_count_f1": 0.02,
+    "mean_det_iou_f1": 0.03
+  },
+  "floors": {
+    "mean_cell_f1": 0.620529,
+    "mean_det_count_f1": 0.841111,
+    "mean_det_iou_f1": 0.803333,
+    "exact_count_rate": 0.88,
+    "over_doc_rate": 0.08,
+    "under_doc_rate": 0.04,
+    "fp_strict_zero_rate": 1.0,
+    "nested_doc_42_n_tables": 2,
+    "nested_doc_42_cell_f1": 0.854762
+  },
+  "discipline": {
+    "suite": "detect_discipline_v1",
+    "exact_count_rate_min": 0.88,
+    "over_doc_rate_max": 0.08,
+    "under_doc_rate_max": 0.04,
+    "note": "No-regress at the baseline: one more miscounted doc fails. Raise these as TA-4 to TA-9 fix counts."
+  },
+  "fp_strict": {
+    "suite": "real_fp_smoke_v1_strict",
+    "zero_rate_min": 1.0,
+    "n": 7,
+    "n_note": "7 unique PDFs; rebuilding to 12 unique is HLD-3."
+  },
+  "per_doc": {
+    "cell_f1_max_drop": 0.05,
+    "exceptions_file": "per_doc_exceptions.json",
+    "note": "CHK-7: a doc may not fall more than 0.05 below the freeze without a named exception, committed in the PR that causes it."
+  },
+  "nested_doc_42": {
+    "id": "42_real_insurance_italian",
+    "n_tables": 2,
+    "freeze_cell_f1": 0.9047619047619048,
+    "cell_f1_band": 0.05
+  }
+}

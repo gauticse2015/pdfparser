@@ -41,9 +41,9 @@ PDF page
 
 Public `TableOptions` product surface is **≤12 top-level fields**; detector knobs nest under `advanced` (`impl Deref` is **gone** — use `opts.advanced`). Classic whitespace stream is **off** on product Auto (network path only).
 
-Steady quality freeze: [`g2.json`](benchmark/real_track/freezes/g2.json) (detect/core cell **0.637** Auto). `freezes/archive/g3_industry.json` is **INVALID**.  
+Baseline freeze: [`g4_baseline.json`](benchmark/real_track/freezes/g4_baseline.json) (2026-12-11, scorer 2: mean cell F1 **0.651** Auto over 18 real docs). `g2.json` is kept for history only; `freezes/archive/g3_industry.json` is **INVALID**.  
 Gate PASS/FAIL: [`docs/STATUS.md`](docs/STATUS.md) only.  
-Gated plan: [`docs/implementation-plan-v3-gated.md`](docs/implementation-plan-v3-gated.md) · design: [`docs/design-table-engine-v2.md`](docs/design-table-engine-v2.md) · hardening: [`docs/design-zero-regression-hardening.md`](docs/design-zero-regression-hardening.md).
+Current plan: [`docs/implementation-plan-table-accuracy-cycle.md`](docs/implementation-plan-table-accuracy-cycle.md) · design: [`docs/design-table-engine-v2.md`](docs/design-table-engine-v2.md) · hardening: [`docs/design-zero-regression-hardening.md`](docs/design-zero-regression-hardening.md).
 
 **Document-type tuning (experimental):** geometry densify / lattice thresholds live in `TableTuning` (defaults + per-call override). CLI: `--table-setting key=value`. See [`docs/options-deprecation-map.md`](docs/options-deprecation-map.md).
 
@@ -78,7 +78,7 @@ Gated plan: [`docs/implementation-plan-v3-gated.md`](docs/implementation-plan-v3
 | Multipage stitch | **Production optional** | Off for eval (`--no-stitch`) |
 | Full-page OCR / scans | **Not in product** | Out of scope |
 
-**Do not claim:** GATE-3 shape green, GATE-4 cell green, GATE-5 industry green, or ICDAR #1. Detection (G1/G2) is strong under owned metrics. See [`docs/STATUS.md`](docs/STATUS.md).
+**Do not claim:** that the cell or shape quality targets are met, production-grade default output on every document (TA-4), or ICDAR #1. Detection is strong under owned metrics. See [`docs/STATUS.md`](docs/STATUS.md).
 
 ---
 
@@ -117,48 +117,50 @@ Gated plan: [`docs/implementation-plan-v3-gated.md`](docs/implementation-plan-v3
 
 ### 1) Real-structure track (primary product bar)
 
-Human/vision T3 gold · stitch off · product **Auto = Engine V2**.  
-Sources: freeze `g2.json`; latest committed `real_structure_latest.json` (2026-07-19); discipline / FP strict latest. Gate labels: [`docs/STATUS.md`](docs/STATUS.md).
+Human-reviewed gold on 18 real documents · stitch off · product **Auto = Engine V2** · scorer version 2.
+Source: [`g4_baseline.json`](benchmark/real_track/freezes/g4_baseline.json) (2026-12-11, commit `964d722`). Gate status: [`docs/STATUS.md`](docs/STATUS.md).
 
-| Metric | Core freeze `g2.json` (n=15) | Latest committed run (2026-07-19) |
-|--------|-----------------------------:|----------------------------------:|
-| **cell F1** | **0.637** | core mean **0.770** / full **0.656** |
-| **det count F1** | **0.964** | core **1.000** / full **0.935** |
-| **det IoU F1** | **0.941** | core **1.000** / full **0.844** |
-| shape exact rate | **0.533** | core **0.667** / full **0.565** |
-| detect discipline exact | — | **0.941** (n=34) |
-| over-detect doc rate | — | **0.029** |
-| fp_strict zero rate | — | **1.000** (n=12) |
+| Metric | Value |
+|--------|------:|
+| **mean cell F1** (per-doc mean) | **0.651** |
+| pooled micro cell F1 | 0.600 |
+| shape exact rate | 0.689 |
+| det count F1 | 0.861 |
+| det IoU F1 | 0.833 |
+| detect discipline exact count (25 docs) | 0.88 |
+| over- / under-count doc rate | 0.08 / 0.04 |
+| fp_strict zero rate (7 docs) | 1.00 |
 
-Latest full suite = summary n=23 scored (25 T3 gold files on disk). Core live = equal-weight mean of the 15 g2 ids in `real_structure_latest.json` (not pooled micro).  
-Older customer board quoted core cell **0.738** from `results/archive/phase_ab_baseline.json` / `phase1_structure_framework.json` (2026-07-18). That is **not** `real_structure_latest.json` and **not** a freeze.
+Scorer 2 counts wrong text and extra content as errors and pairs tables optimally, so these numbers aren't comparable with the July board. That board's 0.770 core and 0.656 full can't be reproduced and are withdrawn; [`docs/STATUS.md`](docs/STATUS.md) explains each change.
 
 **Interpretation for customers**
 
-- **Detection is the strength** — exact table counts, low FP, nested keep.
-- **Cell / shape are the gap** — regression lock stays **g2 0.637**. Dense census / glued financial streams still drag the mean.
-- Gate labels: [`docs/STATUS.md`](docs/STATUS.md). **Do not claim GATE-3/4/5 green.**
+- **Detection is the strength**: exact table counts, low FP, nested keep.
+- **Cell content and shape are the gap**: 3 docs score under 0.30 (glued `TJ` runs, wrapped headers, a wide statistical grid).
+- **Default output can drop tables** on some documents (R003 loses all of them); TA-4 fixes this. Scored suites use `--no-stitch --page-tables`.
 
-#### Peer ranking on shared real gold (older equal-weight peer board)
+#### Peer ranking on shared real gold
 
-Last full multi-lib peer run on the reviewed T3 set (`REALITY_CHECK_PEERS.md`, 2026-07-12). pdfparser freeze mean cell is **0.637**; later snapshots (0.738 dated / 0.770 latest core mean) are not freezes. Peer re-run recommended for an updated win table.
+Same 18 docs, same scorer ([`REALITY_CHECK_PEERS.md`](benchmark/real_track/results/REALITY_CHECK_PEERS.md), 2026-12-11). Several goldens were drafted with Camelot or pdfplumber before human review, so their scores there aren't independent; the "independent docs" column leaves those docs out.
 
-| Rank (then) | Library | mean cell F1 | mean det F1 | wins (best cell) |
-|------------:|---------|-------------:|------------:|-----------------:|
-| 1 | **pdfparser Auto** | **0.637** | **0.964** | 1 |
-| 2 | pdfplumber | 0.583 | 0.812 | 3 |
-| 3 | Camelot lattice | 0.578 | 0.844 | 8 |
-| 4 | Camelot stream | 0.347 | 0.922 | 3 |
+| Rank | Library | mean cell F1 | cell F1, independent docs | mean det F1 | wins (best cell) |
+|-----:|---------|-------------:|--------------------------:|------------:|-----------------:|
+| 1 | **pdfparser Auto** | **0.651** | 0.651 (18 docs) | **0.861** | 4 |
+| 2 | Camelot lattice | 0.553 | 0.251 (3 docs) | 0.787 | 6 |
+| 3 | pdfplumber | 0.537 | 0.312 (8 docs) | 0.760 | 2 |
+| 4 | Camelot stream | 0.221 | 0.004 (3 docs) | 0.796 | 3 |
 
-> Equal-weight mean on a **fixed reviewed set** — useful for integration decisions, **not** a market-wide SOTA claim. Camelot still wins more individual docs; pdfparser leads mean cell on that board via strong detection + clean grids.
+> Equal-weight mean on a **fixed reviewed set**: useful for integration decisions, **not** a market-wide claim. Camelot still wins more individual docs.
 
 ### 2) Owned multi-lib regression (synthetic / designed)
 
 | Suite | pdfparser cell F1 | det F1 | shape | overall | Source |
 |-------|------------------:|-------:|------:|--------:|--------|
-| Main (basic+stress+hard) | **0.975** | **0.969** | **0.938** | **98.5** | `accuracy_results.json` |
-| Hard 50–62 | **1.000** | **1.000** | **1.000** | **100** | `accuracy_results_hard.json` |
-| Compete hard (81 docs) | **0.799** | **0.934** | **0.796** | **84.9** | `accuracy_results_compete_hard.json` |
+| Main (basic+stress+hard, 33 docs) | **0.962** | **0.960** | **0.979** | **95.4** | `accuracy_results.json` (scorer 2, 2026-12-11) |
+| Hard 50–62 (13 docs) | **0.971** | **0.974** | **0.962** | **97.4** | `accuracy_results_hard.json` (scorer 2, 2026-12-11) |
+| Compete hard (81 docs) | 0.799 | 0.934 | 0.796 | 84.9 | `accuracy_results_compete_hard.json` (old scorer, July; not re-run) |
+
+Scorer 2 scores a crash as 0: pdfparser's main-suite overall includes `12_encrypted_password`, which it can't open yet.
 
 On these **owned** suites pdfparser is typically **#1** among open-source peers we measure — progress on fixtures we control, **not** wild-PDF SOTA.
 

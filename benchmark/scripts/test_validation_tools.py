@@ -100,7 +100,7 @@ check("exit pass", validate.exit_outcome({"pr": True}, []) == validate.PASS)
 check("exit pending never passes", validate.exit_outcome({"pr": True}, ["todo"]) == validate.CANNOT_RUN)
 check("exit failure outranks pending", validate.exit_outcome({"pr": False}, ["todo"]) == validate.FAIL)
 check("every TA phase has criteria", sorted(validate.EXIT_CRITERIA) == list(range(11)))
-known_checks = {"pr", "output", "identical", "stable", "robustness", "plan_on_main", "dry_run", "gold_signoff"}
+known_checks = {"pr", "output", "identical", "stable", "robustness", "plan_on_main", "dry_run", "gold_signoff", "regression_suite", "freeze"}
 # TA-1's one manual item, the GLD-16 sign-off, is now checked from the goldens.
 fully_automated = {1}
 for number, spec in validate.EXIT_CRITERIA.items():
