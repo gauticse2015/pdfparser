@@ -44,6 +44,7 @@ REPO = BENCH.parent
 sys.path.insert(0, str(SCRIPTS))
 
 from metrics import (  # noqa: E402
+    SCORER_VERSION,
     table_accuracy,
     table_detection_metrics_iou,
 )
@@ -482,6 +483,7 @@ def main() -> int:
     out = {
         "suite": "real_structure",
         "version": 1,
+        "scorer_version": SCORER_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "binary": str(binary),
         "manifest": _rel(args.manifest, REPO),
