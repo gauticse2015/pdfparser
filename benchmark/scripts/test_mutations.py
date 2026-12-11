@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Mutation check for the scorer: each deliberate bug must make the scoring tests fail.
+"""Mutation check for the scorer and the gates: each deliberate bug must make a test fail.
 
-For every mutation, copies benchmark/scripts to a temporary folder, applies one edit to
-metriclib, and runs test_scoring.py and test_iou_metrics.py there. A mutation the tests
-don't catch ("survives") fails this check. TA-2 exit criterion: mutation of the scorer
-causes failures.
+For every mutation, copies benchmark/scripts to a temporary folder, applies one edit, and
+runs that mutation's tests there. A mutation the tests don't catch ("survives") fails this
+check. TA-2 exit criteria: mutation of the scorer causes failures, and forcing a gate True
+makes a test fail (CHK-8).
 
 Exit 0 when every mutation is caught, 1 otherwise.
 """
@@ -17,9 +17,12 @@ import tempfile
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
-TESTS = ["test_scoring.py", "test_iou_metrics.py"]
+BENCH = SCRIPTS.parent
+REPO = BENCH.parent
+SCORER_TESTS = ["test_scoring.py", "test_iou_metrics.py"]
+GATE_TESTS = ["test_check_owned_gates.py"]
 
-# (name, file under benchmark/scripts, text to find, replacement)
+# (name, file under benchmark/scripts, text to find, replacement); scorer tests catch these
 MUTATIONS = [
     ("wrong text counts as FN only (MET-1)", "metriclib/tables.py",
      "                    fp += 1\n                    fn += 1\n", "                    fn += 1\n"),
@@ -61,9 +64,51 @@ MUTATIONS = [
 ]
 
 
-def run_tests(scripts: Path) -> bool:
+# Each forces one gate condition to pass; test_check_owned_gates.py must catch it.
+GATE = "check_owned_gates.py"
+GATE_MUTATIONS = [
+    ("core docs missing or failed ignored (CHK-1)", GATE, 'not core["missing"] and not core["failed"],', "True,"),
+    ("stale engine accepted (CHK-3)", GATE, "recorded is not None and recorded == current,", "True,"),
+    ("any preset accepted (CHK-3)", GATE, 'env.get("preset") == "auto"', "True"),
+    ("old scorer accepted (CHK-3)", GATE, 'result.get("scorer_version") == SCORER_VERSION,', "True,"),
+    ("structure provenance not checked (CHK-3)", GATE,
+     '        check_provenance("real_structure", struct, scored=True, results=results)\n', "        pass\n"),
+    ("unscored discipline docs ignored (CHK-2)", GATE, "n_scored == n_docs,", "True,"),
+    ("under-count rate not gated (CHK-4)", GATE,
+     'float(s.get("under_doc_rate") if s.get("under_doc_rate") is not None else 1) <= under_max,', "True,"),
+    ("unscored fp_strict docs ignored", GATE, 'int(fs.get("n_scored") or 0) == n_docs,', "True,"),
+    ("cell floor not enforced", GATE, "cell is not None and cell >= cell_floor,", "True,"),
+    ("detection floor not enforced", GATE, "det is not None and det >= det_floor,", "True,"),
+    ("missing IoU skipped (CHK-9)", GATE, "iou is not None and iou >= iou_floor,", "iou is None or iou >= iou_floor,"),
+    ("doc 42 count not enforced", GATE, "n_pred == nest_n,", "True,"),
+    ("unreadable input treated as empty pass (CHK-9)", GATE,
+     '    if not fp or not (fp.get("summary") or {}).get("n_docs"):\n', "    if False:\n"),
+    ("gate result ignored", GATE, '    print("  [INFO] ICDAR is not a gate (H8)")\n    return all(results)', '    print("  [INFO] ICDAR is not a gate (H8)")\n    return True'),
+]
+
+
+def mirror(root: Path) -> Path:
+    """A repo at `root` whose benchmark/scripts is a real copy and everything else links back.
+
+    Tests then see the real results, goldens, crates and git index, and a mutation only
+    touches the copy.
+    """
+    repo = root / "repo"
+    (repo / "benchmark").mkdir(parents=True)
+    for entry in REPO.iterdir():
+        if entry.name != "benchmark":
+            (repo / entry.name).symlink_to(entry)
+    for entry in BENCH.iterdir():
+        if entry.name != "scripts":
+            (repo / "benchmark" / entry.name).symlink_to(entry)
+    scripts = repo / "benchmark" / "scripts"
+    shutil.copytree(SCRIPTS, scripts, ignore=shutil.ignore_patterns("__pycache__"))
+    return scripts
+
+
+def run_tests(scripts: Path, tests: list[str]) -> bool:
     """True when every test file passes."""
-    for test in TESTS:
+    for test in tests:
         r = subprocess.run([sys.executable, str(scripts / test)], capture_output=True, text=True, timeout=300)
         if r.returncode != 0:
             return False
@@ -71,14 +116,16 @@ def run_tests(scripts: Path) -> bool:
 
 
 def main() -> int:
-    if not run_tests(SCRIPTS):
-        print("test_scorer_mutations: the unmutated tests fail; fix them first", file=sys.stderr)
-        return 1
+    # Control: the tests must pass in an unmutated mirror, or "caught" would mean nothing.
+    with tempfile.TemporaryDirectory() as td:
+        if not run_tests(mirror(Path(td)), SCORER_TESTS + GATE_TESTS):
+            print("test_mutations: the tests fail in an unmutated mirror; fix that first", file=sys.stderr)
+            return 1
     survived = []
-    for name, rel, old, new in MUTATIONS:
+    plan = [(m, SCORER_TESTS) for m in MUTATIONS] + [(m, GATE_TESTS) for m in GATE_MUTATIONS]
+    for (name, rel, old, new), tests in plan:
         with tempfile.TemporaryDirectory() as td:
-            copy = Path(td) / "scripts"
-            shutil.copytree(SCRIPTS, copy, ignore=shutil.ignore_patterns("__pycache__"))
+            copy = mirror(Path(td))
             target = copy / rel
             text = target.read_text(encoding="utf-8")
             if text.count(old) != 1:
@@ -86,14 +133,14 @@ def main() -> int:
                 survived.append(name)
                 continue
             target.write_text(text.replace(old, new), encoding="utf-8")
-            caught = not run_tests(copy)
+            caught = not run_tests(copy, tests)
         print(f"  {'caught   ' if caught else 'SURVIVED '} {name}")
         if not caught:
             survived.append(name)
     if survived:
-        print(f"test_scorer_mutations: {len(survived)}/{len(MUTATIONS)} mutations not caught", file=sys.stderr)
+        print(f"test_mutations: {len(survived)}/{len(plan)} mutations not caught", file=sys.stderr)
         return 1
-    print(f"test_scorer_mutations: OK ({len(MUTATIONS)} mutations caught)")
+    print(f"test_mutations: OK ({len(plan)} mutations caught)")
     return 0
 
 

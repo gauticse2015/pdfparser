@@ -21,6 +21,7 @@ REPO = BENCH.parent
 sys.path.insert(0, str(SCRIPTS))
 
 from benchlib import find_binary, try_build_release, resolve_pdf  # noqa: E402
+from env_record import environment_record  # noqa: E402
 
 MANIFEST_DEFAULT = BENCH / "real_track" / "manifests" / "detect_discipline_v1.json"
 OUT_DEFAULT = BENCH / "real_track" / "results" / "detect_discipline_latest.json"
@@ -140,6 +141,10 @@ def main() -> int:
         if binary is None:
             return 2
 
+    if args.limit is not None and args.out.resolve() == OUT_DEFAULT.resolve():
+        print("--limit runs a partial suite; pass --out so it can't replace the default results (MET-15)", file=sys.stderr)
+        return 2
+
     out_docs = []
     n_exact = n_over = n_under = 0
     sum_pred = sum_exp = 0
@@ -222,14 +227,17 @@ def main() -> int:
         "n_under": n_under,
         "sum_pred": sum_pred,
         "sum_exp": sum_exp,
+        # Informational only: over- and under-counts cancel in this ratio, so gates use
+        # over_doc_rate and under_doc_rate separately (CHK-4).
         "pred_gt_ratio": (sum_pred / sum_exp) if sum_exp else None,
+        "failed_ids": [d["id"] for d in out_docs if d.get("status") != "ok"],
         "n_severe_over": sum(1 for d in out_docs if d.get("status") == "ok" and d.get("delta", 0) >= 3),
     }
     result = {
         "suite": "detect_discipline",
         "version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "binary": str(binary),
+        "environment": environment_record(binary, "auto"),
         "summary": summary,
         "documents": out_docs,
     }
@@ -239,7 +247,8 @@ def main() -> int:
         f"wrote {args.out} exact={summary['exact_count_rate']:.3f} "
         f"over={summary['over_doc_rate']:.3f} ratio={summary['pred_gt_ratio']}"
     )
-    if args.strict and (n_exact < n or summary["n_severe_over"]):
+    # A doc that couldn't be scored is a failure, not a skipped doc (CHK-2).
+    if args.strict and (n < summary["n_docs"] or n_exact < n or summary["n_severe_over"]):
         return 1
     return 0
 

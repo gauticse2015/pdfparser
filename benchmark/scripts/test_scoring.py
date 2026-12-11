@@ -278,6 +278,50 @@ def test_score_doc_counts_wrong_text() -> None:
     assert (s["cell"]["tp"], s["cell"]["fp"], s["cell"]["fn"]) == (1, 1, 1)
 
 
+def test_no_predictions_score_iou_zero() -> None:
+    # MET-6: a page with gold and no prediction is scored 0, not skipped.
+    g = {"expected_tables": [{"page": 0, "cells": [["a"]], "bbox": {"x0": 0, "y0": 0, "x1": 10, "y1": 10}}],
+         "expected_table_count": 1}
+    s = R.score_doc(g, [])
+    assert s["detection_iou"] is not None and s["detection_iou"]["f1"] == 0.0, s["detection_iou"]
+    docs = [{"metrics": s}, {"metrics": R.score_doc(g, [{"page": 0, "cells": [["a"]], "bbox": g["expected_tables"][0]["bbox"]}])}]
+    assert approx(R.mean_over_docs(docs, ("metrics", "detection_iou", "f1")), 0.5)
+
+
+def test_zero_table_gold_counts_false_positives() -> None:
+    g = {"expected_tables": [], "expected_table_count": 0, "page_scope": "first_page"}
+    s = R.score_doc(g, [{"page": 0, "cells": [["x"]], "bbox": {"x0": 0, "y0": 0, "x1": 5, "y1": 5}}])
+    assert s["detection_iou"]["fp"] == 1 and s["detection_iou"]["f1"] == 0.0
+    assert approx(R.score_doc(g, [])["detection_iou"]["f1"], 1.0)
+
+
+def test_page_scope_is_applied() -> None:
+    # MET-7: page_scope and gold_pages decide which predictions are scored.
+    tab = {"cells": [["a"]]}
+    preds = [{**tab, "page": 0}, {**tab, "page": 2}]
+    base = {"expected_tables": [{"page": 0, "cells": [["a"]]}], "expected_table_count": 1}
+    assert R.score_doc(base, preds)["n_pred"] == 1
+    assert R.score_doc({**base, "page_scope": "all"}, preds)["n_pred"] == 2
+    assert R.score_doc({**base, "gold_pages": [0, 2]}, preds)["n_pred"] == 2
+    assert R.score_doc(base, preds, {"gold_pages": [2]})["n_pred"] == 1
+    assert R.scored_pages({"expected_tables": []}) == {0}
+
+
+def test_table_without_cells_still_counts() -> None:
+    # MET-7: a predicted table with no cells is still a predicted table.
+    g = {"expected_tables": [{"page": 0, "cells": [["a"]]}], "expected_table_count": 1}
+    s = R.score_doc(g, [{"page": 0, "cells": [["a"]]}, {"page": 0, "rows": 0, "cols": 0, "cells": []}])
+    assert s["detection_count"]["predicted"] == 2 and s["detection_count"]["fp"] == 1, s["detection_count"]
+
+
+def test_pooled_micro_differs_from_mean() -> None:
+    # MET-9: micro pools counts; mean averages per-doc F1.
+    small = {"metrics": {"cell": {"tp": 1, "fp": 0, "fn": 0, "f1": 1.0}}}
+    big = {"metrics": {"cell": {"tp": 0, "fp": 9, "fn": 9, "f1": 0.0}}}
+    assert approx(R.mean_over_docs([small, big], ("metrics", "cell", "f1")), 0.5)
+    assert approx(R.pooled_micro([small, big])["micro_cell_f1"], 2 / (2 + 18))
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     failed = 0

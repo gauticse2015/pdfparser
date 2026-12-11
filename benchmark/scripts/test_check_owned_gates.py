@@ -299,6 +299,121 @@ def test_notes_not_control_plane() -> None:
     check("product notes.iter().any absent (A1.9)", hits == [], str(hits))
 
 
+# ---- CHK-8: every gate fails when it should ------------------------------------------
+
+def _committed() -> dict:
+    res = BENCH / "real_track" / "results"
+    return {
+        "discipline": json.loads((res / "detect_discipline_latest.json").read_text(encoding="utf-8")),
+        "fp": json.loads((res / "real_fp_strict_latest.json").read_text(encoding="utf-8")),
+        "structure": json.loads((res / "real_structure_latest.json").read_text(encoding="utf-8")),
+    }
+
+
+def _run_gates(data: dict, raw: dict | None = None) -> bool:
+    """Gate result for these results; `raw` overrides a file's text (or None = absent)."""
+    import contextlib
+    import io
+
+    raw = raw or {}
+    with tempfile.TemporaryDirectory() as td:
+        paths = {}
+        for key, value in data.items():
+            path = Path(td) / f"{key}.json"
+            if key in raw:
+                if raw[key] is not None:
+                    path.write_text(raw[key], encoding="utf-8")
+            else:
+                path.write_text(json.dumps(value), encoding="utf-8")
+            paths[key] = path
+        with contextlib.redirect_stdout(io.StringIO()):
+            return gates.gate_owned_only(
+                discipline_path=paths["discipline"], fp_path=paths["fp"], structure_path=paths["structure"]
+            )
+
+
+def _struct_docs(d: dict) -> list:
+    return d["structure"]["runs"][0]["documents"]
+
+
+def _core_doc(d: dict, doc_id: str = "30_real_ca_warn_report") -> dict:
+    return next(x for x in _struct_docs(d) if x["id"] == doc_id)
+
+
+def test_gate_failure_paths() -> None:
+    import copy
+
+    base = _committed()
+    check("gates pass on the committed results", _run_gates(base))
+
+    def fails(name: str, mutate) -> None:
+        d = copy.deepcopy(base)
+        mutate(d)
+        check(f"gate fails: {name}", not _run_gates(d))
+
+    # CHK-1: core docs missing or failed
+    fails("core doc missing", lambda d: d["structure"]["runs"][0].__setitem__(
+        "documents", [x for x in _struct_docs(d) if x["id"] != "30_real_ca_warn_report"]))
+    fails("core doc failed", lambda d: _core_doc(d).__setitem__("status", "extract_error"))
+    # CHK-3: provenance
+    fails("structure preset not auto", lambda d: d["structure"]["environment"].__setitem__("preset", "engine-v2"))
+    fails("structure from other engine sources", lambda d: d["structure"]["environment"].__setitem__("engine_tree_hash", "0" * 64))
+    fails("structure without environment", lambda d: d["structure"].pop("environment"))
+    fails("structure from an old scorer", lambda d: d["structure"].__setitem__("scorer_version", 1))
+    fails("discipline from other engine sources", lambda d: d["discipline"]["environment"].__setitem__("engine_tree_hash", "x"))
+    fails("fp_strict preset not auto", lambda d: d["fp"]["environment"].__setitem__("preset", "fast"))
+    # CHK-2 and CHK-4: discipline
+    fails("discipline doc unscored", lambda d: d["discipline"]["summary"].__setitem__("n_scored", 24))
+    fails("discipline exact rate low", lambda d: d["discipline"]["summary"].__setitem__("exact_count_rate", 0.5))
+    fails("discipline over rate high", lambda d: d["discipline"]["summary"].__setitem__("over_doc_rate", 0.2))
+    fails("discipline under rate high", lambda d: d["discipline"]["summary"].__setitem__("under_doc_rate", 0.2))
+    # fp_strict
+    fails("fp_strict zero rate low", lambda d: d["fp"]["summary"].__setitem__("fp_zero_rate", 0.85))
+    fails("fp_strict too few docs", lambda d: d["fp"]["summary"].__setitem__("n_docs", 6))
+    fails("fp_strict doc unscored", lambda d: d["fp"]["summary"].__setitem__("n_scored", 6))
+    # floors
+    def all_docs(d: dict, path: tuple, value: float) -> None:
+        # Doc 42 is left alone: it has its own gate, which would otherwise fail instead.
+        for x in _struct_docs(d):
+            if x["id"] == "42_real_insurance_italian":
+                continue
+            m = x.get("metrics") or {}
+            for k in path[:-1]:
+                m = m.setdefault(k, {}) if isinstance(m, dict) else {}
+            if isinstance(m, dict):
+                m[path[-1]] = value
+    fails("cell F1 below floor", lambda d: all_docs(d, ("cell", "f1"), 0.1))
+    fails("detection F1 below floor", lambda d: all_docs(d, ("detection_count", "f1"), 0.5))
+    fails("IoU F1 below floor", lambda d: all_docs(d, ("detection_iou", "f1"), 0.5))
+    fails("IoU missing while a floor exists (CHK-9)", lambda d: [x["metrics"].__setitem__("detection_iou", None) for x in _struct_docs(d)])
+    # nested doc 42
+    fails("doc 42 table count", lambda d: _core_doc(d, "42_real_insurance_italian")["metrics"]["detection_count"].__setitem__("predicted", 1))
+    fails("doc 42 cell F1", lambda d: _core_doc(d, "42_real_insurance_italian")["metrics"]["cell"].__setitem__("f1", 0.5))
+    # CHK-9: missing, empty and unreadable inputs
+    for key in ("discipline", "fp", "structure"):
+        check(f"gate fails: {key} file missing", not _run_gates(base, {key: None}))
+        check(f"gate fails: {key} file empty object", not _run_gates(base, {key: "{}"}))
+        check(f"gate fails: {key} file not JSON", not _run_gates(base, {key: "not json"}))
+
+
+
+def test_strict_discipline_fails_without_scores() -> None:
+    """CHK-2: a binary that always fails leaves every doc unscored; --strict must fail."""
+    false_bin = Path("/usr/bin/false")
+    if not false_bin.is_file():
+        print("  SKIP strict discipline (no /usr/bin/false)")
+        return
+    with tempfile.TemporaryDirectory() as td:
+        r = subprocess.run(
+            [sys.executable, str(SCRIPTS / "run_detect_discipline.py"), "--binary", str(false_bin),
+             "--strict", "--limit", "3", "--out", str(Path(td) / "d.json")],
+            capture_output=True, text=True, cwd=str(REPO),
+        )
+        check("discipline --strict fails when no doc is scored", r.returncode == 1, r.stdout[-300:])
+        summary = json.loads((Path(td) / "d.json").read_text(encoding="utf-8"))["summary"]
+        check("unscored docs are listed", len(summary["failed_ids"]) == 3, str(summary))
+
+
 def main() -> int:
     print("test_check_owned_gates: P0.6 owned contract...")
     test_argparse_binary_and_owned()
@@ -311,6 +426,8 @@ def main() -> int:
     test_retired_command_points_to_replacement()
     test_ci_yml_uses_current_commands()
     test_notes_not_control_plane()
+    test_gate_failure_paths()
+    test_strict_discipline_fails_without_scores()
     print(f"test_check_owned_gates: {passed} passed, {failed} failed")
     if failed:
         return 1

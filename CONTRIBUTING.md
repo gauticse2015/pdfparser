@@ -63,6 +63,7 @@ Use clear, imperative subjects, for example:
 2. Include tests for behavioral changes.
 3. Update docs when public API or user-facing behavior changes.
 4. If accuracy metrics change, re-run the scoreboard and note results in the PR.
+5. If you change the engine (`crates/`, `Cargo.toml`, `Cargo.lock`), regenerate the committed results with `run_real_structure.py`, `run_detect_discipline.py` and `run_fp_strict.py`. CI's owned gates reject results produced from other engine sources (CHK-3).
 
 ## Reporting issues
 

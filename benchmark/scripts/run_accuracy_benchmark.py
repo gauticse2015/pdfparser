@@ -26,6 +26,7 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 # load sibling modules
 sys.path.insert(0, str(SCRIPTS))
 import metrics as M  # noqa: E402
+from env_record import environment_record  # noqa: E402
 
 # load run_benchmark adapters without executing main
 spec = importlib.util.spec_from_file_location("run_benchmark", SCRIPTS / "run_benchmark.py")
@@ -724,6 +725,7 @@ def main() -> None:
         "benchmark": "pdfparser-accuracy-v2",
         # Results with a different scorer_version (none before TA-2) aren't comparable.
         "scorer_version": M.SCORER_VERSION,
+        "environment": environment_record(ROOT.parent / "target" / "release" / "pdfparser", "auto"),
         "suite": args.suite,
         "tier": args.tier,
         "libraries": lib_names,

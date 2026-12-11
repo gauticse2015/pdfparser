@@ -27,6 +27,8 @@ RT = BENCH / "real_track"
 MAN = RT / "manifests" / "latency_probe.json"
 OUT = RT / "results" / "latency_probe_latest.json"
 BIN = REPO / "target" / "release" / "pdfparser"
+sys.path.insert(0, str(BENCH / "scripts"))
+from env_record import environment_record  # noqa: E402
 
 # Informational only until an ubuntu-latest sample exists (P0.5). Do not treat
 # this 30s figure as the freeze ceiling — see freezes/latency_fast_v0.json.
@@ -217,6 +219,7 @@ def main() -> int:
     }
     out = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "environment": environment_record(binary, "fast"),
         "hardware": hardware_block(),
         "summary": summary,
         "documents": per,

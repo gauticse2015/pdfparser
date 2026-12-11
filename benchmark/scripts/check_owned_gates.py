@@ -16,12 +16,58 @@ from pathlib import Path
 BENCH = Path(__file__).resolve().parents[1]
 RT = BENCH / "real_track"
 REPO = BENCH.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from env_record import engine_tree_hash  # noqa: E402
+from metriclib.tables import SCORER_VERSION  # noqa: E402
 
 
 def load(p: Path):
+    """Parsed JSON, or None when the file is missing, unreadable or not JSON (CHK-9)."""
     if not p.is_file():
         return None
-    return json.loads(p.read_text(encoding="utf-8"))
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def check_provenance(name: str, result: dict, *, scored: bool, results: list) -> None:
+    """CHK-3: results must come from preset auto, the current engine and the current scorer.
+
+    The engine check compares the hash of the engine sources recorded with the results
+    against the checkout, so results produced before an engine change are rejected.
+    """
+    env = result.get("environment") or {}
+    if not env:
+        results.append(ok(f"{name}: environment record present", False, "rerun the suite (MET-13)"))
+        return
+    results.append(ok(f"{name}: preset is auto", env.get("preset") == "auto", f"preset={env.get('preset')}"))
+    current = engine_tree_hash()
+    recorded = env.get("engine_tree_hash")
+    results.append(
+        ok(
+            f"{name}: produced by the current engine sources",
+            recorded is not None and recorded == current,
+            "match" if recorded == current else f"stale: recorded {str(recorded)[:12]}, checkout {str(current)[:12]}; rerun the suites",
+        )
+    )
+    if scored:
+        results.append(
+            ok(
+                f"{name}: scored with the current scorer",
+                result.get("scorer_version") == SCORER_VERSION,
+                f"scorer_version={result.get('scorer_version')}, current {SCORER_VERSION}",
+            )
+        )
+
+
+def structure_docs(struct: dict) -> list:
+    if not struct:
+        return []
+    if struct.get("runs"):
+        return struct["runs"][0].get("documents") or []
+    return struct.get("documents") or []
 
 
 def ok(name, cond, detail=""):
@@ -31,64 +77,39 @@ def ok(name, cond, detail=""):
 
 
 def _core_structure_stats(struct, freeze):
-    """Micro means on freeze core doc ids (Phase-1 no-regress set)."""
+    """Per-doc means over the freeze's core docs, plus the core docs missing or failed.
+
+    The g2 freeze calls these means micro_*; they are per-doc means (MET-9).
+    """
     if not struct or not freeze:
         return None
-    core_ids = {d.get("id") for d in (freeze.get("documents_auto") or []) if d.get("id")}
-    docs = []
-    if "runs" in struct:
-        docs = struct["runs"][0].get("documents") or []
-    if core_ids:
-        docs = [d for d in docs if d.get("id") in core_ids]
-    if not docs:
-        return None
-    cells, dets, det_ious, shapes, rows, cols = [], [], [], [], [], []
-    shape_zero = 0
-    cell_zero = 0
-    cell_lt_03 = 0
+    core_ids = [d.get("id") for d in (freeze.get("documents_auto") or []) if d.get("id")]
+    by_id = {d.get("id"): d for d in structure_docs(struct)}
+    missing = [i for i in core_ids if i not in by_id]
+    failed = [i for i in core_ids if i in by_id and by_id[i].get("status") != "ok"]
+    docs = [by_id[i] for i in core_ids if i in by_id and by_id[i].get("status") == "ok"]
+    cells, dets, det_ious = [], [], []
     for d in docs:
         m = d.get("metrics") or {}
         if (m.get("cell") or {}).get("f1") is not None:
-            cf = m["cell"]["f1"]
-            cells.append(cf)
-            if cf == 0.0:
-                cell_zero += 1
-            if cf < 0.3:
-                cell_lt_03 += 1
-        dc = m.get("detection_count") or {}
-        if dc.get("f1") is not None:
-            dets.append(dc["f1"])
+            cells.append(m["cell"]["f1"])
+        if (m.get("detection_count") or {}).get("f1") is not None:
+            dets.append(m["detection_count"]["f1"])
         di = m.get("detection_iou") or {}
         if isinstance(di, dict) and di.get("f1") is not None:
             det_ious.append(di["f1"])
-        st = m.get("structure") or {}
-        if st.get("shape_exact_rate") is not None:
-            se = st["shape_exact_rate"]
-            shapes.append(se)
-            if se == 0.0:
-                shape_zero += 1
-        if st.get("row_accuracy") is not None:
-            rows.append(st["row_accuracy"])
-        if st.get("col_accuracy") is not None:
-            cols.append(st["col_accuracy"])
-        # per-table fallbacks
-        for pt in m.get("per_table") or []:
-            if pt.get("row_exact") is not None and st.get("row_accuracy") is None:
-                pass
+
     def mean(xs):
         return sum(xs) / len(xs) if xs else None
+
     return {
+        "n_core": len(core_ids),
         "n": len(docs),
-        "micro_cell_f1": mean(cells),
-        "micro_det_count_f1": mean(dets),
-        "micro_det_iou_f1": mean(det_ious),
-        "micro_shape_exact": mean(shapes),
-        "micro_row_acc": mean(rows),
-        "micro_col_acc": mean(cols),
-        "n_shape_zero": shape_zero,
-        "n_cell_zero": cell_zero,
-        "n_cell_lt_03": cell_lt_03,
-        "docs": docs,
+        "missing": missing,
+        "failed": failed,
+        "mean_cell_f1": mean(cells),
+        "mean_det_count_f1": mean(dets),
+        "mean_det_iou_f1": mean(det_ious),
     }
 
 
@@ -147,10 +168,20 @@ def gate_owned_only(
     disc_cfg = floors.get("discipline") or {}
     exact_min = float(disc_cfg.get("exact_count_rate_min", (floors.get("floors") or {}).get("exact_count_rate", 0.88)))
     over_max = float(disc_cfg.get("over_doc_rate_max", (floors.get("floors") or {}).get("over_doc_rate", 0.12)))
-    if not disc:
-        results.append(ok("detect_discipline_latest.json present", False, "run run_detect_discipline.py"))
+    under_max = float(disc_cfg.get("under_doc_rate_max", over_max))
+    if not disc or not (disc.get("summary") or {}).get("n_docs"):
+        results.append(ok("discipline results present and non-empty", False, "run run_detect_discipline.py"))
     else:
         s = disc.get("summary") or {}
+        check_provenance("discipline", disc, scored=False, results=results)
+        n_docs, n_scored = int(s.get("n_docs") or 0), int(s.get("n_scored") or 0)
+        results.append(
+            ok(
+                "discipline: every doc scored",
+                n_scored == n_docs,
+                f"{n_scored}/{n_docs} scored" + (f"; failed {s.get('failed_ids')}" if n_scored != n_docs else ""),
+            )
+        )
         results.append(
             ok(
                 f"discipline exact_count_rate >= {exact_min}",
@@ -165,15 +196,31 @@ def gate_owned_only(
                 f"{s.get('over_doc_rate')}",
             )
         )
+        # Gated separately so over- and under-counts can't cancel (CHK-4).
+        results.append(
+            ok(
+                f"discipline under_doc_rate <= {under_max}",
+                float(s.get("under_doc_rate") if s.get("under_doc_rate") is not None else 1) <= under_max,
+                f"{s.get('under_doc_rate')}",
+            )
+        )
 
     fp_cfg = floors.get("fp_strict") or {}
     zero_min = float(fp_cfg.get("zero_rate_min", (floors.get("floors") or {}).get("fp_strict_zero_rate", 1.0)))
     n_fp_req = int(fp_cfg.get("n", 12))
-    if not fp:
-        results.append(ok("real_fp_strict_latest.json present", False, "run run_fp_strict.py"))
+    if not fp or not (fp.get("summary") or {}).get("n_docs"):
+        results.append(ok("fp_strict results present and non-empty", False, "run run_fp_strict.py"))
     else:
         fs = fp.get("summary") or {}
         n_docs = int(fs.get("n_docs") or 0)
+        check_provenance("fp_strict", fp, scored=False, results=results)
+        results.append(
+            ok(
+                "fp_strict: every doc scored",
+                int(fs.get("n_scored") or 0) == n_docs,
+                f"{fs.get('n_scored')}/{n_docs} scored" + (f"; failed {fs.get('failed_ids')}" if fs.get("failed_ids") else ""),
+            )
+        )
         results.append(
             ok(
                 f"fp_strict n_docs >= {n_fp_req}",
@@ -193,54 +240,60 @@ def gate_owned_only(
         results.append(ok("g2.json freeze present", False))
         return all(results)
 
+    if not structure_docs(struct):
+        results.append(ok("real_structure results present and non-empty", False, "run run_real_structure.py"))
+    else:
+        check_provenance("real_structure", struct, scored=True, results=results)
     core = _core_structure_stats(struct, freeze)
     if not core:
-        results.append(ok("real_structure core stats", False, "missing structure latest or freeze core ids"))
+        results.append(ok("real_structure core stats", False, "missing structure results or freeze core ids"))
     else:
-        cell_floor = _owned_floor_cell(floors, freeze)
-        det_floor = _owned_floor_det(floors, freeze)
-        cell = core.get("micro_cell_f1")
-        det = core.get("micro_det_count_f1")
+        # CHK-1: a core doc that is absent or failed would otherwise just drop out of the mean.
         results.append(
             ok(
-                f"micro cell F1 >= g2 auto − band ({cell_floor:.4f})",
+                "real_structure: every core doc present and scored",
+                not core["missing"] and not core["failed"],
+                f"{core['n']}/{core['n_core']} ok"
+                + (f"; missing {core['missing']}" if core["missing"] else "")
+                + (f"; failed {core['failed']}" if core["failed"] else ""),
+            )
+        )
+        cell_floor = _owned_floor_cell(floors, freeze)
+        det_floor = _owned_floor_det(floors, freeze)
+        cell = core.get("mean_cell_f1")
+        det = core.get("mean_det_count_f1")
+        results.append(
+            ok(
+                f"mean cell F1 over core docs >= g2 auto − band ({cell_floor:.4f})",
                 cell is not None and cell >= cell_floor,
                 f"{cell} vs floor {cell_floor:.4f} (n_core={core.get('n')})",
             )
         )
         results.append(
             ok(
-                f"micro det count F1 >= g2 auto − band ({det_floor:.4f})",
+                f"mean det count F1 over core docs >= g2 auto − band ({det_floor:.4f})",
                 det is not None and det >= det_floor,
                 f"{det} vs floor {det_floor:.4f}",
             )
         )
         iou_floor = _owned_floor_iou(floors, freeze)
-        iou = core.get("micro_det_iou_f1")
-        if iou_floor is not None and iou is not None:
+        iou = core.get("mean_det_iou_f1")
+        if iou_floor is not None:
+            # A floor with no live value fails rather than being skipped (CHK-9).
             results.append(
                 ok(
-                    f"micro det IoU F1 >= g2 − band ({iou_floor:.4f})",
-                    iou >= iou_floor,
+                    f"mean det IoU F1 over core docs >= g2 − band ({iou_floor:.4f})",
+                    iou is not None and iou >= iou_floor,
                     f"{iou} vs floor {iou_floor:.4f}",
                 )
             )
-        elif iou_floor is not None and iou is None:
-            print("  [SKIP] micro det IoU F1 (not present on live core docs)")
-        else:
-            print("  [SKIP] micro det IoU F1 (not present on g2 freeze)")
 
     nest = floors.get("nested_doc_42") or {}
     nest_id = nest.get("id") or "42_real_insurance_italian"
     nest_n = int(nest.get("n_tables", 2))
     found_42 = False
     if struct:
-        docs = []
-        if "runs" in struct:
-            docs = struct["runs"][0].get("documents") or []
-        if not docs:
-            docs = struct.get("documents") or []
-        for d in docs:
+        for d in structure_docs(struct):
             if d.get("id") != nest_id:
                 continue
             found_42 = True
