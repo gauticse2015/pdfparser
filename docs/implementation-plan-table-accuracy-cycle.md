@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| **Status** | Active. TA-0 awaits publishing. TA-1: every item but GLD-16 done and re-verified 2026-12-11; human sign-off (GLD-16) is open |
-| **Date** | 2026-12-10, re-verified 2026-12-11 |
+| **Status** | Active. TA-0 and TA-1 published in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56), with all 8 CI checks passing; TA-0 closes when it merges. TA-1: every item but GLD-16 is done and re-verified; human sign-off (GLD-16) is open |
+| **Date** | 2026-12-10; re-verified and published 2026-12-11 |
 | **Base commit** | `511bfef` (`main`) |
 | **Scope** | Goldens, validation, benchmark and gate fixes, crash hardening, data-loss fixes, font fixes, `TJ` split, cleanup, accuracy improvements |
 | **Evidence** | [`library-review-2026-12-10.md`](library-review-2026-12-10.md), [`table-accuracy-assessment-2026-12-10.md`](table-accuracy-assessment-2026-12-10.md) |
@@ -191,6 +191,7 @@ All answered by the project owner on 2026-12-10. Each took the recommendation.
 - [x] **SET-1** [S] Revert the modified `real_structure_latest.json` in the working tree, since its score came from uncorrected goldens. Done 2026-12-10. It can be regenerated with `run_real_structure.py`.
 - [ ] **SET-2** [S] Commit this plan, the review, and the assessment, and merge to `main`. Done when: merged to `main`.
   Deferred: by owner's choice, all TA-0 changes stay local and uncommitted until the owner publishes them at the end of the session, 2026-12-10.
+  Published 2026-12-11: TA-0 and TA-1 are one commit, `11dd059`, on branch `ta-0-1-goldens-validation`, in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) against `main`. All 8 CI checks pass. Tick this item when the PR merges.
 - [x] **SET-3** [S] Save the crash files and review code from temporary storage. Done 2026-12-10:
   - `benchmark/corpus/robustness/`: 58 PDFs (55 `default`, 3 `stress`), generators, and reviewer repros. **Local only and gitignored,** following the disclosure decision below.
   - `MANIFEST.json` (SHA-256 and baseline outcome per file) and `README.md`: tracked.
@@ -207,7 +208,7 @@ The repo is public, and `SECURITY.md` asks that exploitable issues not be disclo
 
 - [x] All decisions have a recorded answer. See above.
 - [x] Crash corpus saved and failure counts reproduce. Three runs of `run_robustness_corpus.py --check` gave 39 exit 0, 8 aborts, 2 panics, 4 hangs, 2 refusals. *Amended from "committed" by the disclosure decision.*
-- [ ] Working tree clean; plan on `main`. **Open until the owner publishes.** The revert is done, and only intended TA-0 changes remain.
+- [ ] Working tree clean; plan on `main`. The working tree is clean, and everything is committed in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56). **Still open: the plan reaches `main` only when that PR merges.**
 
 **Baseline note:** VLD-1 replaced this snapshot with `freezes/baseline_dump_auto.json.gz`, which includes the FNT-1 and FNT-30 changes. It was recorded from uncommitted sources, which the environment record shows. **After publishing, run `validate.py identical --update-baseline`** to re-record it from a clean commit.
 
@@ -229,7 +230,7 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
   Follow-up 2026-12-11: removing `run_real_detect_smoke.py` also removed its 3 dry-run checks from `test_structure_track.py`, with no replacement. They now run against `run_detect_discipline.py --dry-run`, which also exercises the `benchlib.py` helpers.
 - [x] **VLD-6** [S] Move retired result and freeze files listed in section 13 to `archive/` folders, with a README saying they're history. Update links in `STATUS.md` and the root README. Done when: `freezes/` and `results/` hold only live files. Done 2026-12-10.
 - [x] **VLD-7** [S] Add a "Historical, not current" banner, pointing here, to `implementation-plan-v3-gated.md`, `phase-structure-gates.md`, `phase0-2-validation-report.md`, and `AUTONOMOUS_PROGRESS.md`. Add a note to `design-zero-regression-hardening.md` that its command blocks are replaced by section 1. Add the validation table to `CONTRIBUTING.md`. Done when: a reader of any old doc is sent here before running its commands. Done 2026-12-10.
-- [x] **VLD-8** [S] Make `ci.yml` call the same checks as `validate.py pr`, so CI and local validation can't drift. Done when: one list of checks exists, and CI uses it. Done 2026-12-10, but not yet run on GitHub, because nothing has been pushed. Check the CI run when publishing.
+- [x] **VLD-8** [S] Make `ci.yml` call the same checks as `validate.py pr`, so CI and local validation can't drift. Done when: one list of checks exists, and CI uses it. Done 2026-12-10. Checked on GitHub 2026-12-11 in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56): the Python job ran the same `validate.py pr --only python` list, and all 8 CI checks passed.
 
 ### Corrections
 
@@ -277,7 +278,7 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
 - [x] **VAL-4** [S] Duplicate check: fail when two entries in a suite share a PDF SHA-256. [M6] Done 2026-12-10.
 - [x] **VAL-5** [S] Self-reference check: flag gold whose `builder` or `primary_source` names a tool, so the peer board can mark that tool's score on that doc as not independent. [M3] Done 2026-12-10: `not_independent()` and `provenance.draft_tools`. The peer board adopts it in MET-21.
 - [x] **VAL-6** [S] Reject auto-promotion: fail on `automated_promote` in `builder`. [M3] Done 2026-12-10.
-- [x] **VAL-7** [S] Add the validators and `check_g1_golds_reviewed.py`, or a replacement, to `ci.yml`. Done when: CI fails on a deliberately broken gold. Done 2026-12-10: `check_g1_golds_reviewed.py` was already replaced, and CI runs these through `validate.py pr --only python`. Tested on a local copy with an invented value, bad status, false human claim, wrong row count, and duplicate PDF. Not yet run on GitHub.
+- [x] **VAL-7** [S] Add the validators and `check_g1_golds_reviewed.py`, or a replacement, to `ci.yml`. Done when: CI fails on a deliberately broken gold. Done 2026-12-10: `check_g1_golds_reviewed.py` was already replaced, and CI runs these through `validate.py pr --only python`. Tested on a local copy with an invented value, bad status, false human claim, wrong row count, and duplicate PDF. Ran on GitHub 2026-12-11 in [PR #56](https://github.com/gauticse2015/pdfparser/pull/56): `validate_structure_gold`, `test_gold_validators` and `gold_content_check` all passed in the Python job.
 - [x] **VAL-8** [S] Reclassify the validator's known warnings as errors once the goldens pass. Done when: no warnings in the committed goldens. Done 2026-12-10: there are no warnings; every problem is an error.
 
 ### Exit criteria
@@ -831,8 +832,8 @@ Update when a phase exits. `STATUS.md` remains the gate board.
 
 | TA phase | Completed | Commit | Freeze | Cell F1 | Shape | Notes |
 |---|---|---|---|--:|--:|---|
-| 0 | Pending publish | Local, on `511bfef` | `baseline_dump_auto` | 0.706 (published goldens) | 0.667 | Decisions and setup done 2026-12-10; only "plan on `main`" is open |
-| 1 | Automated exit passes 2026-12-10; re-verified 2026-12-11; awaiting GLD-16 | Local, on `511bfef` | `baseline_dump_auto` | 0.679 | 0.733 | All other items done. Human sign-off still open |
+| 0 | Published 2026-12-11; awaiting merge | `11dd059`, [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) | `baseline_dump_auto` | 0.706 (published goldens) | 0.667 | Decisions and setup done 2026-12-10. CI green: 8 of 8. Closes on merge, then run `validate.py identical --update-baseline` |
+| 1 | Automated exit passes; re-verified and published 2026-12-11; awaiting GLD-16 | `11dd059`, [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) | `baseline_dump_auto` | 0.679 | 0.733 | All other items done; CI green. Human sign-off (GLD-16) still open |
 | 2 | | | | | | |
 | 3 | | | | | | |
 | 4 | | | | | | |
