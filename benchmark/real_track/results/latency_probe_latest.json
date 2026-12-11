@@ -1,57 +1,92 @@
 {
-  "generated_at": "2026-07-18T06:21:41.364719+00:00",
+  "generated_at": "2026-12-11T07:53:38.966078+00:00",
+  "environment": {
+    "schema": "pdfparser_env_record_v1",
+    "generated_at": "2026-12-11T07:53:38+00:00",
+    "commit": "2dadea3ab343adace0c4aad5afbcc9cea6a9b727",
+    "engine_sources_dirty": false,
+    "engine_tree_hash": "eab3027f8ca86a10ecf321af90a154ca867ac0ef94bb04c4b5696dce83455ed2",
+    "binary_sha256": "5c75ff181a520035492816c6d38db3e4740a6587d3fc27a1801445b197c8e154",
+    "preset": "fast",
+    "os": "Darwin",
+    "os_release": "25.6.0",
+    "cpu": "arm64",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "python": "3.15.3",
+    "renderers": {
+      "pdftoppm": "pdftoppm version 26.12.0",
+      "mutool": null,
+      "gs": null
+    }
+  },
+  "hardware": {
+    "runner_os": "Darwin",
+    "machine_class": "darwin",
+    "machine": "arm64",
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "note": "macOS-26.6-arm64-arm-64bit-Mach-O arm64"
+  },
   "summary": {
     "preset": "fast",
     "n_ok": 8,
     "n_docs": 8,
-    "p50_ms": 10.880938018090092,
-    "p95_ms": 409.03888345346803,
-    "mean_ms": 89.67851063061971,
-    "max_ms": 604.4711249996908,
+    "p50_ms": 10.767229001430678,
+    "p95_ms": 68.5902516488568,
+    "mean_ms": 23.50697387510081,
+    "max_ms": 82.43766599844093,
     "budget_p95_ms": 30000.0,
+    "budget_p95_informational": true,
     "enable_full_page_render": false,
     "allow_auto_render": false,
-    "note": "Fast preset hard-disables full-page render (G5.6)."
+    "fast_never_render_verified": true,
+    "cli_preset": "fast",
+    "cli_args": [
+      "extract",
+      "--tables",
+      "--table-preset",
+      "fast"
+    ],
+    "note": "Invoked TablePreset::Fast; Fast hard-disables full-page render (G5.6). budget_p95_ms here is informational (default 30000). Freeze ceiling is freezes/latency_fast_v0.json - do not claim 30s->0.6s tightening until ubuntu-latest sample exists. Incomplete n_ok!=n_docs is a hard fail."
   },
   "documents": [
     {
       "id": "30_real_ca_warn_report",
-      "ms": 604.4711249996908,
+      "ms": 82.43766599844093,
       "ok": true
     },
     {
       "id": "31_real_background_checks",
-      "ms": 25.708875007694587,
+      "ms": 22.520709000673378,
       "ok": true
     },
     {
       "id": "32_real_census_table324",
-      "ms": 14.715167024405673,
+      "ms": 14.28512500206125,
       "ok": true
     },
     {
       "id": "33_real_argentina_votes",
-      "ms": 7.04670901177451,
+      "ms": 7.249333000800107,
       "ok": true
     },
     {
       "id": "34_real_schools_contributions",
-      "ms": 46.0932920104824,
+      "ms": 42.8736249996291,
       "ok": true
     },
     {
       "id": "35_real_camelot_fuel",
-      "ms": 6.2763750029262155,
+      "ms": 6.368250000377884,
       "ok": true
     },
     {
       "id": "36_real_two_tables",
-      "ms": 6.488249986432493,
+      "ms": 6.233957999938866,
       "ok": true
     },
     {
       "id": "37_real_liabilities_superscript",
-      "ms": 6.628292001551017,
+      "ms": 6.087124998884974,
       "ok": true
     }
   ]

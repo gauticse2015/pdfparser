@@ -50,7 +50,9 @@ PASS, FAIL, CANNOT_RUN = 0, 1, 2
 # GLD-16 sign-off (2026-12-11) added doc 33's two summary tables (0.679/0.733/0.889 before).
 # The engine finds only the main grid, and the greedy table pairing gives it to the first
 # gold table, so doc 33 scores 0 until MET-3 replaces the pairing.
-TA1_DRY_RUN = {"micro_cell_f1": 0.612, "micro_shape_exact_rate": 0.667, "micro_det_count_f1": 0.861}
+# These are per-doc means under the TA-1 scorer (scorer_version absent), so `exit ta-1`
+# can't reproduce them after TA-2's scorer changes; it now checks only that they're recorded.
+TA1_DRY_RUN = {"mean_cell_f1": 0.612, "mean_shape_exact_rate": 0.667, "mean_det_count_f1": 0.861}
 TA1_DRY_RUN_TOLERANCE = 0.01
 
 # The single list of `pr` checks. CI's Rust job runs on three OSes, where `python3` isn't
@@ -63,7 +65,7 @@ RUST_CHECKS = [
 PYTHON_CHECKS = [
     "test_iou_metrics.py",
     "test_scoring.py",
-    "test_scorer_mutations.py",
+    "test_mutations.py",
     "test_latency_freeze.py",
     "test_check_owned_gates.py",
     "test_validation_tools.py",
@@ -318,10 +320,12 @@ def cmd_output(args: argparse.Namespace) -> int:
         run.step("owned_gates", [py, str(SCRIPTS / "check_owned_gates.py"), "--discipline", str(d / "discipline.json"), "--fp-strict", str(d / "fp_strict.json"), "--structure", str(d / "structure.json")])
         run.step("latency_freeze", [py, str(SCRIPTS / "check_latency_freeze.py"), "--live", str(d / "latency.json")])
         summary = json.loads((d / "structure.json").read_text(encoding="utf-8")).get("summary") or {}
-        print(
-            f"  mean cell {summary.get('micro_cell_f1'):.4f}, shape {summary.get('micro_shape_exact_rate'):.4f}, "
-            f"detection {summary.get('micro_det_count_f1'):.4f}"
-        )
+        def num(key: str) -> str:
+            v = summary.get(key)
+            return "n/a" if v is None else f"{v:.4f}"
+
+        print(f"  mean per doc: cell {num('mean_cell_f1')}, shape {num('mean_shape_exact_rate')}, detection {num('mean_det_count_f1')}")
+        print(f"  pooled micro: cell {num('micro_cell_f1')}, shape {num('micro_shape_exact_rate')}, detection {num('micro_det_count_f1')}")
         previous = args.compare_to or previous_output_run(d)
         if previous is None:
             print("  per-document changes: no earlier run to compare with")
@@ -462,7 +466,15 @@ def check_dry_run(args: argparse.Namespace) -> bool:
     """Scores with corrected goldens, before TA-2 changes the scorer.
 
     Only meaningful while closing TA-1: the TA-2 scorer fixes change these on purpose.
+    TA-1 closed on 2026-12-11 under scorer 1. With a later scorer the values can't be
+    reproduced, so the check says it is superseded instead of comparing.
     """
+    from metriclib.tables import SCORER_VERSION
+
+    if SCORER_VERSION > 1:
+        print(f"  SUPERSEDED  TA-1 dry-run values were measured with scorer 1; this is scorer {SCORER_VERSION}.")
+        print("              TA-1 closed 2026-12-11; see the plan's completion log. Running output only.")
+        return cmd_output(argparse.Namespace(binary=args.binary, compare_to=None)) == PASS
     sub = argparse.Namespace(binary=args.binary, compare_to=None)
     if cmd_output(sub) != PASS:
         return False
