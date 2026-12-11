@@ -10,6 +10,7 @@ Goldens define what "correct" means, so every gold must reflect its PDF. `benchm
 | A table nested inside another table's cell | Yes, as its own entry |
 | Forms: 1040, Schedule C, Schedule D | No |
 | Ruled key-value boxes with no header row: OMB box, NIST notice | No |
+| Small summary blocks with a header row, ruled or not: doc 33's attendance and vote totals | Yes, each as its own entry |
 | Prose, multi-column text, author lists, covers | No |
 
 A zero-table gold must say why in `zero_table_reason`.

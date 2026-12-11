@@ -1,20 +1,20 @@
 {
   "suite": "detect_discipline",
   "version": 1,
-  "generated_at": "2026-12-10T16:05:38.555345+00:00",
-  "binary": "target/release/pdfparser",
+  "generated_at": "2026-12-11T07:25:12.993787+00:00",
+  "binary": "/Users/gautam/Desktop/DataAnnotation/pdfparser/target/release/pdfparser",
   "summary": {
     "n_docs": 25,
     "n_scored": 25,
-    "exact_count_rate": 0.92,
+    "exact_count_rate": 0.88,
     "over_doc_rate": 0.08,
-    "under_doc_rate": 0.0,
-    "n_exact": 23,
+    "under_doc_rate": 0.04,
+    "n_exact": 22,
     "n_over": 2,
-    "n_under": 0,
+    "n_under": 1,
     "sum_pred": 21,
-    "sum_exp": 19,
-    "pred_gt_ratio": 1.105263157894737,
+    "sum_exp": 21,
+    "pred_gt_ratio": 1.0,
     "n_severe_over": 0
   },
   "documents": [
@@ -101,16 +101,16 @@
     {
       "id": "33_real_argentina_votes",
       "pdf": "corpus/real/33_real_argentina_votes.pdf",
-      "n_exp": 1,
+      "n_exp": 3,
       "failure_families": [
         "ruled"
       ],
-      "bucket": "single",
+      "bucket": "multi",
       "n_pred": 1,
-      "exact": true,
+      "exact": false,
       "over": false,
-      "under": false,
-      "delta": 0,
+      "under": true,
+      "delta": -2,
       "method_mix": {
         "lattice": 1
       },

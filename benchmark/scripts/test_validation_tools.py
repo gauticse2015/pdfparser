@@ -100,10 +100,12 @@ check("exit pass", validate.exit_outcome({"pr": True}, []) == validate.PASS)
 check("exit pending never passes", validate.exit_outcome({"pr": True}, ["todo"]) == validate.CANNOT_RUN)
 check("exit failure outranks pending", validate.exit_outcome({"pr": False}, ["todo"]) == validate.FAIL)
 check("every TA phase has criteria", sorted(validate.EXIT_CRITERIA) == list(range(11)))
-known_checks = {"pr", "output", "identical", "stable", "robustness", "plan_on_main", "dry_run"}
+known_checks = {"pr", "output", "identical", "stable", "robustness", "plan_on_main", "dry_run", "gold_signoff"}
+# TA-1's one manual item, the GLD-16 sign-off, is now checked from the goldens.
+fully_automated = {1}
 for number, spec in validate.EXIT_CRITERIA.items():
     check(f"ta-{number} uses known checks", set(spec["checks"]) <= known_checks)
-    check(f"ta-{number} lists manual items", bool(spec["manual"]))
+    check(f"ta-{number} lists manual items", bool(spec["manual"]) or number in fully_automated)
 
 # pr: every script exists, and CI can't drift from the one list of checks
 for script in validate.PYTHON_CHECKS:
@@ -136,6 +138,23 @@ with tempfile.TemporaryDirectory() as td:
 # The corpus scan must leave out files meant to misbehave
 check("stable skips robustness files", not any("robustness" in p.parts for p in validate.corpus_pdfs()))
 check("stable finds the corpus", len(validate.corpus_pdfs()) > 100)
+
+# GLD-16 check: passes only when every listed gold is human_reviewed with by and at
+original_bench = validate.BENCH
+with tempfile.TemporaryDirectory() as td:
+    gold_dir = Path(td) / "real_track" / "gold"
+    gold_dir.mkdir(parents=True)
+    signed = {"status": "human_reviewed", "provenance": {"human_signoff": {"by": "a", "at": "2026-12-11"}}}
+    for doc in validate.GLD16_SIGNOFF_DOCS:
+        (gold_dir / f"{doc}.json").write_text(json.dumps(signed))
+    validate.BENCH = Path(td)
+    check("signoff passes when all are signed", validate.check_gold_signoff())
+    first = gold_dir / f"{validate.GLD16_SIGNOFF_DOCS[0]}.json"
+    first.write_text(json.dumps({"status": "ai_reviewed", "provenance": {"human_signoff": None}}))
+    check("signoff fails on an unsigned gold", not validate.check_gold_signoff())
+    first.write_text(json.dumps({"status": "human_reviewed", "provenance": {"human_signoff": {"by": "a"}}}))
+    check("signoff fails without a date", not validate.check_gold_signoff())
+    validate.BENCH = original_bench
 
 print(f"test_validation_tools: {passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

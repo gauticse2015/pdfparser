@@ -4,7 +4,7 @@
   "track": "detect_discipline",
   "source": "benchmark/corpus/real/33_real_argentina_votes.pdf",
   "pdf": "corpus/real/33_real_argentina_votes.pdf",
-  "expected_table_count": 1,
+  "expected_table_count": 3,
   "expected_table_count_tol": 0,
   "page_scope": "gold_pages",
   "failure_families": [
@@ -17,7 +17,7 @@
   "provenance": {
     "reviewer": "Claude Opus 5.5 (AI)",
     "method": "pdf_visual",
-    "reviewed_at": "2026-12-10",
+    "reviewed_at": "2026-12-11",
     "draft_tools": [],
     "scope": "Table count checked by eye against a rendered page.",
     "human_signoff": null,
@@ -26,7 +26,14 @@
       "builder": "human_count_from_layout_review",
       "reviewed_at": "2026-07-15T13:02:44.693927+00:00",
       "notes": "Count-only gold for detect discipline gates. Not cell grids."
-    }
+    },
+    "scope_note_2026_12_11": "The two summary tables were added by Claude Opus 5.5 (AI) after the owner decided they are tables; their cells await a person's check."
   },
-  "open_question": "Above the main table the page has two small borderless summary blocks (Presentes/Ausentes, Votos Afirmativos/Negativos). The gold counts only the main table. Decide at sign-off whether these are tables."
+  "decisions": [
+    {
+      "at": "2026-12-11",
+      "by": "gauticse2015",
+      "decision": "The two summary blocks above the vote grid (Presentes/Ausentes, Votos Afirmativos/Negativos/Abstenciones) are tables: each has a header row (DEC-1). Gold now has 3 tables in reading order."
+    }
+  ]
 }

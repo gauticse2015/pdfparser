@@ -47,7 +47,10 @@ PASS, FAIL, CANNOT_RUN = 0, 1, 2
 
 # Corrected goldens, TA-1 engine and scorer. Cell is below the 0.710 first estimated, because
 # DEC-3 merged doc 37's wrapped headers into one row, which the engine still splits.
-TA1_DRY_RUN = {"micro_cell_f1": 0.679, "micro_shape_exact_rate": 0.733, "micro_det_count_f1": 0.889}
+# GLD-16 sign-off (2026-12-11) added doc 33's two summary tables (0.679/0.733/0.889 before).
+# The engine finds only the main grid, and the greedy table pairing gives it to the first
+# gold table, so doc 33 scores 0 until MET-3 replaces the pairing.
+TA1_DRY_RUN = {"micro_cell_f1": 0.612, "micro_shape_exact_rate": 0.667, "micro_det_count_f1": 0.861}
 TA1_DRY_RUN_TOLERANCE = 0.01
 
 # The single list of `pr` checks. CI's Rust job runs on three OSes, where `python3` isn't
@@ -80,9 +83,9 @@ EXIT_CRITERIA: dict[int, dict[str, list[str]]] = {
     },
     1: {
         # `pr` includes the gold schema, duplicate-PDF and PDF-content checks.
-        "checks": ["pr", "dry_run"],
+        "checks": ["pr", "dry_run", "gold_signoff"],
         "pending": [],
-        "manual": ["Human sign-off on goldens (GLD-16): open target/gold-review/index.html from gold_review_sheet.py"],
+        "manual": [],
     },
     2: {
         "checks": ["pr", "stable"],
@@ -472,6 +475,26 @@ def check_dry_run(args: argparse.Namespace) -> bool:
     return good
 
 
+# Goldens built with vision input, which GLD-16 requires a person to sign off.
+GLD16_SIGNOFF_DOCS = [
+    "31_real_background_checks", "32_real_census_table324", "R003_bea_gdp_sample",
+    "R010_bea_nipa_highlights", "42_real_insurance_italian", "43_real_row_span_gmc",
+    "44_real_spanning_cells", "45_real_campaign_donors", "R018_camelot_health",
+]
+
+
+def check_gold_signoff() -> bool:
+    """GLD-16: each vision-built gold is human_reviewed, with a named sign-off and date."""
+    good = True
+    for doc in GLD16_SIGNOFF_DOCS:
+        gold = json.loads((BENCH / "real_track" / "gold" / f"{doc}.json").read_text(encoding="utf-8"))
+        signoff = (gold.get("provenance") or {}).get("human_signoff") or {}
+        ok = gold.get("status") == "human_reviewed" and bool(signoff.get("by")) and bool(signoff.get("at"))
+        good = good and ok
+        print(f"  {'PASS' if ok else 'FAIL'}  {doc}: " + (f"signed off by {signoff['by']} on {signoff['at']}" if ok else "no human sign-off"))
+    return good
+
+
 def check_plan_on_main() -> bool:
     return (
         subprocess.run(
@@ -502,6 +525,9 @@ def cmd_exit(args: argparse.Namespace) -> int:
         print(f"--- {check}")
         if check == "dry_run":
             results[check] = check_dry_run(args)
+            continue
+        if check == "gold_signoff":
+            results[check] = check_gold_signoff()
             continue
         if check == "plan_on_main":
             results[check] = check_plan_on_main()
