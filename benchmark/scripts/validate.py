@@ -65,6 +65,7 @@ RUST_CHECKS = [
 PYTHON_CHECKS = [
     "test_iou_metrics.py",
     "test_scoring.py",
+    "test_reports.py",
     "test_mutations.py",
     "test_latency_freeze.py",
     "test_check_owned_gates.py",
