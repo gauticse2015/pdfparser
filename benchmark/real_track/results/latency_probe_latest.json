@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T07:53:38.966078+00:00",
+  "generated_at": "2026-12-11T09:02:21.124783+00:00",
   "environment": {
     "schema": "pdfparser_env_record_v1",
-    "generated_at": "2026-12-11T07:53:38+00:00",
-    "commit": "2dadea3ab343adace0c4aad5afbcc9cea6a9b727",
-    "engine_sources_dirty": false,
-    "engine_tree_hash": "eab3027f8ca86a10ecf321af90a154ca867ac0ef94bb04c4b5696dce83455ed2",
+    "generated_at": "2026-12-11T09:02:21+00:00",
+    "commit": "81e3ab63271bb40f46ab12752a054ddce39d8044",
+    "engine_sources_dirty": true,
+    "engine_tree_hash": "7ecea370e2fff0be3c1d7eea149a0dd70afcfd4142f8a2a48129fa0ece28bdcf",
     "binary_sha256": "5c75ff181a520035492816c6d38db3e4740a6587d3fc27a1801445b197c8e154",
     "preset": "fast",
     "os": "Darwin",
@@ -30,10 +30,10 @@
     "preset": "fast",
     "n_ok": 8,
     "n_docs": 8,
-    "p50_ms": 10.767229001430678,
-    "p95_ms": 68.5902516488568,
-    "mean_ms": 23.50697387510081,
-    "max_ms": 82.43766599844093,
+    "p50_ms": 11.339458000293234,
+    "p95_ms": 70.67144199972974,
+    "mean_ms": 24.32022912444154,
+    "max_ms": 85.35604200005764,
     "budget_p95_ms": 30000.0,
     "budget_p95_informational": true,
     "enable_full_page_render": false,
@@ -51,42 +51,42 @@
   "documents": [
     {
       "id": "30_real_ca_warn_report",
-      "ms": 82.43766599844093,
+      "ms": 85.35604200005764,
       "ok": true
     },
     {
       "id": "31_real_background_checks",
-      "ms": 22.520709000673378,
+      "ms": 23.70054199855076,
       "ok": true
     },
     {
       "id": "32_real_census_table324",
-      "ms": 14.28512500206125,
+      "ms": 14.996707999671344,
       "ok": true
     },
     {
       "id": "33_real_argentina_votes",
-      "ms": 7.249333000800107,
+      "ms": 7.682208000915125,
       "ok": true
     },
     {
       "id": "34_real_schools_contributions",
-      "ms": 42.8736249996291,
+      "ms": 43.40004199912073,
       "ok": true
     },
     {
       "id": "35_real_camelot_fuel",
-      "ms": 6.368250000377884,
+      "ms": 6.970917002036003,
       "ok": true
     },
     {
       "id": "36_real_two_tables",
-      "ms": 6.233957999938866,
+      "ms": 6.294790997344535,
       "ok": true
     },
     {
       "id": "37_real_liabilities_superscript",
-      "ms": 6.087124998884974,
+      "ms": 6.160582997836173,
       "ok": true
     }
   ]

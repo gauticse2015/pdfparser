@@ -133,6 +133,12 @@ with tempfile.TemporaryDirectory() as td:
     check("guard sees further edit to a modified file", validate.git_status() != first)
     tracked.write_text("two\n")
     check("guard is stable when nothing changes", validate.git_status() == first)
+    tracked.write_text("four\n")
+    check("guard names the changed file (VLD-12)", validate.changed_paths(first, validate.git_status()) == ["f.txt"])
+    (Path(td) / "new.txt").write_text("x\n")
+    check("guard names a new untracked file", "new.txt" in validate.changed_paths(first, validate.git_status()))
+    tracked.write_text("two\n")
+    (Path(td) / "new.txt").unlink()
     validate.REPO = original_repo
 
 # The corpus scan must leave out files meant to misbehave
@@ -155,6 +161,40 @@ with tempfile.TemporaryDirectory() as td:
     first.write_text(json.dumps({"status": "human_reviewed", "provenance": {"human_signoff": {"by": "a"}}}))
     check("signoff fails without a date", not validate.check_gold_signoff())
     validate.BENCH = original_bench
+
+# CHK-6: the ICDAR guard refuses competition PDFs and gold, not reports about them
+import assert_no_icdar as icdar  # noqa: E402
+for bad in ["corpus/eu-001.pdf", "real_track/us-012a.pdf", "results/eu-001-str.xml",
+            "corpus/x/eu-014-reg.xml", "ground_truth/anything-str.xml", "downloads/icdar2013/a.txt"]:
+    check(f"icdar guard refuses {bad}", bool(icdar.forbidden(bad, True)))
+for ok_path in ["results/icdar_failure_analysis.json", "results/camelot_icdar_headtohead.json",
+                "results/icdar_competitive_report.md", "corpus/01_simple_text.pdf"]:
+    check(f"icdar guard allows {ok_path}", not icdar.forbidden(ok_path, True))
+check("icdar guard scans results", any(d.name == "results" for d in icdar.SCAN_DIRS))
+
+# CHK-3: the engine hash follows engine sources, not test files
+with tempfile.TemporaryDirectory() as td:
+    import subprocess as sp2
+
+    root = Path(td)
+    (root / "crates/a/src").mkdir(parents=True)
+    (root / "crates/a/tests").mkdir(parents=True)
+    (root / "crates/a/src/lib.rs").write_text("pub fn f() {}\n")
+    (root / "crates/a/tests/t.rs").write_text("#[test] fn t() {}\n")
+    (root / "Cargo.toml").write_text("[workspace]\n")
+    sp2.run(["git", "init", "-q"], cwd=td, check=True)
+    h0 = env_record.engine_tree_hash(root)
+    (root / "crates/a/tests/t.rs").write_text("#[test] fn t() { assert!(true) }\n")
+    check("engine hash ignores a test-only change", env_record.engine_tree_hash(root) == h0)
+    (root / "crates/a/src/lib.rs").write_text("pub fn f() -> u8 { 1 }\n")
+    check("engine hash changes with engine sources", env_record.engine_tree_hash(root) != h0)
+    (root / "crates/a/src/new.rs").write_text("// untracked\n")
+    h1 = env_record.engine_tree_hash(root)
+    (root / "crates/a/src/new.rs").write_text("// edited\n")
+    check("engine hash sees untracked engine files", env_record.engine_tree_hash(root) != h1)
+    lf = env_record.engine_tree_hash(root)
+    (root / "crates/a/src/lib.rs").write_bytes(b"pub fn f() -> u8 { 1 }\r\n")
+    check("engine hash ignores CRLF line endings", env_record.engine_tree_hash(root) == lf)
 
 print(f"test_validation_tools: {passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

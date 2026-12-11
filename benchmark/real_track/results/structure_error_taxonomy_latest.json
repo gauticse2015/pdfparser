@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:51:43.190339+00:00",
+  "generated_at": "2026-12-11T09:02:21.220044+00:00",
   "policy": "generic shape taxonomy; no engine doc-id coupling; default=real_structure only; --icdar-analysis external optional",
   "real_structure": {
     "source": "real_structure",

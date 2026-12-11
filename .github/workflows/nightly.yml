@@ -1,0 +1,46 @@
+name: Nightly
+
+# CHK-10: the owned suites, live on the release binary of main, every night, with full
+# determinism. Results are published as artifacts. A failed scheduled run notifies the
+# repository owner. The crash corpus joins when TA-3 commits its PDFs; they are
+# local-only until each fix lands (disclosure decision).
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  # Also run on a PR that changes this workflow, so a change to it is tested first.
+  pull_request:
+    paths:
+      - ".github/workflows/nightly.yml"
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  live:
+    name: Nightly live suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build release CLI
+        run: cargo build --release -p pdfparser-cli
+      - name: Owned suites and gates, live
+        run: python3 benchmark/scripts/validate.py output
+      - name: Determinism, full corpus, 8 runs
+        run: python3 benchmark/scripts/validate.py stable --runs 8
+      - name: Default-output and all-page report (report only)
+        if: always()
+        run: python3 benchmark/scripts/run_output_report.py --out target/validate/output_report.json
+      - name: Publish results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-${{ github.run_id }}
+          path: target/validate
+          retention-days: 30

@@ -66,6 +66,7 @@ PYTHON_CHECKS = [
     "test_iou_metrics.py",
     "test_scoring.py",
     "test_reports.py",
+    "test_structure_track.py",
     "test_mutations.py",
     "test_latency_freeze.py",
     "test_check_owned_gates.py",
@@ -174,7 +175,9 @@ class Run:
         """Fail if validating changed a committed file. Print the overall result."""
         after = git_status()
         if before is not None and after != before:
-            print("  FAIL  files in the repo changed while validating; check `git status` and `git diff`")
+            print("  FAIL  files in the repo changed while validating:")
+            for path in changed_paths(before, after or ""):
+                print(f"        {path}")
             self.failed.append("working tree changed")
         if self.failed:
             print(f"RESULT: FAIL ({', '.join(self.failed)})")
@@ -186,17 +189,36 @@ class Run:
 def git_status() -> Optional[str]:
     """Fingerprint of the working tree, or None outside a git checkout.
 
-    Includes a hash of the tracked diff, because `git status` alone can't see a further
-    change to a file that is already modified.
+    One line per changed path: its `git status` code, the path, and a hash of its current
+    content, so a further edit to an already modified file still shows. `changed_paths`
+    compares two fingerprints by path (VLD-12).
     """
     try:
-        status = subprocess.run(["git", "status", "--porcelain"], cwd=REPO, capture_output=True, timeout=60)
-        diff = subprocess.run(["git", "diff"], cwd=REPO, capture_output=True, timeout=60)
+        status = subprocess.run(
+            ["git", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=REPO, capture_output=True, timeout=60
+        )
     except (OSError, subprocess.SubprocessError):
         return None
-    if status.returncode != 0 or diff.returncode != 0:
+    if status.returncode != 0:
         return None
-    return status.stdout.decode("utf-8", "replace") + hashlib.sha256(diff.stdout).hexdigest()
+    lines = []
+    for entry in status.stdout.decode("utf-8", "replace").split("\0"):
+        if len(entry) < 4:
+            continue
+        code, path = entry[:2], entry[3:]
+        target = REPO / path
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()[:16] if target.is_file() else "-"
+        lines.append(f"{code}\t{path}\t{digest}")
+    return "\n".join(sorted(lines))
+
+
+def changed_paths(before: str, after: str) -> list[str]:
+    """Paths whose status or content differs between two `git_status` fingerprints."""
+    def by_path(fp: str) -> dict[str, str]:
+        return {line.split("\t")[1]: line for line in fp.splitlines() if line.count("\t") == 2}
+
+    b, a = by_path(before), by_path(after)
+    return sorted(p for p in set(b) | set(a) if b.get(p) != a.get(p))
 
 
 def resolve_binary(args: argparse.Namespace, run: Run) -> Optional[Path]:
@@ -422,6 +444,9 @@ def cmd_stable(args: argparse.Namespace) -> int:
         return run.finish(before)
     write_env(run, binary)
     pdfs = corpus_pdfs()
+    if getattr(args, "sample", None):
+        # Every Nth file: spread over all corpus folders, and the same files every time.
+        pdfs = pdfs[:: max(1, len(pdfs) // args.sample)][: args.sample]
     jobs = [pdf for pdf in pdfs for _ in range(args.runs)]
     workers = min(os.cpu_count() or 2, 6)
     with ThreadPoolExecutor(workers) as pool:
@@ -584,6 +609,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = with_binary("stable", "parsing or ordering: repeat runs must match", cmd_stable)
     p.add_argument("--runs", type=int, default=3)
     p.add_argument("--timeout", type=float, default=180.0, help="seconds per file")
+    p.add_argument(
+        "--sample", type=int, default=None,
+        help="check every Nth corpus PDF instead of all, for a quick CI run (MET-14)",
+    )
     with_binary("robustness", "malformed-input handling", cmd_robustness)
     p = with_binary("exit", "a TA phase's exit criteria", cmd_exit)
     p.add_argument("phase", help="for example ta-1")

@@ -16,8 +16,11 @@ fn census_32_finds_two_vertically_disjoint_tables() {
         .unwrap()
         .tables(&TextOptions::default(), &opts)
         .unwrap();
-    assert!(
-        tabs.len() >= 2,
+    // Gold has exactly 2 tables. Their shapes are still wrong (34x2 and 31x6 against gold
+    // 34x10 and 33x6), so shapes aren't asserted here; the real-track census score tracks them.
+    assert_eq!(
+        tabs.len(),
+        2,
         "expected upper stream + lower lattice regions, got {} {:?}",
         tabs.len(),
         tabs.iter()
