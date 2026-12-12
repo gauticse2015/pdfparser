@@ -161,6 +161,27 @@
    "baseline": "ok"
   },
   {
+   "name": "fuzz_dash_huge.pdf",
+   "sha256": "4089112b04bf42c7dcb240317889ba5913d71fc3a493224da5032169ff9a0346",
+   "group": "default",
+   "bytes": 648,
+   "baseline": "ok"
+  },
+  {
+   "name": "fuzz_long_line.pdf",
+   "sha256": "ea2c87e7110de774b51371c28141754e0f225b0a703c07c1b007c09695791e0b",
+   "group": "default",
+   "bytes": 1111,
+   "baseline": "ok"
+  },
+  {
+   "name": "fuzz_xref_predictor.pdf",
+   "sha256": "accda7d1577f284ed19c1725835b177b29947e7dd83e6ed328e7f527c23cb00a",
+   "group": "default",
+   "bytes": 710,
+   "baseline": "refused"
+  },
+  {
    "name": "info_utf16.pdf",
    "sha256": "33fdf0f83a81d32f99ad36916c8ef24f2e10fdccd68fc0f6909cb2ba96f25a49",
    "group": "default",

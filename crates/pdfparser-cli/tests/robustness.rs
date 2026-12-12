@@ -227,6 +227,25 @@ fn assemble(objects: &[Vec<u8>]) -> Vec<u8> {
 }
 
 #[test]
+fn sec26_dashed_line_under_a_huge_transform() {
+    // From the lexer fuzz target. Ran forever on main (an f32 loop stopped advancing).
+    assert_ok("fuzz_dash_huge.pdf");
+}
+
+#[test]
+fn sec27_forty_eight_thousand_runs_on_one_line() {
+    // From the extract fuzz target: quadratic line building, 2.5 s per table call.
+    assert_ok("fuzz_long_line.pdf");
+}
+
+#[test]
+fn sec29_absurd_predictor_on_the_xref_stream_is_refused() {
+    // From the extract fuzz target: lopdf allocated 1 TB for one predictor row while
+    // loading, which aborts on Linux. Now refused before lopdf sees it.
+    assert_eq!(outcome("fuzz_xref_predictor.pdf"), "refused");
+}
+
+#[test]
 fn sec25_closed_stdout_is_not_a_panic() {
     // `pdfparser extract ... | head` closes the pipe early. println! panicked
     // ("failed printing to stdout: Broken pipe", exit 101).

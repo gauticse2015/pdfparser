@@ -1791,4 +1791,16 @@ mod tests {
             .iter()
             .any(|w| matches!(w, VmWarning::FormExpansions(_))));
     }
+
+    #[test]
+    fn a_dashed_line_scaled_huge_stays_small() {
+        // SEC-26, from the lexer fuzz target: a dashed stroke under a large CTM.
+        let content = b"q 100000 0 0 100000 0 0 cm [0.00001 0.00001] 0 d 0 0 m 10000 0 l S Q";
+        let opts = InterpretOptions {
+            capture_rules: true,
+            ..InterpretOptions::default()
+        };
+        let r = interpret_page(content, &empty_fonts(), &opts);
+        assert!(r.rules.len() <= 1, "{} rules", r.rules.len());
+    }
 }
