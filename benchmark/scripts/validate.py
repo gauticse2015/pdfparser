@@ -100,9 +100,11 @@ EXIT_CRITERIA: dict[int, dict[str, list[str]]] = {
         "manual": ["Review of why the numbers changed"],
     },
     3: {
-        "checks": ["identical", "robustness"],
-        "pending": ["No abort, panic or hang in the corpus", "Memory limits on stress files"],
-        "manual": ["Fuzz results (SEC-22)"],
+        # robustness: both groups, no crash or hang, each file within its time and memory
+        # limits (SEC-21). output: Fast latency within the freeze budget, owned floors.
+        "checks": ["pr", "robustness", "identical", "output", "corpus_committed"],
+        "pending": [],
+        "manual": [],  # Fuzzing: mutation_smoke.rs runs in `pr` (cargo test); nightly fuzz job
     },
     4: {
         "checks": ["output"],
@@ -476,13 +478,18 @@ def cmd_robustness(args: argparse.Namespace) -> int:
     binary = resolve_binary(args, run)
     if binary is None:
         return run.finish(before)
-    cmd = [sys.executable, str(SCRIPTS / "run_robustness_corpus.py"), "--binary", str(binary), "--check"]
-    rc = subprocess.run(cmd, cwd=REPO).returncode
-    if rc == CANNOT_RUN:
-        print("RESULT: COULD NOT RUN (local-only crash PDFs are missing)")
-        return CANNOT_RUN
-    if rc != 0:
-        run.failed.append("robustness")
+    # SEC-21: both groups, each file against its outcome, time and memory limits.
+    for group in ("default", "stress"):
+        cmd = [
+            sys.executable, str(SCRIPTS / "run_robustness_corpus.py"), "--binary", str(binary),
+            "--group", group, "--check", "--json", str(run.dir / f"robustness_{group}.json"),
+        ]
+        rc = subprocess.run(cmd, cwd=REPO).returncode
+        if rc == CANNOT_RUN:
+            print("RESULT: COULD NOT RUN (robustness PDFs are missing)")
+            return CANNOT_RUN
+        if rc != 0:
+            run.failed.append(f"robustness {group}")
     return run.finish(before)
 
 
@@ -581,6 +588,31 @@ def check_freeze() -> bool:
     return all(checks.values())
 
 
+def check_corpus_committed() -> bool:
+    """TA-3 exit: every robustness file is in git (or built by a committed generator),
+    and the folder is no longer ignored as a whole."""
+    corpus = BENCH / "corpus" / "robustness"
+    manifest = json.loads((corpus / "MANIFEST.json").read_text(encoding="utf-8"))
+    tracked = set(
+        subprocess.run(["git", "ls-files", str(corpus)], cwd=REPO, capture_output=True, text=True)
+        .stdout.split()
+    )
+    good = True
+    for f in manifest["files"]:
+        rel = str((corpus / f["name"]).relative_to(REPO))
+        gen = f.get("generator")
+        ok = rel in tracked or (gen and str((corpus / gen).relative_to(REPO)) in tracked)
+        if not ok:
+            print(f"  FAIL  {f['name']}: not committed")
+            good = False
+    probe = corpus / "a-new-file.pdf"
+    ignored = subprocess.run(["git", "check-ignore", "-q", str(probe)], cwd=REPO).returncode == 0
+    if ignored:
+        print("  FAIL  .gitignore still ignores new files in corpus/robustness")
+    print(f"  {'PASS' if good and not ignored else 'FAIL'}  robustness corpus committed ({len(manifest['files'])} files)")
+    return good and not ignored
+
+
 def check_plan_on_main() -> bool:
     return (
         subprocess.run(
@@ -620,6 +652,9 @@ def cmd_exit(args: argparse.Namespace) -> int:
             continue
         if check == "gold_signoff":
             results[check] = check_gold_signoff()
+            continue
+        if check == "corpus_committed":
+            results[check] = check_corpus_committed()
             continue
         if check == "plan_on_main":
             results[check] = check_plan_on_main()

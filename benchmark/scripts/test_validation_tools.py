@@ -48,6 +48,29 @@ check("regression", len(robust.differences({"a": "ok"}, {"a": "abort"})) == 1)
 check("improvement", len(robust.differences({"a": "abort"}, {"a": "ok"})) == 1)
 check("unknown file", len(robust.differences({}, {"a": "ok"})) == 1)
 
+# SEC-21: time and memory limits, and outcomes no committed file may have
+R = robust.Result
+limits = {"seconds": 5, "rss_mb": 400}
+files = {"a.pdf": {}, "b.pdf": {"max_seconds": 10}, "c.pdf": {"max_rss_mb": 50}}
+check("within limits", robust.limit_failures(files, limits, {"a.pdf": R("ok", 4.9, 399)}) == [])
+check("too slow", len(robust.limit_failures(files, limits, {"a.pdf": R("ok", 5.1, 10)})) == 1)
+check("too big", len(robust.limit_failures(files, limits, {"a.pdf": R("refused", 0.1, 401)})) == 1)
+check("per-file time limit", robust.limit_failures(files, limits, {"b.pdf": R("ok", 9.0, 10)}) == [])
+check("per-file memory limit", len(robust.limit_failures(files, limits, {"c.pdf": R("ok", 0.1, 60)})) == 1)
+check("a hang is not also 'slow'", robust.limit_failures(files, limits, {"a.pdf": R("hang", 10.0, 5)}) == [])
+for bad in ("panic", "abort", "hang", "other"):
+    check(f"{bad} is unacceptable", len(robust.unacceptable({"a.pdf": R(bad, 1, 1)})) == 1)
+check("ok and refused are acceptable", robust.unacceptable({"a": R("ok", 1, 1), "b": R("refused", 1, 1)}) == [])
+manifest = json.loads(robust.MANIFEST.read_text())
+check("manifest has limits per group", set(manifest["limits"]) >= {"default", "stress"})
+check(
+    "no committed baseline is a crash or hang",
+    all(f["baseline"] in robust.ACCEPTABLE for f in manifest["files"]),
+)
+check("hang timeout above the time limit", all(
+    manifest["timeout_seconds"][g] > manifest["limits"][g]["seconds"] for g in ("default", "stress")
+))
+
 # Environment record
 with tempfile.TemporaryDirectory() as td:
     binary = Path(td) / "pdfparser"
@@ -100,9 +123,10 @@ check("exit pass", validate.exit_outcome({"pr": True}, []) == validate.PASS)
 check("exit pending never passes", validate.exit_outcome({"pr": True}, ["todo"]) == validate.CANNOT_RUN)
 check("exit failure outranks pending", validate.exit_outcome({"pr": False}, ["todo"]) == validate.FAIL)
 check("every TA phase has criteria", sorted(validate.EXIT_CRITERIA) == list(range(11)))
-known_checks = {"pr", "output", "identical", "stable", "robustness", "plan_on_main", "dry_run", "gold_signoff", "regression_suite", "freeze"}
+known_checks = {"pr", "output", "identical", "stable", "robustness", "plan_on_main", "dry_run", "gold_signoff", "regression_suite", "freeze", "corpus_committed"}
 # TA-1's one manual item, the GLD-16 sign-off, is now checked from the goldens.
-fully_automated = {1}
+# TA-3's fuzz item became mutation_smoke.rs, which runs in `pr` (owner, 2026-12-12).
+fully_automated = {1, 3}
 for number, spec in validate.EXIT_CRITERIA.items():
     check(f"ta-{number} uses known checks", set(spec["checks"]) <= known_checks)
     check(f"ta-{number} lists manual items", bool(spec["manual"]) or number in fully_automated)

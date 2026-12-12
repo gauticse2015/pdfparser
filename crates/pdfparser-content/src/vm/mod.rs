@@ -3,7 +3,7 @@ mod path;
 mod state;
 mod text;
 
-use crate::lexer::{tokenize, Token};
+use crate::lexer::{Lexer, Token};
 use pdfparser_fonts::LoadedFont;
 use pdfparser_ir::{Matrix3x2, ObjectId, Rect, TextRun};
 use std::collections::HashMap;
@@ -18,9 +18,17 @@ use text::{show_text, show_text_array};
 /// Max Form XObject nesting depth (PR2a / K19).
 pub const MAX_FORM_DEPTH: u32 = 4;
 /// Max Form expansions on a single page interpret.
-pub const MAX_FORM_EXPANSIONS_PER_PAGE: u32 = 32;
+///
+/// SEC-20: was 32, which dropped content from valid pages (40 forms drew 32). Each
+/// expansion needs a `Do` operator, counted against the page's operation budget, and a
+/// stream decode, charged to the document's expansion budget; this cap only keeps the
+/// count of tiny forms reasonable for CPU. Truncation gives a `LimitSoft` warning.
+pub const MAX_FORM_EXPANSIONS_PER_PAGE: u32 = 4096;
 /// Hard max `q`/`Q` graphics-state nesting (aligned with core `hard_max::MAX_NESTING_DEPTH`).
 pub const MAX_GSTACK_DEPTH: u32 = 64;
+/// Most operands kept before an operator (SEC-14). Far above real content: a long
+/// `TJ` array holds a few thousand items.
+pub const MAX_OPERAND_STACK: usize = 65_536;
 /// Floor for per-form operator budget.
 const PER_FORM_MAX_OPS_FLOOR: u64 = 50_000;
 
@@ -147,6 +155,9 @@ pub enum VmWarning {
     StrokeWidthIgnored,
     /// `q`/`Q` graphics stack hit `max_nesting_depth` (P2.2b).
     GstackNestingDepth,
+    /// More operands than [`MAX_OPERAND_STACK`] before an operator; extras dropped
+    /// (SEC-14).
+    OperandStackLimit,
     /// Items dropped because a coordinate wasn't finite, such as a text matrix of
     /// `1e39` that overflows `f32` (SEC-7). The count covers runs, rules and images.
     NonFiniteGeometry(usize),
@@ -166,6 +177,7 @@ impl fmt::Display for VmWarning {
             VmWarning::IgnoredOperator(op) => write!(f, "ignored_op:{op}"),
             VmWarning::StrokeWidthIgnored => write!(f, "stroke_width_ignored"),
             VmWarning::GstackNestingDepth => write!(f, "gstack_nesting_depth exceeded"),
+            VmWarning::OperandStackLimit => write!(f, "operand_stack_limit exceeded"),
             VmWarning::NonFiniteGeometry(n) => write!(f, "non_finite_geometry_dropped:{n}"),
         }
     }
@@ -253,6 +265,7 @@ pub fn interpret_page_with_resolver(
         form_cycle: Vec::new(),
         gstack_limit_warned: false,
         stroke_width_warned: false,
+        operand_limit_warned: false,
     };
     let mut gs = GState {
         ctm: Matrix3x2::identity(),
@@ -315,6 +328,7 @@ struct InterpretState<'a> {
     form_cycle: Vec<ObjectId>,
     gstack_limit_warned: bool,
     stroke_width_warned: bool,
+    operand_limit_warned: bool,
 }
 
 fn per_form_max_ops(max_ops: u64) -> u64 {
@@ -342,13 +356,25 @@ fn interpret_stream(
     resolver: &mut Option<&mut dyn FormContentResolver>,
     mut form_ops_left: Option<u64>,
 ) {
-    let tokens = tokenize(content);
     let mut stack: Vec<Token> = Vec::new();
     let mut path = PathBuilder::default();
     let mut in_text = false;
 
-    let mut i = 0;
-    while i < tokens.len() {
+    // SEC-14: tokens are pulled one at a time, and only operators count against the
+    // operation budgets. Operands go on the stack, which is capped instead.
+    for token in Lexer::new(content) {
+        let op = match token {
+            Token::Operator(op) => op,
+            operand => {
+                if stack.len() < MAX_OPERAND_STACK {
+                    stack.push(operand);
+                } else if !state.operand_limit_warned {
+                    state.warnings.push(VmWarning::OperandStackLimit);
+                    state.operand_limit_warned = true;
+                }
+                continue;
+            }
+        };
         state.ops += 1;
         if state.ops > state.opts.max_ops {
             state.warnings.push(VmWarning::MaxPageOps);
@@ -361,8 +387,8 @@ fn interpret_stream(
             }
             *left -= 1;
         }
-        match &tokens[i] {
-            Token::Operator(op) => {
+        {
+            {
                 let op = op.as_str();
                 match op {
                     "q" => {
@@ -710,11 +736,6 @@ fn interpret_stream(
                         stack.clear();
                     }
                 }
-                i += 1;
-            }
-            other => {
-                stack.push(other.clone());
-                i += 1;
             }
         }
     }
@@ -1651,5 +1672,135 @@ mod tests {
             VmWarning::StrokeWidthIgnored.to_string(),
             "stroke_width_ignored"
         );
+    }
+
+    #[test]
+    fn operand_flood_is_capped_and_reported() {
+        // SEC-14: 200,000 operands with no operator. They used to become a token
+        // vector and then an operand stack of the same size.
+        let content = "[".repeat(200_000);
+        let r = interpret_page(
+            content.as_bytes(),
+            &empty_fonts(),
+            &InterpretOptions::default(),
+        );
+        assert_eq!(
+            r.warnings
+                .iter()
+                .filter(|w| matches!(w, VmWarning::OperandStackLimit))
+                .count(),
+            1
+        );
+        assert!(!r
+            .warnings
+            .iter()
+            .any(|w| matches!(w, VmWarning::MaxPageOps)));
+    }
+
+    #[test]
+    fn the_op_budget_counts_operators_not_operands() {
+        // Four `re` operators with 16 operands: a budget of 4 runs all four.
+        let content = b"0 0 10 10 re 20 0 10 10 re 40 0 10 10 re 60 0 10 10 re";
+        let opts = InterpretOptions {
+            max_ops: 4,
+            capture_rules: true,
+            ..InterpretOptions::default()
+        };
+        let r = interpret_page(content, &empty_fonts(), &opts);
+        assert!(!r
+            .warnings
+            .iter()
+            .any(|w| matches!(w, VmWarning::MaxPageOps)));
+        // One more operator is over budget.
+        let opts = InterpretOptions { max_ops: 3, ..opts };
+        let r = interpret_page(content, &empty_fonts(), &opts);
+        assert!(r
+            .warnings
+            .iter()
+            .any(|w| matches!(w, VmWarning::MaxPageOps)));
+    }
+
+    #[test]
+    fn forty_forms_on_a_page_all_expand() {
+        // SEC-20: the cap was 32, so the last 8 of 40 forms were dropped.
+        let mut forms = HashMap::new();
+        let mut page = String::new();
+        for i in 0..40u32 {
+            forms.insert(
+                format!("Fm{i}"),
+                FormXObject {
+                    id: ObjectId {
+                        num: 100 + i,
+                        gen: 0,
+                    },
+                    stream: format!("{} 0 m {} 50 l S\n", i * 10, i * 10).into_bytes(),
+                    matrix: Matrix3x2::identity(),
+                    b_box: None,
+                },
+            );
+            page.push_str(&format!("/Fm{i} Do\n"));
+        }
+        let mut resolver = MockResolver {
+            forms,
+            enter_count: 0,
+            leave_count: 0,
+        };
+        let opts = InterpretOptions {
+            capture_rules: true,
+            ..InterpretOptions::default()
+        };
+        let r = interpret_page_with_resolver(
+            page.as_bytes(),
+            &empty_fonts(),
+            &opts,
+            Some(&mut resolver),
+        );
+        assert_eq!(resolver.enter_count, 40);
+        assert_eq!(r.rules.len(), 40);
+        assert!(!r
+            .warnings
+            .iter()
+            .any(|w| matches!(w, VmWarning::FormExpansions(_))));
+    }
+
+    #[test]
+    fn expansions_past_the_cap_are_reported() {
+        let mut resolver = MockResolver {
+            forms: HashMap::from([(
+                "Fm1".into(),
+                FormXObject {
+                    id: ObjectId { num: 5, gen: 0 },
+                    stream: b"0 0 m 0 50 l S\n".to_vec(),
+                    matrix: Matrix3x2::identity(),
+                    b_box: None,
+                },
+            )]),
+            enter_count: 0,
+            leave_count: 0,
+        };
+        let page = "/Fm1 Do\n".repeat(MAX_FORM_EXPANSIONS_PER_PAGE as usize + 5);
+        let r = interpret_page_with_resolver(
+            page.as_bytes(),
+            &empty_fonts(),
+            &InterpretOptions::default(),
+            Some(&mut resolver),
+        );
+        assert_eq!(resolver.enter_count, MAX_FORM_EXPANSIONS_PER_PAGE);
+        assert!(r
+            .warnings
+            .iter()
+            .any(|w| matches!(w, VmWarning::FormExpansions(_))));
+    }
+
+    #[test]
+    fn a_dashed_line_scaled_huge_stays_small() {
+        // SEC-26, from the lexer fuzz target: a dashed stroke under a large CTM.
+        let content = b"q 100000 0 0 100000 0 0 cm [0.00001 0.00001] 0 d 0 0 m 10000 0 l S Q";
+        let opts = InterpretOptions {
+            capture_rules: true,
+            ..InterpretOptions::default()
+        };
+        let r = interpret_page(content, &empty_fonts(), &opts);
+        assert!(r.rules.len() <= 1, "{} rules", r.rules.len());
     }
 }

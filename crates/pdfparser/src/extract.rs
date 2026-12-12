@@ -44,7 +44,8 @@ pub fn page_content(
     })?;
     let content = doc.page_content_bytes(page_index)?;
     let font_refs = doc.page_font_map(page_index)?;
-    let fonts = doc.with_doc(|d| load_page_fonts(d, &font_refs, &doc.governor))?;
+    let (fonts, over_budget_fonts) =
+        doc.with_doc(|d| load_page_fonts(d, &font_refs, &doc.governor))?;
 
     let iopts = InterpretOptions {
         max_ops: doc.governor.limits.max_page_ops,
@@ -90,6 +91,30 @@ pub fn page_content(
         .map(|(name, _)| name.as_str())
         .collect();
     missing_tu.sort_unstable();
+    // SEC-17: table detection skips a page this large; say so here, where it's seen.
+    if pdfparser_tables::exceeds_detection_cap(result.runs.len(), result.rules.len()) {
+        warnings.push(ExtractWarning {
+            code: WarningCode::LimitSoft,
+            page: Some(page_index as u32),
+            message: format!(
+                "table detection skipped: {} text runs and {} rules exceed {} per page",
+                result.runs.len(),
+                result.rules.len(),
+                pdfparser_tables::MAX_TABLE_DETECT_ITEMS
+            ),
+            recoverable: true,
+        });
+    }
+    // SEC-19: a CMap the resource budget refused, so this page's text from that font
+    // may be wrong. Said once per page and font.
+    for name in &over_budget_fonts {
+        warnings.push(ExtractWarning {
+            code: WarningCode::LimitSoft,
+            page: Some(page_index as u32),
+            message: format!("ToUnicode for font {name} skipped: resource budget exceeded"),
+            recoverable: true,
+        });
+    }
     for name in missing_tu {
         warnings.push(ExtractWarning {
             code: WarningCode::MissingToUnicode,
@@ -144,13 +169,15 @@ pub fn page_content(
 fn interpret_warning_code(w: &VmWarning) -> WarningCode {
     match w {
         VmWarning::UnknownOperator(_) => WarningCode::UnknownOperator,
-        VmWarning::MaxPageOps | VmWarning::PerFormMaxOps | VmWarning::GstackNestingDepth => {
-            WarningCode::LimitSoft
-        }
+        VmWarning::MaxPageOps
+        | VmWarning::PerFormMaxOps
+        | VmWarning::GstackNestingDepth
+        | VmWarning::OperandStackLimit
+        // SEC-20: content was cut at the expansion cap; a soft limit, not "other".
+        | VmWarning::FormExpansions(_) => WarningCode::LimitSoft,
         VmWarning::StackUnderflowNumeric
         | VmWarning::FormCycle(_)
         | VmWarning::FormDepth(_)
-        | VmWarning::FormExpansions(_)
         | VmWarning::NonFiniteGeometry(_) => WarningCode::Other,
         VmWarning::ClipAabbOnly | VmWarning::IgnoredOperator(_) | VmWarning::StrokeWidthIgnored => {
             WarningCode::Unsupported
@@ -285,6 +312,10 @@ fn try_full_page_render(
     let h = (page.media_box.y1 - page.media_box.y0).abs().max(1.0);
     let renderer = ExternalCliPageRenderer::new(path, w, h);
     let safety = RenderSafety::default();
+    // SEC-15: the cap is per document, across all calls; it was never applied.
+    if !doc.reserve_page_render(safety.max_pages_rendered) {
+        return None;
+    }
     // Fail-soft: continue with vector + embedded when render is unavailable.
     renderer.render_gray(page_index as u32, 150, &safety).ok()
 }
@@ -362,13 +393,28 @@ pub fn document_tables(
 pub fn extract_document(doc: &PdfDocument, opts: &ExtractOptions) -> Result<ExtractedDocument> {
     let mut pages = Vec::new();
     let mut warnings = Vec::new();
+    let mut partial = false;
     let n = doc.page_count();
     for i in 0..n {
         let page_info = doc
             .pages
             .get(i as usize)
             .ok_or(Error::PageOutOfRange { index: i })?;
-        let (runs, mut pw) = page_elements(doc, i as usize, &opts.text)?;
+        // SEC-18: a page that can't be read is left empty, with a warning, and the
+        // document is marked partial; the other pages are still returned.
+        let (runs, mut pw) = match page_elements(doc, i as usize, &opts.text) {
+            Ok(r) => r,
+            Err(e) => {
+                partial = true;
+                let warning = ExtractWarning {
+                    code: WarningCode::PageSkipped,
+                    page: Some(i),
+                    message: format!("page skipped: {e}"),
+                    recoverable: true,
+                };
+                (Vec::new(), vec![warning])
+            }
+        };
         warnings.append(&mut pw);
         let text = if opts.text.sort_reading_order {
             reading_order_text(&runs)
@@ -396,7 +442,7 @@ pub fn extract_document(doc: &PdfDocument, opts: &ExtractOptions) -> Result<Extr
         },
         pages,
         warnings,
-        partial: false,
+        partial,
     })
 }
 
@@ -636,7 +682,7 @@ mod vm_warning_code_tests {
         );
         assert_eq!(
             interpret_warning_code(&VmWarning::FormExpansions("Fm1".into())),
-            WarningCode::Other
+            WarningCode::LimitSoft
         );
         assert_eq!(
             interpret_warning_code(&VmWarning::ClipAabbOnly),

@@ -2,8 +2,19 @@
  "schema": "pdfparser_robustness_manifest_v1",
  "recorded_at_commit": "511bfef",
  "timeout_seconds": {
-  "default": 3,
-  "stress": 8
+  "default": 10,
+  "stress": 20
+ },
+ "limits": {
+  "_comment": "SEC-21: every file must finish within `seconds` and peak under `rss_mb` (ResourceLimits: 128 MB input + 256 MB expansion, plus headroom). A file may override with max_seconds or max_rss_mb. A run past timeout_seconds is a hang.",
+  "default": {
+   "seconds": 5,
+   "rss_mb": 400
+  },
+  "stress": {
+   "seconds": 8,
+   "rss_mb": 400
+  }
  },
  "files": [
   {
@@ -123,14 +134,14 @@
    "sha256": "13ab0e18b50867ef29f71079f9ae6b0de5806f763f5b7785ae322324183f4679",
    "group": "default",
    "bytes": 6732,
-   "baseline": "refused"
+   "baseline": "ok"
   },
   {
    "name": "font_clone_dos_50kTj_51kmap.pdf",
    "sha256": "6bc7b2dd3c4e7e3c925ac7d6ea90785b8793c5b66a43151fc6f2fb3299450402",
    "group": "default",
    "bytes": 354651,
-   "baseline": "hang"
+   "baseline": "ok"
   },
   {
    "name": "font_inline.pdf",
@@ -159,6 +170,27 @@
    "group": "default",
    "bytes": 1755,
    "baseline": "ok"
+  },
+  {
+   "name": "fuzz_dash_huge.pdf",
+   "sha256": "4089112b04bf42c7dcb240317889ba5913d71fc3a493224da5032169ff9a0346",
+   "group": "default",
+   "bytes": 648,
+   "baseline": "ok"
+  },
+  {
+   "name": "fuzz_long_line.pdf",
+   "sha256": "ea2c87e7110de774b51371c28141754e0f225b0a703c07c1b007c09695791e0b",
+   "group": "default",
+   "bytes": 1111,
+   "baseline": "ok"
+  },
+  {
+   "name": "fuzz_xref_predictor.pdf",
+   "sha256": "accda7d1577f284ed19c1725835b177b29947e7dd83e6ed328e7f527c23cb00a",
+   "group": "default",
+   "bytes": 710,
+   "baseline": "refused"
   },
   {
    "name": "info_utf16.pdf",
@@ -193,7 +225,7 @@
    "sha256": "deffbe5559cb85fb63569d2840505b85fc86ec054bfd24a6cd963f6d2b53efa4",
    "group": "default",
    "bytes": 2660,
-   "baseline": "refused"
+   "baseline": "ok"
   },
   {
    "name": "mediabox_indirect.pdf",
@@ -347,7 +379,8 @@
    "sha256": "4e6316f291463d3ee5829fcfeea474aa62495a00417d2e304a4c3a1a9aae8bd7",
    "group": "stress",
    "bytes": 100000559,
-   "baseline": "ok"
+   "baseline": "ok",
+   "generator": "generators/token_amp100M.py"
   },
   {
    "name": "token_amp150M.pdf",

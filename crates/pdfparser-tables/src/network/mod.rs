@@ -296,16 +296,22 @@ fn build_textlines(body: &[&TextRun], y_tol: f32) -> Vec<TextLine> {
             })
     });
     let mut lines: Vec<TextLine> = Vec::new();
+    // Running sum of each line's y centers (SEC-27). Re-summing the whole line on every
+    // run made one long line O(n^2): 48,000 runs took 2.5 s. Adding in the same order
+    // gives the same f32 mean as before, bit for bit.
+    let mut y_sums: Vec<f32> = Vec::new();
     for r in items {
-        if let Some(line) = lines.last_mut() {
+        if let (Some(line), Some(sum)) = (lines.last_mut(), y_sums.last_mut()) {
             if (r.bbox.y_center() - line.y).abs() <= y_tol {
                 line.runs.push((*r).clone());
-                line.y = line.runs.iter().map(|x| x.bbox.y_center()).sum::<f32>()
-                    / line.runs.len() as f32;
+                *sum += r.bbox.y_center();
+                line.y = *sum / line.runs.len() as f32;
                 line.multi = line.runs.len() >= 2;
                 continue;
             }
         }
+        // Started the way Iterator::sum starts, so the result matches the old sum.
+        y_sums.push(std::iter::once(r.bbox.y_center()).sum::<f32>());
         lines.push(TextLine {
             y: r.bbox.y_center(),
             runs: vec![(*r).clone()],

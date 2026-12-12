@@ -28,110 +28,142 @@ pub enum Token {
 }
 
 /// Tokenize a PDF content stream into operands and operators.
+///
+/// Collects [`Lexer`]; the interpreter uses the lexer directly, so a large stream never
+/// exists as a token vector (SEC-14).
 pub fn tokenize(data: &[u8]) -> Vec<Token> {
-    let mut tokens = Vec::new();
-    let mut i = 0;
-    while i < data.len() {
-        let b = data[i];
-        if b.is_ascii_whitespace() {
-            i += 1;
-            continue;
-        }
-        // comments
-        if b == b'%' {
-            while i < data.len() && data[i] != b'\n' && data[i] != b'\r' {
-                i += 1;
-            }
-            continue;
-        }
-        match b {
-            b'[' => {
-                tokens.push(Token::ArrayStart);
-                i += 1;
-            }
-            b']' => {
-                tokens.push(Token::ArrayEnd);
-                i += 1;
-            }
-            b'<' if i + 1 < data.len() && data[i + 1] == b'<' => {
-                tokens.push(Token::DictStart);
-                i += 2;
-            }
-            b'>' if i + 1 < data.len() && data[i + 1] == b'>' => {
-                tokens.push(Token::DictEnd);
-                i += 2;
-            }
-            b'<' => {
-                i += 1;
-                let mut hex = Vec::new();
-                while i < data.len() && data[i] != b'>' {
-                    if data[i].is_ascii_hexdigit() {
-                        hex.push(data[i]);
-                    }
-                    i += 1;
-                }
-                if i < data.len() {
-                    i += 1;
-                }
-                tokens.push(Token::HexString(decode_hex(&hex)));
-            }
-            b'(' => {
-                let (s, ni) = parse_literal_string(data, i);
-                tokens.push(Token::LiteralString(s));
-                i = ni;
-            }
-            b'/' => {
-                i += 1;
-                let start = i;
-                while i < data.len() && is_name_char(data[i]) {
-                    i += 1;
-                }
-                let name = String::from_utf8_lossy(&data[start..i]).into_owned();
-                tokens.push(Token::Name(name));
-            }
-            b'+' | b'-' | b'.' | b'0'..=b'9' => {
-                let start = i;
-                if data[i] == b'+' || data[i] == b'-' {
-                    i += 1;
-                }
-                while i < data.len() && (data[i].is_ascii_digit() || data[i] == b'.') {
-                    i += 1;
-                }
-                // scientific
-                if i < data.len() && (data[i] == b'e' || data[i] == b'E') {
-                    i += 1;
-                    if i < data.len() && (data[i] == b'+' || data[i] == b'-') {
-                        i += 1;
-                    }
-                    while i < data.len() && data[i].is_ascii_digit() {
-                        i += 1;
-                    }
-                }
-                let s = String::from_utf8_lossy(&data[start..i]);
-                if let Ok(n) = s.parse::<f32>() {
-                    tokens.push(Token::Number(n));
-                }
-            }
-            _ => {
-                let start = i;
-                while i < data.len() && !data[i].is_ascii_whitespace() && !is_delim(data[i]) {
-                    i += 1;
-                }
-                if start == i {
-                    i += 1;
-                    continue;
-                }
-                let op = String::from_utf8_lossy(&data[start..i]).into_owned();
-                match op.as_str() {
-                    "true" => tokens.push(Token::Boolean(true)),
-                    "false" => tokens.push(Token::Boolean(false)),
-                    "null" => tokens.push(Token::Null),
-                    _ => tokens.push(Token::Operator(op)),
-                }
-            }
-        }
+    Lexer::new(data).collect()
+}
+
+/// Content-stream tokens, one at a time.
+///
+/// SEC-14: `tokenize` used to build every token up front, so 100 MB of `[` became
+/// 100 million tokens (several GB) before the interpreter's operator budget could stop
+/// anything. The interpreter now pulls tokens as it goes.
+pub struct Lexer<'a> {
+    data: &'a [u8],
+    i: usize,
+}
+
+impl<'a> Lexer<'a> {
+    /// Lex `data` from the start.
+    pub fn new(data: &'a [u8]) -> Self {
+        Self { data, i: 0 }
     }
-    tokens
+}
+
+impl Iterator for Lexer<'_> {
+    type Item = Token;
+
+    fn next(&mut self) -> Option<Token> {
+        let data = self.data;
+        let mut i = self.i;
+        let token = loop {
+            if i >= data.len() {
+                break None;
+            }
+            let b = data[i];
+            if b.is_ascii_whitespace() {
+                i += 1;
+                continue;
+            }
+            // comments
+            if b == b'%' {
+                while i < data.len() && data[i] != b'\n' && data[i] != b'\r' {
+                    i += 1;
+                }
+                continue;
+            }
+            match b {
+                b'[' => {
+                    i += 1;
+                    break Some(Token::ArrayStart);
+                }
+                b']' => {
+                    i += 1;
+                    break Some(Token::ArrayEnd);
+                }
+                b'<' if i + 1 < data.len() && data[i + 1] == b'<' => {
+                    i += 2;
+                    break Some(Token::DictStart);
+                }
+                b'>' if i + 1 < data.len() && data[i + 1] == b'>' => {
+                    i += 2;
+                    break Some(Token::DictEnd);
+                }
+                b'<' => {
+                    i += 1;
+                    let mut hex = Vec::new();
+                    while i < data.len() && data[i] != b'>' {
+                        if data[i].is_ascii_hexdigit() {
+                            hex.push(data[i]);
+                        }
+                        i += 1;
+                    }
+                    if i < data.len() {
+                        i += 1;
+                    }
+                    break Some(Token::HexString(decode_hex(&hex)));
+                }
+                b'(' => {
+                    let (s, ni) = parse_literal_string(data, i);
+                    i = ni;
+                    break Some(Token::LiteralString(s));
+                }
+                b'/' => {
+                    i += 1;
+                    let start = i;
+                    while i < data.len() && is_name_char(data[i]) {
+                        i += 1;
+                    }
+                    let name = String::from_utf8_lossy(&data[start..i]).into_owned();
+                    break Some(Token::Name(name));
+                }
+                b'+' | b'-' | b'.' | b'0'..=b'9' => {
+                    let start = i;
+                    if data[i] == b'+' || data[i] == b'-' {
+                        i += 1;
+                    }
+                    while i < data.len() && (data[i].is_ascii_digit() || data[i] == b'.') {
+                        i += 1;
+                    }
+                    // scientific
+                    if i < data.len() && (data[i] == b'e' || data[i] == b'E') {
+                        i += 1;
+                        if i < data.len() && (data[i] == b'+' || data[i] == b'-') {
+                            i += 1;
+                        }
+                        while i < data.len() && data[i].is_ascii_digit() {
+                            i += 1;
+                        }
+                    }
+                    let s = String::from_utf8_lossy(&data[start..i]);
+                    if let Ok(n) = s.parse::<f32>() {
+                        break Some(Token::Number(n));
+                    }
+                }
+                _ => {
+                    let start = i;
+                    while i < data.len() && !data[i].is_ascii_whitespace() && !is_delim(data[i]) {
+                        i += 1;
+                    }
+                    if start == i {
+                        i += 1;
+                        continue;
+                    }
+                    let op = String::from_utf8_lossy(&data[start..i]).into_owned();
+                    break Some(match op.as_str() {
+                        "true" => Token::Boolean(true),
+                        "false" => Token::Boolean(false),
+                        "null" => Token::Null,
+                        _ => Token::Operator(op),
+                    });
+                }
+            }
+        };
+        self.i = i;
+        token
+    }
 }
 
 fn is_delim(b: u8) -> bool {

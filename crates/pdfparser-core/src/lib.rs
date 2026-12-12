@@ -11,13 +11,14 @@ mod page_tree;
 
 pub use error::{Error, Result};
 pub use filters::decode_stream_data;
-pub use limits::{hard_max, LimitKind, ResourceGovernor, ResourceLimits};
+pub use limits::{hard_max, CachedStream, LimitKind, ResourceGovernor, ResourceLimits};
 pub use objects::{extract_objects, DocumentObjects, FormField, ImageObject, LinkAnnotation};
 pub use page_tree::{PageInfo, PageResources, PageTree};
 
 use lopdf::{Document as LopdfDocument, Object, ObjectId as LopdfId};
 use pdfparser_ir::Rect;
 use std::path::Path;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::Mutex;
 
 /// Opened PDF document (encoded access + page tree).
@@ -31,6 +32,8 @@ pub struct PdfDocument {
     pub encrypted: bool,
     /// PDF version.
     pub version: String,
+    /// Full-page renders started for this document (SEC-15).
+    pages_rendered: AtomicU32,
 }
 
 impl PdfDocument {
@@ -73,7 +76,29 @@ impl PdfDocument {
             pages,
             encrypted: false,
             version,
+            pages_rendered: AtomicU32::new(0),
         })
+    }
+
+    /// Reserve one full-page render, or `false` once `max` renders have been started for
+    /// this document (SEC-15). Counted across every call on the document, so separate
+    /// per-page calls can't each start fresh.
+    pub fn reserve_page_render(&self, max: u32) -> bool {
+        let mut used = self.pages_rendered.load(Ordering::SeqCst);
+        loop {
+            if used >= max {
+                return false;
+            }
+            match self.pages_rendered.compare_exchange(
+                used,
+                used + 1,
+                Ordering::SeqCst,
+                Ordering::SeqCst,
+            ) {
+                Ok(_) => return true,
+                Err(actual) => used = actual,
+            }
+        }
     }
 
     /// Page count.
@@ -249,7 +274,7 @@ fn collect_contents(
         }
         Ok(Object::Stream(stream)) => {
             let bytes = filters::decode_stream_data(&stream.dict, &stream.content, gov)?;
-            out.extend_from_slice(&bytes);
+            append_stream_bytes(out, bytes);
         }
         _ => {}
     }
@@ -287,8 +312,7 @@ fn append_content_inner(
     match obj {
         Object::Stream(stream) => {
             let bytes = filters::decode_stream_data(&stream.dict, &stream.content, gov)?;
-            out.extend_from_slice(&bytes);
-            out.push(b'\n');
+            append_stream_bytes(out, bytes);
         }
         Object::Reference(id) => {
             if path.contains(&id) {
@@ -322,6 +346,22 @@ fn append_content_inner(
         }
     }
     Ok(())
+}
+
+/// Append one decoded content stream, with a newline between streams so a token
+/// can't run from one stream into the next.
+///
+/// SEC-14: the first stream is moved in rather than copied, and the separator goes
+/// before later streams rather than after each one. Pushing it after a moved, exactly
+/// sized buffer reallocated and copied the whole page: 100 MB of content held 300 MB.
+fn append_stream_bytes(out: &mut Vec<u8>, bytes: Vec<u8>) {
+    if out.is_empty() {
+        *out = bytes;
+    } else {
+        out.reserve(bytes.len() + 1);
+        out.push(b'\n');
+        out.extend_from_slice(&bytes);
+    }
 }
 
 fn object_kind(obj: &Object) -> &'static str {
@@ -366,4 +406,50 @@ pub fn rect_from_object(obj: &Object) -> Option<Rect> {
         x1: nums[0].max(nums[2]),
         y1: nums[1].max(nums[3]),
     })
+}
+
+#[cfg(test)]
+mod render_budget_tests {
+    use super::*;
+
+    fn one_page_pdf() -> Vec<u8> {
+        let objs = [
+            "<< /Type /Catalog /Pages 2 0 R >>",
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>",
+        ];
+        let mut out = b"%PDF-1.4\n".to_vec();
+        let mut offsets = Vec::new();
+        for (i, body) in objs.iter().enumerate() {
+            offsets.push(out.len());
+            out.extend_from_slice(format!("{} 0 obj\n{body}\nendobj\n", i + 1).as_bytes());
+        }
+        let xref = out.len();
+        out.extend_from_slice(b"xref\n0 4\n0000000000 65535 f \n");
+        for off in offsets {
+            out.extend_from_slice(format!("{off:010} 00000 n \n").as_bytes());
+        }
+        out.extend_from_slice(
+            format!("trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n").as_bytes(),
+        );
+        out
+    }
+
+    #[test]
+    fn page_renders_stop_at_the_document_cap() {
+        // SEC-15: max_pages_rendered was never applied.
+        let doc = PdfDocument::from_bytes(&one_page_pdf(), ResourceLimits::default()).unwrap();
+        let granted = (0..10).filter(|_| doc.reserve_page_render(3)).count();
+        assert_eq!(granted, 3);
+        assert!(!doc.reserve_page_render(3));
+        // Shared across threads, still exactly the cap.
+        let doc = PdfDocument::from_bytes(&one_page_pdf(), ResourceLimits::default()).unwrap();
+        let granted: usize = std::thread::scope(|s| {
+            let hs: Vec<_> = (0..8)
+                .map(|_| s.spawn(|| (0..20).filter(|_| doc.reserve_page_render(50)).count()))
+                .collect();
+            hs.into_iter().map(|h| h.join().unwrap()).sum()
+        });
+        assert_eq!(granted, 50);
+    }
 }
