@@ -361,7 +361,7 @@
    "sha256": "bbb0d2595da6699f4dd739de224e604702379da26a1301fb28b65099c157a06a",
    "group": "default",
    "bytes": 729,
-   "baseline": "panic"
+   "baseline": "ok"
   },
   {
    "name": "tw_cid.pdf",
