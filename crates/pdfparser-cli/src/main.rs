@@ -114,6 +114,40 @@ impl CliTablePreset {
     }
 }
 
+/// `print!` to stdout, but a closed pipe (`pdfparser extract ... | head`) ends the
+/// program quietly, as Unix tools do, instead of panicking (SEC-25).
+macro_rules! out {
+    ($($t:tt)*) => { write_stdout(format_args!($($t)*), false) };
+}
+
+/// `println!` to stdout; see [`out!`].
+macro_rules! outln {
+    () => { write_stdout(format_args!(""), true) };
+    ($($t:tt)*) => { write_stdout(format_args!($($t)*), true) };
+}
+
+fn write_stdout(args: std::fmt::Arguments<'_>, newline: bool) {
+    use std::io::Write;
+    let mut stdout = std::io::stdout().lock();
+    let r = stdout
+        .write_fmt(args)
+        .and_then(|()| {
+            if newline {
+                stdout.write_all(b"\n")
+            } else {
+                Ok(())
+            }
+        })
+        .and_then(|()| stdout.flush());
+    if let Err(e) = r {
+        if e.kind() == std::io::ErrorKind::BrokenPipe {
+            std::process::exit(0);
+        }
+        eprintln!("error: writing output: {e}");
+        std::process::exit(1);
+    }
+}
+
 fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.cmd {
@@ -353,9 +387,9 @@ fn run_extract(a: ExtractArgs) -> Result<(), String> {
                     out.push_str(&render_table_tsv(tab));
                 }
             }
-            print!("{out}");
+            out!("{out}");
             if !out.ends_with('\n') {
-                println!();
+                outln!();
             }
         }
         OutFormat::Json => {
@@ -416,7 +450,7 @@ fn run_extract(a: ExtractArgs) -> Result<(), String> {
                 v["page_table_count"] =
                     serde_json::json!(page_frags.iter().map(|p| p.len()).sum::<usize>());
             }
-            println!(
+            outln!(
                 "{}",
                 serde_json::to_string_pretty(&v).map_err(|e| e.to_string())?
             );
@@ -438,7 +472,7 @@ fn emit_export_ir_json(
         })
         .map_err(|e| e.to_string())?;
     let extracted = filter_extracted_pages(extracted, range);
-    println!("{}", to_json_pretty(&extracted).map_err(|e| e.to_string())?);
+    outln!("{}", to_json_pretty(&extracted).map_err(|e| e.to_string())?);
     Ok(())
 }
 
@@ -473,14 +507,14 @@ fn render_table_tsv(tab: &pdfparser::Table) -> String {
 
 fn run_info(path: PathBuf) -> Result<(), String> {
     let doc = Document::open(&path).map_err(|e| e.to_string())?;
-    println!("pages: {}", doc.page_count());
-    println!("version: {}", doc.version());
+    outln!("pages: {}", doc.page_count());
+    outln!("version: {}", doc.version());
     if let Some(t) = doc.info("Title") {
-        println!("title: {t}");
+        outln!("title: {t}");
     }
     for i in 0..doc.page_count().min(5) {
         let p = doc.page(i).map_err(|e| e.to_string())?;
-        println!("page[{i}].rotate = {}", p.rotate());
+        outln!("page[{i}].rotate = {}", p.rotate());
     }
     Ok(())
 }
