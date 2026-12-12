@@ -1,0 +1,51 @@
+[package]
+name = "pdfparser-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+lopdf = { version = "0.34", default-features = false, features = ["chrono_time", "nom_parser"] }
+pdfparser = { path = "../crates/pdfparser" }
+pdfparser-content = { path = "../crates/pdfparser-content" }
+pdfparser-core = { path = "../crates/pdfparser-core" }
+pdfparser-fonts = { path = "../crates/pdfparser-fonts" }
+
+# Its own workspace: normal builds, CI's MSRV check and `cargo test` never see it.
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "lexer"
+path = "fuzz_targets/lexer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cmap"
+path = "fuzz_targets/cmap.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "filters"
+path = "fuzz_targets/filters.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "extract"
+path = "fuzz_targets/extract.rs"
+test = false
+doc = false
+bench = false

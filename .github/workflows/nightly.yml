@@ -45,3 +45,31 @@ jobs:
           name: nightly-${{ github.run_id }}
           path: target/validate
           retention-days: 30
+
+  # SEC-22: each fuzz target, time-boxed. A finding fails the job and is kept as an
+  # artifact; turn it into a corpus file or test, fix it, and add it to fuzz/seeds.
+  fuzz:
+    name: Fuzz (10 min per target)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [lexer, cmap, filters, extract]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: fuzz
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+      - name: Fuzz ${{ matrix.target }}
+        run: fuzz/run.sh ${{ matrix.target }} 600
+      - name: Keep findings
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-${{ matrix.target }}-${{ github.run_id }}
+          path: fuzz/artifacts
+

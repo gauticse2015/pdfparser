@@ -1,0 +1,4 @@
+BT /F1 12 Tf 72 700 Td (Hello) Tj [(W) -120 (orld)] TJ T* (x) ' 1 2 (y) " ET
+q 1 0 0 1 10 10 cm 0 0 100 50 re S 0 0 m 100 0 l S Q
+/Fm1 Do BI /W 2 /H 2 ID xxxx EI
+<< /K true >> BDC EMC 1e3 -.5 +2 <414243> Tj
