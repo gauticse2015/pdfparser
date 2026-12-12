@@ -97,17 +97,41 @@ fn collect_images(doc: &Document, pages: &PageTree) -> Vec<ImageObject> {
         match &page.resources {
             PageResources::Reference(res_id) => {
                 if let Ok(res) = doc.get_dictionary(*res_id) {
-                    collect_xobject_images(doc, res, page_idx, &mut images, &mut seen, None);
+                    collect_xobject_images(
+                        doc,
+                        res,
+                        page_idx,
+                        &mut images,
+                        &mut seen,
+                        None,
+                        &mut FormWalk::default(),
+                    );
                 }
             }
             PageResources::Inline(res) => {
-                collect_xobject_images(doc, res, page_idx, &mut images, &mut seen, None);
+                collect_xobject_images(
+                    doc,
+                    res,
+                    page_idx,
+                    &mut images,
+                    &mut seen,
+                    None,
+                    &mut FormWalk::default(),
+                );
             }
             PageResources::None => {}
         }
         // lopdf helper
         if let Ok((Some(res), _fonts)) = doc.get_page_resources(page.id) {
-            collect_xobject_images(doc, res, page_idx, &mut images, &mut seen, None);
+            collect_xobject_images(
+                doc,
+                res,
+                page_idx,
+                &mut images,
+                &mut seen,
+                None,
+                &mut FormWalk::default(),
+            );
         }
     }
     images
@@ -122,14 +146,58 @@ fn walk_resources_for_images(
 ) {
     match page_dict.get(b"Resources") {
         Ok(Object::Dictionary(res)) => {
-            collect_xobject_images(doc, res, page_idx, images, seen, None);
+            collect_xobject_images(
+                doc,
+                res,
+                page_idx,
+                images,
+                seen,
+                None,
+                &mut FormWalk::default(),
+            );
         }
         Ok(Object::Reference(id)) => {
             if let Ok(res) = doc.get_dictionary(*id) {
-                collect_xobject_images(doc, res, page_idx, images, seen, None);
+                collect_xobject_images(
+                    doc,
+                    res,
+                    page_idx,
+                    images,
+                    seen,
+                    None,
+                    &mut FormWalk::default(),
+                );
             }
         }
         _ => {}
+    }
+}
+
+/// Form XObjects being expanded (outermost first) and how many have been expanded in
+/// total. A form already on the path is a cycle (SEC-3); the total stops a small DAG of
+/// forms that each use the next twice from expanding exponentially.
+#[derive(Default)]
+pub(crate) struct FormWalk {
+    path: Vec<ObjectId>,
+    expanded: usize,
+}
+
+/// More Form XObject expansions than any real page needs.
+const MAX_FORM_EXPANSIONS: usize = 4096;
+
+impl FormWalk {
+    /// Enter `id`, or `None` if that would loop or exceed the budget.
+    fn enter(&mut self, id: ObjectId) -> Option<()> {
+        if self.path.contains(&id) || self.expanded >= MAX_FORM_EXPANSIONS {
+            return None;
+        }
+        self.expanded += 1;
+        self.path.push(id);
+        Some(())
+    }
+
+    fn leave(&mut self) {
+        self.path.pop();
     }
 }
 
@@ -140,6 +208,7 @@ fn collect_xobject_images(
     images: &mut Vec<ImageObject>,
     seen: &mut HashSet<(u32, u16, u32)>,
     name_hint: Option<&str>,
+    walk: &mut FormWalk,
 ) {
     let xobj = match res.get(b"XObject") {
         Ok(Object::Dictionary(d)) => d,
@@ -162,15 +231,32 @@ fn collect_xobject_images(
             .unwrap_or("");
         if subtype != "Image" {
             // Form XObject may embed further images
-            if subtype == "Form" {
+            if subtype == "Form" && walk.enter(obj_id).is_some() {
                 // Form resources
                 if let Ok(Object::Dictionary(inner_res)) = dict.get(b"Resources") {
-                    collect_xobject_images(doc, inner_res, page_idx, images, seen, Some(&name));
+                    collect_xobject_images(
+                        doc,
+                        inner_res,
+                        page_idx,
+                        images,
+                        seen,
+                        Some(&name),
+                        walk,
+                    );
                 } else if let Ok(Object::Reference(rid)) = dict.get(b"Resources") {
                     if let Ok(inner_res) = doc.get_dictionary(*rid) {
-                        collect_xobject_images(doc, inner_res, page_idx, images, seen, Some(&name));
+                        collect_xobject_images(
+                            doc,
+                            inner_res,
+                            page_idx,
+                            images,
+                            seen,
+                            Some(&name),
+                            walk,
+                        );
                     }
                 }
+                walk.leave();
             }
             continue;
         }

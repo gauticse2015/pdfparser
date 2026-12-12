@@ -144,14 +144,14 @@
    "sha256": "3d45f3500a7140d41d85cbfa747990f3bffeefe2ee1fc63f925e5f1e040eeb1f",
    "group": "default",
    "bytes": 990,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "form_res_cycle_textonly.pdf",
    "sha256": "1393dd6bee97d953e2184a559c2a2495950877c9086da9a1b61be522741aed11",
    "group": "default",
    "bytes": 1008,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "forms_33plus.pdf",
@@ -298,7 +298,7 @@
    "sha256": "1393dd6bee97d953e2184a559c2a2495950877c9086da9a1b61be522741aed11",
    "group": "default",
    "bytes": 1008,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "raster_overflow.pdf",
