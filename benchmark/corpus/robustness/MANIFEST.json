@@ -130,7 +130,7 @@
    "sha256": "6bc7b2dd3c4e7e3c925ac7d6ea90785b8793c5b66a43151fc6f2fb3299450402",
    "group": "default",
    "bytes": 354651,
-   "baseline": "hang"
+   "baseline": "ok"
   },
   {
    "name": "font_inline.pdf",
