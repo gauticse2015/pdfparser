@@ -371,8 +371,17 @@ fn collect_form_fields(doc: &Document) -> Vec<FormField> {
     };
     let mut out = Vec::new();
     let mut seen = HashSet::new();
-    walk_fields(doc, fields_obj, "", &mut out, &mut seen, 0);
+    let mut walk = FieldWalk::default();
+    walk_fields(doc, fields_obj, "", &mut out, &mut seen, 0, &mut walk);
     out
+}
+
+/// Field objects already walked. In a valid form each field has one parent, so a field
+/// reached twice means a cycle or a DAG; following it again adds no new names, and a DAG
+/// that lists each kid twice would otherwise double the work at every level (SEC-5).
+#[derive(Default)]
+struct FieldWalk {
+    visited: HashSet<ObjectId>,
 }
 
 fn walk_fields(
@@ -382,6 +391,7 @@ fn walk_fields(
     out: &mut Vec<FormField>,
     seen: &mut HashSet<String>,
     depth: u32,
+    walk: &mut FieldWalk,
 ) {
     if depth > 32 {
         return;
@@ -389,24 +399,27 @@ fn walk_fields(
     let arr = match fields_obj {
         Object::Array(a) => a,
         Object::Reference(id) => {
+            if !walk.visited.insert(*id) {
+                return;
+            }
             if let Ok(Object::Array(a)) = doc.get_object(*id) {
                 // can't return ref easily — recurse differently
                 for item in a {
-                    walk_field_item(doc, item, parent_name, out, seen, depth);
+                    walk_field_item(doc, item, parent_name, out, seen, depth, walk);
                 }
             } else if let Ok(d) = doc.get_dictionary(*id) {
-                walk_field_dict(doc, d, parent_name, out, seen, depth);
+                walk_field_dict(doc, d, parent_name, out, seen, depth, walk);
             }
             return;
         }
         Object::Dictionary(d) => {
-            walk_field_dict(doc, d, parent_name, out, seen, depth);
+            walk_field_dict(doc, d, parent_name, out, seen, depth, walk);
             return;
         }
         _ => return,
     };
     for item in arr {
-        walk_field_item(doc, item, parent_name, out, seen, depth);
+        walk_field_item(doc, item, parent_name, out, seen, depth, walk);
     }
 }
 
@@ -417,14 +430,18 @@ fn walk_field_item(
     out: &mut Vec<FormField>,
     seen: &mut HashSet<String>,
     depth: u32,
+    walk: &mut FieldWalk,
 ) {
     match item {
         Object::Reference(id) => {
+            if !walk.visited.insert(*id) {
+                return;
+            }
             if let Ok(d) = doc.get_dictionary(*id) {
-                walk_field_dict(doc, d, parent_name, out, seen, depth);
+                walk_field_dict(doc, d, parent_name, out, seen, depth, walk);
             }
         }
-        Object::Dictionary(d) => walk_field_dict(doc, d, parent_name, out, seen, depth),
+        Object::Dictionary(d) => walk_field_dict(doc, d, parent_name, out, seen, depth, walk),
         _ => {}
     }
 }
@@ -436,6 +453,7 @@ fn walk_field_dict(
     out: &mut Vec<FormField>,
     seen: &mut HashSet<String>,
     depth: u32,
+    walk: &mut FieldWalk,
 ) {
     let partial = d
         .get(b"T")
@@ -457,7 +475,7 @@ fn walk_field_dict(
         } else {
             name.as_str()
         };
-        walk_fields(doc, kids, parent, out, seen, depth + 1);
+        walk_fields(doc, kids, parent, out, seen, depth + 1, walk);
         // Some terminals also have Kids (widget annots) — still emit if /FT or /V present
     }
 
@@ -487,15 +505,24 @@ fn collect_outline_titles(doc: &Document) -> Vec<String> {
         Ok(o) => o,
         Err(_) => return titles,
     };
-    walk_outline_titles(doc, first, &mut titles, 0);
+    walk_outline_titles(doc, first, &mut titles, 0, &mut HashSet::new());
     titles
 }
 
-fn walk_outline_titles(doc: &Document, node: &Object, titles: &mut Vec<String>, depth: u32) {
+/// `visited` holds every outline item reached by reference. Each item has one place in
+/// a valid outline, so one reached twice is a loop, such as a `/Next` that points back
+/// to an earlier sibling (SEC-5); the walk stops there.
+fn walk_outline_titles(
+    doc: &Document,
+    node: &Object,
+    titles: &mut Vec<String>,
+    depth: u32,
+    visited: &mut HashSet<ObjectId>,
+) {
     if depth > crate::limits::hard_max::MAX_NESTING_DEPTH {
         return;
     }
-    let mut current = match resolve_dict_ref(doc, node) {
+    let mut current = match outline_item(doc, node, visited) {
         Some(d) => d,
         None => return,
     };
@@ -508,16 +535,30 @@ fn walk_outline_titles(doc: &Document, node: &Object, titles: &mut Vec<String>, 
             }
         }
         if let Ok(first) = current.get(b"First") {
-            walk_outline_titles(doc, first, titles, depth + 1);
+            walk_outline_titles(doc, first, titles, depth + 1, visited);
         }
         match current.get(b"Next") {
-            Ok(next) => match resolve_dict_ref(doc, next) {
+            Ok(next) => match outline_item(doc, next, visited) {
                 Some(d) => current = d,
                 None => break,
             },
             Err(_) => break,
         }
     }
+}
+
+/// The outline item `obj` refers to, unless it was reached before.
+fn outline_item<'a>(
+    doc: &'a Document,
+    obj: &'a Object,
+    visited: &mut HashSet<ObjectId>,
+) -> Option<&'a Dictionary> {
+    if let Object::Reference(id) = obj {
+        if !visited.insert(*id) {
+            return None;
+        }
+    }
+    resolve_dict_ref(doc, obj)
 }
 
 fn resolve_dict_ref<'a>(doc: &'a Document, obj: &'a Object) -> Option<&'a Dictionary> {

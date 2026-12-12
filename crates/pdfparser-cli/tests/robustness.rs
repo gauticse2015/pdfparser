@@ -95,6 +95,16 @@ fn sec4_predictor_big_still_ok() {
     assert_ok("predictor_big.pdf");
 }
 
+#[test]
+fn sec5_outline_next_cycle() {
+    assert_ok("outline_cycle.pdf");
+}
+
+#[test]
+fn sec5_acroform_kids_dag() {
+    assert_ok("acro_dag.pdf");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]
