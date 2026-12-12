@@ -254,12 +254,33 @@ fn collect_contents(
 }
 
 /// Decode a Contents entry (stream, ref→stream, ref→array of streams, or array).
+/// Deepest nesting of arrays and references followed inside one `/Contents` entry.
+/// Real files use one or two levels; the limit only stops hostile ones (SEC-2).
+const MAX_CONTENTS_DEPTH: usize = 32;
+
 fn append_content_object(
     doc: &LopdfDocument,
     obj: Object,
     out: &mut Vec<u8>,
     gov: &ResourceGovernor,
 ) -> Result<()> {
+    append_content_inner(doc, obj, out, gov, &mut Vec::new(), 0)
+}
+
+/// `path` holds the references being expanded, outermost first. A reference already on
+/// the path is a cycle and adds nothing new, so it is skipped; the same stream listed
+/// twice side by side is not a cycle and is still drawn twice.
+fn append_content_inner(
+    doc: &LopdfDocument,
+    obj: Object,
+    out: &mut Vec<u8>,
+    gov: &ResourceGovernor,
+    path: &mut Vec<LopdfId>,
+    depth: usize,
+) -> Result<()> {
+    if depth > MAX_CONTENTS_DEPTH {
+        return Err(Error::Syntax("/Contents nested too deeply".into()));
+    }
     match obj {
         Object::Stream(stream) => {
             let bytes = filters::decode_stream_data(&stream.dict, &stream.content, gov)?;
@@ -267,23 +288,27 @@ fn append_content_object(
             out.push(b'\n');
         }
         Object::Reference(id) => {
+            if path.contains(&id) {
+                return Ok(());
+            }
             let resolved = doc
                 .get_object(id)
                 .map_err(|e| Error::Syntax(e.to_string()))?
                 .clone();
+            path.push(id);
             // Contents may be an indirect array of content streams.
-            match resolved {
-                Object::Array(arr) => {
-                    for item in arr {
-                        append_content_object(doc, item, out, gov)?;
-                    }
-                }
-                other => append_content_object(doc, other, out, gov)?,
-            }
+            let r = match resolved {
+                Object::Array(arr) => arr.into_iter().try_for_each(|item| {
+                    append_content_inner(doc, item, out, gov, path, depth + 1)
+                }),
+                other => append_content_inner(doc, other, out, gov, path, depth + 1),
+            };
+            path.pop();
+            r?;
         }
         Object::Array(arr) => {
             for item in arr {
-                append_content_object(doc, item, out, gov)?;
+                append_content_inner(doc, item, out, gov, path, depth + 1)?;
             }
         }
         other => {

@@ -81,7 +81,7 @@
    "sha256": "ac816468331305e4525d0de6a95bd5ab454a6b5828cc8d6ac358e5635e3646cc",
    "group": "default",
    "bytes": 627,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "diff.pdf",
