@@ -249,7 +249,7 @@ fn collect_contents(
         }
         Ok(Object::Stream(stream)) => {
             let bytes = filters::decode_stream_data(&stream.dict, &stream.content, gov)?;
-            out.extend_from_slice(&bytes);
+            append_stream_bytes(out, bytes);
         }
         _ => {}
     }
@@ -287,8 +287,7 @@ fn append_content_inner(
     match obj {
         Object::Stream(stream) => {
             let bytes = filters::decode_stream_data(&stream.dict, &stream.content, gov)?;
-            out.extend_from_slice(&bytes);
-            out.push(b'\n');
+            append_stream_bytes(out, bytes);
         }
         Object::Reference(id) => {
             if path.contains(&id) {
@@ -322,6 +321,22 @@ fn append_content_inner(
         }
     }
     Ok(())
+}
+
+/// Append one decoded content stream, with a newline between streams so a token
+/// can't run from one stream into the next.
+///
+/// SEC-14: the first stream is moved in rather than copied, and the separator goes
+/// before later streams rather than after each one. Pushing it after a moved, exactly
+/// sized buffer reallocated and copied the whole page: 100 MB of content held 300 MB.
+fn append_stream_bytes(out: &mut Vec<u8>, bytes: Vec<u8>) {
+    if out.is_empty() {
+        *out = bytes;
+    } else {
+        out.reserve(bytes.len() + 1);
+        out.push(b'\n');
+        out.extend_from_slice(&bytes);
+    }
 }
 
 fn object_kind(obj: &Object) -> &'static str {
