@@ -114,6 +114,13 @@ impl ResourceGovernor {
         }
     }
 
+    /// Expanded bytes still allowed for this document.
+    pub fn remaining_expanded(&self) -> u64 {
+        self.limits
+            .max_total_expanded_bytes
+            .saturating_sub(self.expanded.load(Ordering::SeqCst))
+    }
+
     /// Check single-stream expansion ratio.
     pub fn check_expand_ratio(&self, encoded: u64, decoded: u64) -> Result<(), crate::Error> {
         if encoded == 0 {

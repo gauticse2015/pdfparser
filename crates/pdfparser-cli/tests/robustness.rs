@@ -142,6 +142,12 @@ fn sec11_many_shows_with_a_large_font_finish() {
     assert_ok("font_clone_dos_50kTj_51kmap.pdf");
 }
 
+#[test]
+fn sec12_decompression_bomb_is_refused() {
+    // 700 MB of zeros; refused at the stream-ratio cap (peak RSS ~180 MB, was 717 MB).
+    assert_eq!(outcome("bomb700M.pdf"), "refused");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]
