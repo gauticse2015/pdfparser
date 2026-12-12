@@ -1,6 +1,6 @@
 //! Owned stream filter decode under governor.
 use crate::error::{Error, Result};
-use crate::limits::ResourceGovernor;
+use crate::limits::{LimitKind, ResourceGovernor};
 use flate2::read::ZlibDecoder;
 use lopdf::{Dictionary, Object};
 use std::io::Read;
@@ -16,7 +16,8 @@ pub fn decode_stream_data(
     let encoded_len = data.len() as u64;
 
     for filter in &filters {
-        data = apply_filter(filter, &data, dict)?;
+        let cap = OutputCap::for_step(gov, encoded_len);
+        data = apply_filter(filter, &data, dict, &cap)?;
         gov.check_expand_ratio(encoded_len, data.len() as u64)?;
         gov.charge_expanded(data.len() as u64)?;
     }
@@ -37,6 +38,55 @@ fn filter_list(dict: &Dictionary) -> Vec<String> {
             })
             .collect(),
         _ => Vec::new(),
+    }
+}
+
+/// Most bytes one filter step may produce (SEC-12).
+///
+/// Decoders stop as soon as they pass it, instead of inflating everything and checking
+/// afterwards, so a bomb never allocates more than the budget. The cap is the smaller of
+/// what the per-stream ratio check allows and what remains of the document's total, and
+/// its `kind` is the error that check would have raised, so outcomes don't change.
+pub(crate) struct OutputCap {
+    bytes: u64,
+    kind: LimitKind,
+}
+
+impl OutputCap {
+    fn for_step(gov: &ResourceGovernor, encoded_len: u64) -> Self {
+        // check_expand_ratio fails once decoded / encoded > ratio (integer division),
+        // that is from encoded * (ratio + 1) bytes on.
+        let ratio_max = if encoded_len == 0 {
+            u64::MAX
+        } else {
+            encoded_len
+                .saturating_mul(gov.limits.max_expand_ratio.saturating_add(1))
+                .saturating_sub(1)
+        };
+        let remaining = gov.remaining_expanded();
+        if ratio_max <= remaining {
+            Self {
+                bytes: ratio_max,
+                kind: LimitKind::StreamExpansion,
+            }
+        } else {
+            Self {
+                bytes: remaining,
+                kind: LimitKind::ExpandedBytes,
+            }
+        }
+    }
+
+    fn check(&self, len: usize) -> Result<()> {
+        if len as u64 > self.bytes {
+            return Err(Error::LimitExceeded { kind: self.kind });
+        }
+        Ok(())
+    }
+
+    /// Read limit that proves the cap was passed: one byte over.
+    fn read_limit(&self) -> u64 {
+        self.bytes.saturating_add(1)
     }
 }
 
@@ -66,13 +116,14 @@ impl StreamFilter {
     }
 }
 
-fn apply_filter(name: &str, data: &[u8], dict: &Dictionary) -> Result<Vec<u8>> {
+fn apply_filter(name: &str, data: &[u8], dict: &Dictionary, cap: &OutputCap) -> Result<Vec<u8>> {
     match StreamFilter::parse(name) {
-        Some(StreamFilter::Flate) => decode_flate(data, dict),
+        Some(StreamFilter::Flate) => decode_flate(data, dict, cap),
+        // At most 4 bytes out per byte in: the cap is checked after.
         Some(StreamFilter::AsciiHex) => decode_ascii_hex(data),
         Some(StreamFilter::Ascii85) => decode_ascii85(data),
-        Some(StreamFilter::RunLength) => decode_run_length(data),
-        Some(StreamFilter::Lzw) => decode_lzw(data),
+        Some(StreamFilter::RunLength) => decode_run_length(data, cap),
+        Some(StreamFilter::Lzw) => decode_lzw(data, cap),
         Some(StreamFilter::Dct) => Ok(data.to_vec()),
         None => Err(Error::Unsupported(format!(
             "filter {}",
@@ -81,19 +132,22 @@ fn apply_filter(name: &str, data: &[u8], dict: &Dictionary) -> Result<Vec<u8>> {
     }
 }
 
-fn decode_flate(data: &[u8], dict: &Dictionary) -> Result<Vec<u8>> {
-    // Try zlib, then raw deflate
+fn decode_flate(data: &[u8], dict: &Dictionary, cap: &OutputCap) -> Result<Vec<u8>> {
+    // Try zlib, then raw deflate. Read at most one byte past the cap.
     let mut out = Vec::new();
-    let mut z = ZlibDecoder::new(data);
-    match z.read_to_end(&mut out) {
+    let z = ZlibDecoder::new(data);
+    match z.take(cap.read_limit()).read_to_end(&mut out) {
         Ok(_) => {}
         Err(_) => {
             out.clear();
-            let mut z = flate2::read::DeflateDecoder::new(data);
-            z.read_to_end(&mut out)
+            let z = flate2::read::DeflateDecoder::new(data);
+            z.take(cap.read_limit())
+                .read_to_end(&mut out)
                 .map_err(|e| Error::Syntax(format!("flate: {e}")))?;
         }
     }
+    // Before the predictor, which shrinks the data and could hide a cut.
+    cap.check(out.len())?;
     // Predictor
     if let Ok(Object::Dictionary(parms)) = dict.get(b"DecodeParms") {
         if let Ok(Object::Integer(p)) = parms.get(b"Predictor") {
@@ -308,7 +362,7 @@ fn decode_ascii85(data: &[u8]) -> Result<Vec<u8>> {
     Ok(out)
 }
 
-fn decode_run_length(data: &[u8]) -> Result<Vec<u8>> {
+fn decode_run_length(data: &[u8], cap: &OutputCap) -> Result<Vec<u8>> {
     let mut out = Vec::new();
     let mut i = 0;
     while i < data.len() {
@@ -321,6 +375,7 @@ fn decode_run_length(data: &[u8]) -> Result<Vec<u8>> {
             if i + n > data.len() {
                 break;
             }
+            cap.check(out.len() + n)?;
             out.extend_from_slice(&data[i..i + n]);
             i += n;
         } else {
@@ -330,18 +385,46 @@ fn decode_run_length(data: &[u8]) -> Result<Vec<u8>> {
             }
             let b = data[i];
             i += 1;
+            cap.check(out.len() + n)?;
             out.extend(std::iter::repeat(b).take(n));
         }
     }
     Ok(out)
 }
 
-fn decode_lzw(data: &[u8]) -> Result<Vec<u8>> {
-    // Minimal early-change=1 LZW via weezl
+fn decode_lzw(data: &[u8], cap: &OutputCap) -> Result<Vec<u8>> {
+    // Minimal early-change=1 LZW via weezl, into a writer that stops past the cap.
     let mut decoder = weezl::decode::Decoder::new(weezl::BitOrder::Msb, 8);
-    decoder
-        .decode(data)
-        .map_err(|e| Error::Syntax(format!("lzw: {e}")))
+    let mut out = CappedWriter {
+        buf: Vec::new(),
+        limit: cap.read_limit(),
+    };
+    let status = decoder.into_stream(&mut out).decode_all(data).status;
+    cap.check(out.buf.len())?;
+    status.map_err(|e| Error::Syntax(format!("lzw: {e}")))?;
+    Ok(out.buf)
+}
+
+/// Collects output until `limit` bytes, then refuses more.
+struct CappedWriter {
+    buf: Vec<u8>,
+    limit: u64,
+}
+
+impl std::io::Write for CappedWriter {
+    fn write(&mut self, data: &[u8]) -> std::io::Result<usize> {
+        let room = self.limit.saturating_sub(self.buf.len() as u64) as usize;
+        if room == 0 {
+            return Err(std::io::Error::other("output cap reached"));
+        }
+        let n = data.len().min(room);
+        self.buf.extend_from_slice(&data[..n]);
+        Ok(n)
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
 }
 
 #[cfg(test)]
@@ -385,5 +468,83 @@ mod predictor_tests {
     fn tiff_predictor_still_decodes() {
         let out = apply_tiff_predictor(&[1, 1, 1, 5, 1], &parms(2, 1, 8)).unwrap();
         assert_eq!(out, vec![1, 2, 1, 6, 1]);
+    }
+}
+
+#[cfg(test)]
+mod cap_tests {
+    use super::*;
+    use crate::limits::{LimitKind, ResourceLimits};
+    use flate2::write::ZlibEncoder;
+    use flate2::Compression;
+    use std::io::Write;
+
+    fn deflated_zeros(n: usize) -> Vec<u8> {
+        let mut z = ZlibEncoder::new(Vec::new(), Compression::best());
+        let chunk = vec![0u8; 1 << 20];
+        let mut left = n;
+        while left > 0 {
+            let k = left.min(chunk.len());
+            z.write_all(&chunk[..k]).unwrap();
+            left -= k;
+        }
+        z.finish().unwrap()
+    }
+
+    fn flate_dict() -> Dictionary {
+        let mut d = Dictionary::new();
+        d.set("Filter", Object::Name(b"FlateDecode".to_vec()));
+        d
+    }
+
+    fn kind(r: Result<Vec<u8>>) -> Option<LimitKind> {
+        match r {
+            Err(Error::LimitExceeded { kind }) => Some(kind),
+            _ => None,
+        }
+    }
+
+    #[test]
+    fn bomb_stops_at_the_total_budget() {
+        // 100 MiB of zeros in ~100 KB: the ratio allows it, the 1 MiB total doesn't.
+        let packed = deflated_zeros(100 << 20);
+        let gov = ResourceGovernor::new(ResourceLimits {
+            max_total_expanded_bytes: 1 << 20,
+            max_expand_ratio: 1000,
+            ..ResourceLimits::default()
+        });
+        let r = decode_stream_data(&flate_dict(), &packed, &gov);
+        assert_eq!(kind(r), Some(LimitKind::ExpandedBytes));
+    }
+
+    #[test]
+    fn bomb_stops_at_the_stream_ratio() {
+        let packed = deflated_zeros(100 << 20);
+        let gov = ResourceGovernor::new(ResourceLimits::default());
+        let r = decode_stream_data(&flate_dict(), &packed, &gov);
+        assert_eq!(kind(r), Some(LimitKind::StreamExpansion));
+    }
+
+    #[test]
+    fn decoders_never_hold_more_than_the_cap() {
+        let cap = OutputCap {
+            bytes: 4096,
+            kind: LimitKind::StreamExpansion,
+        };
+        let packed = deflated_zeros(64 << 20);
+        assert!(decode_flate(&packed, &Dictionary::new(), &cap).is_err());
+        // Run-length: 0x81 repeats the next byte 128 times.
+        let rl: Vec<u8> = std::iter::repeat([0x81u8, 7])
+            .take(1000)
+            .flatten()
+            .collect();
+        assert!(decode_run_length(&rl, &cap).is_err());
+        // Under the cap, output is unchanged.
+        let small = deflated_zeros(4096);
+        assert_eq!(
+            decode_flate(&small, &Dictionary::new(), &cap).unwrap(),
+            vec![0; 4096]
+        );
+        assert_eq!(decode_run_length(&rl[..64], &cap).unwrap().len(), 32 * 128);
     }
 }

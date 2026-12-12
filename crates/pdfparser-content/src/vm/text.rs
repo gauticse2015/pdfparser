@@ -4,22 +4,33 @@ use crate::lexer::Token;
 use pdfparser_fonts::LoadedFont;
 use pdfparser_ir::{Matrix3x2, Rect, TextRun};
 use std::collections::HashMap;
+use std::sync::OnceLock;
 
-fn resolve_font(fonts: &HashMap<String, LoadedFont>, name: &str) -> (String, LoadedFont) {
+/// The font for `name`, borrowed. Each show operator used to clone the whole font,
+/// ToUnicode map included, so 50,000 shows of a font with a 51,000-entry map took
+/// minutes (SEC-11).
+fn resolve_font<'a>(
+    fonts: &'a HashMap<String, LoadedFont>,
+    name: &str,
+) -> (String, &'a LoadedFont) {
     if let Some(f) = fonts.get(name) {
-        return (name.to_string(), f.clone());
+        return (name.to_string(), f);
     }
     if let Some(pos) = name.find('+') {
         let base = &name[pos + 1..];
         if let Some(f) = fonts.get(base) {
-            return (base.to_string(), f.clone());
+            return (base.to_string(), f);
         }
     }
     // Name not in this scope. Don't borrow another font: `HashMap` order is randomly
     // seeded, so that changed output between runs, and a composite font reads
     // single-byte text as 2-byte codes ("Page" became CJK). Scoping form fonts
     // correctly, so this is reached less often, is FNT-14.
-    ("Helvetica".into(), LoadedFont::simple_latin("Helvetica"))
+    static FALLBACK: OnceLock<LoadedFont> = OnceLock::new();
+    (
+        "Helvetica".into(),
+        FALLBACK.get_or_init(|| LoadedFont::simple_latin("Helvetica")),
+    )
 }
 
 fn codes_for_show(font: &LoadedFont, bytes: &[u8]) -> Vec<u32> {
@@ -47,8 +58,8 @@ pub(crate) fn show_text(
     }
     let font_name = gs.text.font.clone().unwrap_or_else(|| "Helvetica".into());
     let (resolved, font) = resolve_font(fonts, &font_name);
-    let codes = codes_for_show(&font, bytes);
-    show_codes(gs, &font, &resolved, &codes)
+    let codes = codes_for_show(font, bytes);
+    show_codes(gs, font, &resolved, &codes)
 }
 
 pub(crate) fn show_text_array(
@@ -78,7 +89,7 @@ pub(crate) fn show_text_array(
     for item in items {
         match item {
             Token::LiteralString(s) | Token::HexString(s) => {
-                let codes = codes_for_show(&font, s);
+                let codes = codes_for_show(font, s);
                 for code in codes {
                     let (ch, cconf) = font.to_unicode(code);
                     map_conf = map_conf.min(cconf);

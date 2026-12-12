@@ -7,6 +7,8 @@ use super::render::{PageRenderer, ProviderError, RenderSafety};
 use crate::raster::RasterPage;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 /// Renders a PDF page to grayscale using host CLI tools.
@@ -33,11 +35,42 @@ impl ExternalCliPageRenderer {
         }
     }
 
-    /// Which tool would be used, if any.
+    /// Which tool would be used, if any. Looked up once per process: it used to run
+    /// `which` up to three times for every page rendered.
     pub fn detect_tool() -> Option<&'static str> {
-        ["pdftoppm", "mutool", "gs"]
-            .into_iter()
-            .find(|&tool| which(tool))
+        static TOOL: OnceLock<Option<&'static str>> = OnceLock::new();
+        *TOOL.get_or_init(|| {
+            ["pdftoppm", "mutool", "gs"]
+                .into_iter()
+                .find(|&tool| which(tool))
+        })
+    }
+}
+
+/// A new, empty directory under `base` for one render (SEC-16).
+///
+/// Render files used to be named by process id and page index, so two documents
+/// rendered at once in one process collided, and the cleanup removed every file whose
+/// name started with the prefix, so page 1's cleanup deleted page 10's output. Each
+/// render now gets a directory that `create_dir` made for it alone, and the whole
+/// directory is removed afterwards.
+fn unique_render_dir(base: &Path) -> std::io::Result<PathBuf> {
+    static SEQ: AtomicU64 = AtomicU64::new(0);
+    loop {
+        let n = SEQ.fetch_add(1, Ordering::Relaxed);
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.subsec_nanos())
+            .unwrap_or(0);
+        let dir = base.join(format!(
+            "pdfparser_render_{}_{n}_{nanos}",
+            std::process::id()
+        ));
+        match std::fs::create_dir(&dir) {
+            Ok(()) => return Ok(dir),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e),
+        }
     }
 }
 
@@ -74,41 +107,21 @@ impl PageRenderer for ExternalCliPageRenderer {
             message: "no full-page render CLI (install pdftoppm, mutool, or gs)".into(),
         })?;
 
-        let stamp = Instant::now();
-        let prefix = self.temp_dir.join(format!(
-            "pdfparser_render_{}_{}",
-            std::process::id(),
-            page_index
-        ));
-        let png = render_with_tool(
+        let dir = unique_render_dir(&self.temp_dir).map_err(|e| ProviderError {
+            message: format!("render dir: {e}"),
+        })?;
+        let result = render_with_tool(
             tool,
             &self.pdf_path,
             page_index,
             dpi,
-            &prefix,
+            &dir.join("page"),
             safety.timeout_ms,
-        )?;
-        let _ = stamp;
-        let page = load_png_as_raster_page(&png, self.page_width, self.page_height)?;
-        let _ = std::fs::remove_file(&png);
-        // pdftoppm may write prefix-1.png etc — best-effort cleanup
-        if let Some(parent) = prefix.parent() {
-            if let Ok(rd) = std::fs::read_dir(parent) {
-                for e in rd.flatten() {
-                    let n = e.file_name().to_string_lossy().into_owned();
-                    if n.starts_with(
-                        prefix
-                            .file_name()
-                            .map(|s| s.to_string_lossy())
-                            .unwrap_or_default()
-                            .as_ref(),
-                    ) {
-                        let _ = std::fs::remove_file(e.path());
-                    }
-                }
-            }
-        }
-        Ok(page)
+        )
+        .and_then(|png| load_png_as_raster_page(&png, self.page_width, self.page_height));
+        // Everything the tool wrote is in this directory, which is ours alone.
+        let _ = std::fs::remove_dir_all(&dir);
+        result
     }
 }
 
@@ -320,5 +333,63 @@ mod tests {
         assert!(page.width > 10 && page.height > 10);
         assert_eq!(page.pixels.len(), page.width * page.height);
         assert!(page.y_down_pixels);
+    }
+
+    #[test]
+    fn render_dirs_are_unique_across_threads() {
+        let base = std::env::temp_dir().join(format!("pdfparser-sec16-{}", std::process::id()));
+        std::fs::create_dir_all(&base).unwrap();
+        let dirs: Vec<PathBuf> = std::thread::scope(|s| {
+            let handles: Vec<_> = (0..8)
+                .map(|_| {
+                    s.spawn(|| {
+                        (0..25)
+                            .map(|_| unique_render_dir(&base).unwrap())
+                            .collect::<Vec<_>>()
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .flat_map(|h| h.join().unwrap())
+                .collect()
+        });
+        let distinct: std::collections::HashSet<_> = dirs.iter().collect();
+        assert_eq!(distinct.len(), 200);
+        std::fs::remove_dir_all(&base).unwrap();
+    }
+
+    /// SEC-16: rendering page index 1 used to delete every temp file whose name started
+    /// with `pdfparser_render_<pid>_1`, including page 10's.
+    #[test]
+    fn a_render_leaves_other_files_alone_and_cleans_up() {
+        if ExternalCliPageRenderer::detect_tool().is_none() {
+            return;
+        }
+        let pdf = [
+            "benchmark/corpus/11_rotated_page.pdf",
+            "../../benchmark/corpus/11_rotated_page.pdf",
+        ]
+        .into_iter()
+        .map(PathBuf::from)
+        .find(|p| p.is_file());
+        let Some(pdf) = pdf else {
+            return;
+        };
+        let base = std::env::temp_dir().join(format!("pdfparser-sec16b-{}", std::process::id()));
+        std::fs::create_dir_all(&base).unwrap();
+        let other = base.join(format!("pdfparser_render_{}_10.png", std::process::id()));
+        std::fs::write(&other, b"another render's output").unwrap();
+        let mut r = ExternalCliPageRenderer::new(&pdf, 612.0, 792.0);
+        r.temp_dir = base.clone();
+        // A two-page file, so the page-index-1 render succeeds and its cleanup runs.
+        r.render_gray(1, 72, &RenderSafety::default())
+            .expect("render page 2");
+        let left: Vec<_> = std::fs::read_dir(&base)
+            .unwrap()
+            .map(|e| e.unwrap().file_name())
+            .collect();
+        assert_eq!(left, vec![other.file_name().unwrap().to_owned()]);
+        std::fs::remove_dir_all(&base).unwrap();
     }
 }

@@ -44,7 +44,8 @@ pub fn page_content(
     })?;
     let content = doc.page_content_bytes(page_index)?;
     let font_refs = doc.page_font_map(page_index)?;
-    let fonts = doc.with_doc(|d| load_page_fonts(d, &font_refs, &doc.governor))?;
+    let (fonts, over_budget_fonts) =
+        doc.with_doc(|d| load_page_fonts(d, &font_refs, &doc.governor))?;
 
     let iopts = InterpretOptions {
         max_ops: doc.governor.limits.max_page_ops,
@@ -90,6 +91,16 @@ pub fn page_content(
         .map(|(name, _)| name.as_str())
         .collect();
     missing_tu.sort_unstable();
+    // SEC-19: a CMap the resource budget refused, so this page's text from that font
+    // may be wrong. Said once per page and font.
+    for name in &over_budget_fonts {
+        warnings.push(ExtractWarning {
+            code: WarningCode::LimitSoft,
+            page: Some(page_index as u32),
+            message: format!("ToUnicode for font {name} skipped: resource budget exceeded"),
+            recoverable: true,
+        });
+    }
     for name in missing_tu {
         warnings.push(ExtractWarning {
             code: WarningCode::MissingToUnicode,
@@ -144,9 +155,10 @@ pub fn page_content(
 fn interpret_warning_code(w: &VmWarning) -> WarningCode {
     match w {
         VmWarning::UnknownOperator(_) => WarningCode::UnknownOperator,
-        VmWarning::MaxPageOps | VmWarning::PerFormMaxOps | VmWarning::GstackNestingDepth => {
-            WarningCode::LimitSoft
-        }
+        VmWarning::MaxPageOps
+        | VmWarning::PerFormMaxOps
+        | VmWarning::GstackNestingDepth
+        | VmWarning::OperandStackLimit => WarningCode::LimitSoft,
         VmWarning::StackUnderflowNumeric
         | VmWarning::FormCycle(_)
         | VmWarning::FormDepth(_)
@@ -285,6 +297,10 @@ fn try_full_page_render(
     let h = (page.media_box.y1 - page.media_box.y0).abs().max(1.0);
     let renderer = ExternalCliPageRenderer::new(path, w, h);
     let safety = RenderSafety::default();
+    // SEC-15: the cap is per document, across all calls; it was never applied.
+    if !doc.reserve_page_render(safety.max_pages_rendered) {
+        return None;
+    }
     // Fail-soft: continue with vector + embedded when render is unavailable.
     renderer.render_gray(page_index as u32, 150, &safety).ok()
 }
