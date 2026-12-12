@@ -392,13 +392,28 @@ pub fn document_tables(
 pub fn extract_document(doc: &PdfDocument, opts: &ExtractOptions) -> Result<ExtractedDocument> {
     let mut pages = Vec::new();
     let mut warnings = Vec::new();
+    let mut partial = false;
     let n = doc.page_count();
     for i in 0..n {
         let page_info = doc
             .pages
             .get(i as usize)
             .ok_or(Error::PageOutOfRange { index: i })?;
-        let (runs, mut pw) = page_elements(doc, i as usize, &opts.text)?;
+        // SEC-18: a page that can't be read is left empty, with a warning, and the
+        // document is marked partial; the other pages are still returned.
+        let (runs, mut pw) = match page_elements(doc, i as usize, &opts.text) {
+            Ok(r) => r,
+            Err(e) => {
+                partial = true;
+                let warning = ExtractWarning {
+                    code: WarningCode::PageSkipped,
+                    page: Some(i),
+                    message: format!("page skipped: {e}"),
+                    recoverable: true,
+                };
+                (Vec::new(), vec![warning])
+            }
+        };
         warnings.append(&mut pw);
         let text = if opts.text.sort_reading_order {
             reading_order_text(&runs)
@@ -426,7 +441,7 @@ pub fn extract_document(doc: &PdfDocument, opts: &ExtractOptions) -> Result<Extr
         },
         pages,
         warnings,
-        partial: false,
+        partial,
     })
 }
 
