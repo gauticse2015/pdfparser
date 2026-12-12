@@ -150,7 +150,8 @@ fn interpret_warning_code(w: &VmWarning) -> WarningCode {
         VmWarning::StackUnderflowNumeric
         | VmWarning::FormCycle(_)
         | VmWarning::FormDepth(_)
-        | VmWarning::FormExpansions(_) => WarningCode::Other,
+        | VmWarning::FormExpansions(_)
+        | VmWarning::NonFiniteGeometry(_) => WarningCode::Other,
         VmWarning::ClipAabbOnly | VmWarning::IgnoredOperator(_) | VmWarning::StrokeWidthIgnored => {
             WarningCode::Unsupported
         }
