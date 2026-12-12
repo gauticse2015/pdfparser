@@ -31,7 +31,12 @@ from metrics import SCORER_VERSION, table_accuracy  # noqa: E402
 from validate_structure_gold import not_independent  # noqa: E402
 
 # Library on the board -> the draft tool named in gold provenance (MET-21).
-TOOL_OF_LIB = {"camelot_lattice": "camelot", "camelot_stream": "camelot", "pdfplumber": "pdfplumber"}
+TOOL_OF_LIB = {
+    "camelot_lattice": "camelot", "camelot_stream": "camelot", "camelot_auto": "camelot",
+    "camelot_hybrid_vector": "camelot", "pdfplumber": "pdfplumber",
+}
+# More peers, through the ICDAR runner's per-page extractors: scored on the gold pages only.
+EXTRA_LIBS = ["camelot_auto", "camelot_hybrid_vector", "pymupdf", "tabula_lattice", "tabula_stream", "img2table"]
 from run_real_structure import (  # noqa: E402
     MANIFEST_DEFAULT,
     RESULTS_DIR,
@@ -173,7 +178,7 @@ def main() -> int:
 
     libs = ["pdfparser_auto", "pdfparser_engine_v2"]
     if not args.skip_peers:
-        libs += ["camelot_lattice", "camelot_stream", "pdfplumber"]
+        libs += ["camelot_lattice", "camelot_stream", "pdfplumber"] + EXTRA_LIBS
 
     per_doc: list[dict] = []
     for doc in docs:
@@ -228,6 +233,18 @@ def main() -> int:
             except Exception as e:
                 row["errors"]["pdfplumber"] = f"{type(e).__name__}: {e}"
             row["elapsed_s"]["pdfplumber"] = round(time.perf_counter() - t0, 3)
+            import run_icdar_competitive as icdar
+
+            wanted = {p + 1 for p in pages}  # extractors number pages from 1
+            for key in EXTRA_LIBS:
+                t0 = time.perf_counter()
+                try:
+                    per_page = icdar.EXTRACTORS[key](pdf)
+                    grids = [g for pg in sorted(per_page) if pg in wanted for g in per_page[pg]]
+                    row["metrics"][key] = score_grids(gold, grids)
+                except Exception as e:
+                    row["errors"][key] = f"{type(e).__name__}: {e}"
+                row["elapsed_s"][key] = round(time.perf_counter() - t0, 3)
 
         per_doc.append(row)
         cf = cell_f1(row["metrics"].get("pdfparser_auto"))

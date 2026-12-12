@@ -1,331 +1,364 @@
 library	doc_id	tier	category	success	wall_ms	overall_score	text_score	text_token_f1	text_token_recall	text_cer	text_wer	text_similarity	table_score	table_detect_f1	table_detect_precision	table_detect_recall	table_expected	table_predicted	table_shape_exact_rate	table_row_accuracy	table_col_accuracy	table_cell_f1	table_cell_precision	table_cell_recall	table_content_token_recall	table_has_grid_gold	objects_score	images_score	images_exact	links_f1	forms_f1	outline_f1	error
-pdfparser	01_simple_text	basic	simple_text	True	3.95	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-camelot_lattice	01_simple_text	basic	simple_text	True	205.89	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
-camelot_stream	01_simple_text	basic	simple_text	True	2.1	99.4135	99.4135	1.0	1.0	0.0117	0.0	0.9883	0.0	0.0	0.0	1.0	0	1								False							
-camelot_auto	01_simple_text	basic	simple_text	True	185.41	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
-img2table	01_simple_text	basic	simple_text	False	9.84																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	01_simple_text	basic	simple_text	True	19.47	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pymupdf	01_simple_text	basic	simple_text	True	37.5	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pdfminer.six	01_simple_text	basic	simple_text	True	3.39	99.5308	99.4135	1.0	1.0	0.0117	0.0	0.9883	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdf	01_simple_text	basic	simple_text	True	19.27	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdfium2	01_simple_text	basic	simple_text	True	1.01	99.4135	99.4135	1.0	1.0	0.0117	0.0	0.9883	100.0	1.0	1.0	1.0	0	0								False							
-pdfparser	02_multi_column	basic	multi_column	True	6.41	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-camelot_lattice	02_multi_column	basic	multi_column	True	6.68	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
-camelot_stream	02_multi_column	basic	multi_column	True	2.41	72.9607	72.9607	1.0	1.0	0.5408	0.5455	0.4592	0.0	0.0	0.0	1.0	0	1								False							
-camelot_auto	02_multi_column	basic	multi_column	True	165.34	72.9607	72.9607	1.0	1.0	0.5408	0.5455	0.4592	0.0	0.0	0.0	1.0	0	1								False							
-img2table	02_multi_column	basic	multi_column	False	5.02																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	02_multi_column	basic	multi_column	True	3.53	73.2628	73.2628	1.0	1.0	0.5347	0.5455	0.4653	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pymupdf	02_multi_column	basic	multi_column	True	5.22	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pdfminer.six	02_multi_column	basic	multi_column	True	5.34	72.6586	72.6586	1.0	1.0	0.5468	0.5455	0.4532	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdf	02_multi_column	basic	multi_column	True	0.75	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdfium2	02_multi_column	basic	multi_column	True	0.71	98.4894	98.4894	1.0	1.0	0.0302	0.0	0.9698	100.0	1.0	1.0	1.0	0	0								False							
-pdfparser	03_large_multipage	basic	large_multipage	True	26.33	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pdfparser	01_simple_text	basic	simple_text	True	6.18	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+camelot_lattice	01_simple_text	basic	simple_text	True	514.73	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
+camelot_stream	01_simple_text	basic	simple_text	True	7.07	99.4135	99.4135	1.0	1.0	0.0117	0.0	0.9883	0.0	0.0	0.0	1.0	0	1								False							
+camelot_auto	01_simple_text	basic	simple_text	True	390.58	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
+img2table	01_simple_text	basic	simple_text	True	452.8	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
+pdfplumber	01_simple_text	basic	simple_text	True	37.96	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pymupdf	01_simple_text	basic	simple_text	True	88.65	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pdfminer.six	01_simple_text	basic	simple_text	True	4.02	99.5308	99.4135	1.0	1.0	0.0117	0.0	0.9883	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdf	01_simple_text	basic	simple_text	True	36.19	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdfium2	01_simple_text	basic	simple_text	True	1.56	99.4135	99.4135	1.0	1.0	0.0117	0.0	0.9883	100.0	1.0	1.0	1.0	0	0								False							
+tabula	01_simple_text	basic	simple_text	True	1318.19	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
+pdfparser	02_multi_column	basic	multi_column	True	5.85	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+camelot_lattice	02_multi_column	basic	multi_column	True	2.66	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
+camelot_stream	02_multi_column	basic	multi_column	True	3.57	72.9607	72.9607	1.0	1.0	0.5408	0.5455	0.4592	0.0	0.0	0.0	1.0	0	1								False							
+camelot_auto	02_multi_column	basic	multi_column	True	246.45	72.9607	72.9607	1.0	1.0	0.5408	0.5455	0.4592	0.0	0.0	0.0	1.0	0	1								False							
+img2table	02_multi_column	basic	multi_column	True	259.25	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
+pdfplumber	02_multi_column	basic	multi_column	True	5.49	73.2628	73.2628	1.0	1.0	0.5347	0.5455	0.4653	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pymupdf	02_multi_column	basic	multi_column	True	7.42	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pdfminer.six	02_multi_column	basic	multi_column	True	6.86	72.6586	72.6586	1.0	1.0	0.5468	0.5455	0.4532	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdf	02_multi_column	basic	multi_column	True	1.12	100.0	100.0	1.0	1.0	0.0	0.0	1.0	100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdfium2	02_multi_column	basic	multi_column	True	1.03	98.4894	98.4894	1.0	1.0	0.0302	0.0	0.9698	100.0	1.0	1.0	1.0	0	0								False							
+tabula	02_multi_column	basic	multi_column	True	1371.21	0.0	0.0	0.0	0.0	1.0	1.0	0.0	100.0	1.0	1.0	1.0	0	0								False							
+pdfparser	03_large_multipage	basic	large_multipage	True	29.49	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
 camelot_lattice	03_large_multipage	basic	large_multipage	True	0.0												0	0								False							
 camelot_stream	03_large_multipage	basic	large_multipage	True	0.0												0	0								False							
 camelot_auto	03_large_multipage	basic	large_multipage	True	0.0												0	0								False							
 img2table	03_large_multipage	basic	large_multipage	True	0.0												0	0								False							
-pdfplumber	03_large_multipage	basic	large_multipage	True	1280.92	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pymupdf	03_large_multipage	basic	large_multipage	True	1371.66	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pdfminer.six	03_large_multipage	basic	large_multipage	True	929.51	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdf	03_large_multipage	basic	large_multipage	True	71.32	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdfium2	03_large_multipage	basic	large_multipage	True	24.59	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False							
-pdfparser	04_image_heavy	basic	image_heavy	True	18.37	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-camelot_lattice	04_image_heavy	basic	image_heavy	True	2.04	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
-camelot_stream	04_image_heavy	basic	image_heavy	True	1.94	100.0	100.0	1.0	1.0				0.0	0.0	0.0	1.0	0	1								False							
-camelot_auto	04_image_heavy	basic	image_heavy	True	287.85	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
-img2table	04_image_heavy	basic	image_heavy	False	5.3																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	04_image_heavy	basic	image_heavy	True	2.55	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pymupdf	04_image_heavy	basic	image_heavy	True	3.75	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pdfminer.six	04_image_heavy	basic	image_heavy	True	3.06	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdf	04_image_heavy	basic	image_heavy	True	0.85	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdfium2	04_image_heavy	basic	image_heavy	True	0.7	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False							
-pdfparser	05_special_objects	basic	special_objects	True	8.61	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True	1.0	1.0	1.0	
-camelot_lattice	05_special_objects	basic	special_objects	True	6.47	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False	0.0			0.0	0.0	0.0	
-camelot_stream	05_special_objects	basic	special_objects	True	2.05	30.0	100.0	1.0	1.0				0.0	0.0	0.0	1.0	0	2								False	0.0			0.0	0.0	0.0	
-camelot_auto	05_special_objects	basic	special_objects	True	306.11	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False	0.0			0.0	0.0	0.0	
-img2table	05_special_objects	basic	special_objects	False	5.59																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	05_special_objects	basic	special_objects	True	3.69	65.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	50.0	1.0	True	1.0	0.0	0.0	
-pymupdf	05_special_objects	basic	special_objects	True	5.27	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True	1.0	1.0	1.0	
-pdfminer.six	05_special_objects	basic	special_objects	True	3.13	65.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	50.0	1.0	True	0.0	0.0	1.0	
-pypdf	05_special_objects	basic	special_objects	True	1.27	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True	1.0	1.0	1.0	
-pypdfium2	05_special_objects	basic	special_objects	True	0.72	30.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	0.0			0.0	0.0	0.0	
-pdfparser	06_table_lattice	basic	table_lattice	True	9.8	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	06_table_lattice	basic	table_lattice	True	3.65	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	06_table_lattice	basic	table_lattice	True	2.4	51.25	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	06_table_lattice	basic	table_lattice	True	288.42	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	06_table_lattice	basic	table_lattice	False	4.93																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	06_table_lattice	basic	table_lattice	True	3.73	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	06_table_lattice	basic	table_lattice	True	5.62	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pdfminer.six	06_table_lattice	basic	table_lattice	True	5.0	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	06_table_lattice	basic	table_lattice	True	0.94	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	06_table_lattice	basic	table_lattice	True	0.73	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	07_table_stream	basic	table_stream	True	164.48	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	07_table_stream	basic	table_stream	True	6.09	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-camelot_stream	07_table_stream	basic	table_stream	True	2.92	51.25	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	07_table_stream	basic	table_stream	True	167.21	51.25	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-img2table	07_table_stream	basic	table_stream	False	5.19																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	07_table_stream	basic	table_stream	True	3.13	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pymupdf	07_table_stream	basic	table_stream	True	3.73	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pdfminer.six	07_table_stream	basic	table_stream	True	4.48	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	07_table_stream	basic	table_stream	True	0.9	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	07_table_stream	basic	table_stream	True	0.67	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	08_table_partial_border	basic	table_partial_border	True	171.4	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	08_table_partial_border	basic	table_partial_border	True	10.67	47.0833	83.3333	0.8333	0.8333				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_stream	08_table_partial_border	basic	table_partial_border	True	2.47	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_auto	08_table_partial_border	basic	table_partial_border	True	286.45	47.0833	83.3333	0.8333	0.8333				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-img2table	08_table_partial_border	basic	table_partial_border	False	5.04																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	08_table_partial_border	basic	table_partial_border	True	2.9	51.25	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True	100.0	1.0	True				
-pymupdf	08_table_partial_border	basic	table_partial_border	True	3.51	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pdfminer.six	08_table_partial_border	basic	table_partial_border	True	4.39	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	08_table_partial_border	basic	table_partial_border	True	0.92	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	08_table_partial_border	basic	table_partial_border	True	0.73	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	09_table_complex	basic	table_complex	True	11.07	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	09_table_complex	basic	table_complex	True	5.52	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	09_table_complex	basic	table_complex	True	4.02	48.0	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	09_table_complex	basic	table_complex	True	299.81	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	09_table_complex	basic	table_complex	False	5.4																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	09_table_complex	basic	table_complex	True	6.14	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	09_table_complex	basic	table_complex	True	8.51	99.0588	100.0	1.0	1.0				98.8235	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9706	0.9706	0.9706	1.0	True	100.0	1.0	True				
-pdfminer.six	09_table_complex	basic	table_complex	True	7.27	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	09_table_complex	basic	table_complex	True	1.15	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	09_table_complex	basic	table_complex	True	0.75	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	10_mixed_document	basic	mixed_document	True	11.31	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	10_mixed_document	basic	mixed_document	True	3.08	85.0	60.0	0.6	0.6				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	10_mixed_document	basic	mixed_document	True	2.04	85.0	60.0	0.6	0.6				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_auto	10_mixed_document	basic	mixed_document	True	290.65	85.0	60.0	0.6	0.6				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	10_mixed_document	basic	mixed_document	False	4.91																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	10_mixed_document	basic	mixed_document	True	3.52	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	10_mixed_document	basic	mixed_document	True	4.64	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pdfminer.six	10_mixed_document	basic	mixed_document	True	3.9	50.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	10_mixed_document	basic	mixed_document	True	0.89	50.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	10_mixed_document	basic	mixed_document	True	0.74	37.5	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	11_rotated_page	basic	rotated_page	True	9.29	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-camelot_lattice	11_rotated_page	basic	rotated_page	True	6.44	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
-camelot_stream	11_rotated_page	basic	rotated_page	True	2.81	100.0	100.0	1.0	1.0				0.0	0.0	0.0	1.0	0	2								False							
-camelot_auto	11_rotated_page	basic	rotated_page	True	316.03	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
-img2table	11_rotated_page	basic	rotated_page	False	4.93																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	11_rotated_page	basic	rotated_page	True	2.09	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pymupdf	11_rotated_page	basic	rotated_page	True	3.69	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pdfminer.six	11_rotated_page	basic	rotated_page	True	3.65	50.0	50.0	0.5	0.5				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdf	11_rotated_page	basic	rotated_page	True	0.87	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdfium2	11_rotated_page	basic	rotated_page	True	0.72	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False							
-pdfparser	12_encrypted_password	basic	encrypted_password	False	0.21	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0																	RuntimeError: password decrypt not in Phase U
-camelot_lattice	12_encrypted_password	basic	encrypted_password	True	5.36	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
-camelot_stream	12_encrypted_password	basic	encrypted_password	True	2.09	100.0	100.0	1.0	1.0				0.0	0.0	0.0	1.0	0	1								False							
-camelot_auto	12_encrypted_password	basic	encrypted_password	True	13.53	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
-img2table	12_encrypted_password	basic	encrypted_password	False	4.83																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	12_encrypted_password	basic	encrypted_password	True	2.69	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pymupdf	12_encrypted_password	basic	encrypted_password	True	18.74	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pdfminer.six	12_encrypted_password	basic	encrypted_password	True	3.96	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdf	12_encrypted_password	basic	encrypted_password	True	2.68	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdfium2	12_encrypted_password	basic	encrypted_password	True	3.69	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False							
-pdfparser	20_bank_statement_multipage	stress	bank_statement	True	13.07	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1							1.0	False	100.0	1.0	True				
-camelot_lattice	20_bank_statement_multipage	stress	bank_statement	True	62.82	71.9683	42.8571	0.4286	0.4286				84.4444	0.6667	0.5	1.0	1	2							1.0	False							
-camelot_stream	20_bank_statement_multipage	stress	bank_statement	True	204.36	79.381	85.7143	0.8571	0.8571				76.6667	0.5	0.3333	1.0	1	3							1.0	False							
-camelot_auto	20_bank_statement_multipage	stress	bank_statement	True	699.08	71.9683	42.8571	0.4286	0.4286				84.4444	0.6667	0.5	1.0	1	2							1.0	False							
-img2table	20_bank_statement_multipage	stress	bank_statement	False	4.97																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	20_bank_statement_multipage	stress	bank_statement	True	83.37	89.1111	100.0	1.0	1.0				84.4444	0.6667	0.5	1.0	1	2							1.0	False	100.0	1.0	True				
-pymupdf	20_bank_statement_multipage	stress	bank_statement	True	121.04	76.6667	100.0	1.0	1.0				66.6667	0.6667	0.5	1.0	1	2							0.6667	False	100.0	1.0	True				
-pdfminer.six	20_bank_statement_multipage	stress	bank_statement	True	111.87	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0							0.0	False	100.0	1.0	True				
-pypdf	20_bank_statement_multipage	stress	bank_statement	True	7.27	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0							0.0	False	100.0	1.0	True				
-pypdfium2	20_bank_statement_multipage	stress	bank_statement	True	1.86	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0							0.0	False							
-pdfparser	21_table_overflow_cells	stress	table_overflow	True	11.77	89.5385	100.0	1.0	1.0				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True	100.0	1.0	True				
-camelot_lattice	21_table_overflow_cells	stress	table_overflow	True	22.7	85.5385	80.0	0.8	0.8				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True							
-camelot_stream	21_table_overflow_cells	stress	table_overflow	True	17.46	48.0	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	21_table_overflow_cells	stress	table_overflow	True	376.55	85.5385	80.0	0.8	0.8				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True							
-img2table	21_table_overflow_cells	stress	table_overflow	False	4.87																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	21_table_overflow_cells	stress	table_overflow	True	41.24	89.5385	100.0	1.0	1.0				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True	100.0	1.0	True				
-pymupdf	21_table_overflow_cells	stress	table_overflow	True	64.45	89.5385	100.0	1.0	1.0				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	0.5	True	100.0	1.0	True				
-pdfminer.six	21_table_overflow_cells	stress	table_overflow	True	30.95	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	21_table_overflow_cells	stress	table_overflow	True	2.62	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	21_table_overflow_cells	stress	table_overflow	True	1.36	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	22_table_merged_headers	stress	table_merged_headers	True	11.06	99.1579	100.0	1.0	1.0				98.9474	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9737	0.9737	0.9737	1.0	True	100.0	1.0	True				
-camelot_lattice	22_table_merged_headers	stress	table_merged_headers	True	10.52	96.6579	87.5	0.875	0.875				98.9474	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9737	0.9737	0.9737	1.0	True							
-camelot_stream	22_table_merged_headers	stress	table_merged_headers	True	5.41	45.5	87.5	0.875	0.875				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	22_table_merged_headers	stress	table_merged_headers	True	293.6	96.6579	87.5	0.875	0.875				98.9474	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9737	0.9737	0.9737	1.0	True							
-img2table	22_table_merged_headers	stress	table_merged_headers	False	5.21																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	22_table_merged_headers	stress	table_merged_headers	True	8.25	99.1579	100.0	1.0	1.0				98.9474	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9737	0.9737	0.9737	1.0	True	100.0	1.0	True				
-pymupdf	22_table_merged_headers	stress	table_merged_headers	True	10.47	95.7895	100.0	1.0	1.0				94.7368	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8684	0.8684	0.8684	0.8	True	100.0	1.0	True				
-pdfminer.six	22_table_merged_headers	stress	table_merged_headers	True	11.03	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	22_table_merged_headers	stress	table_merged_headers	True	1.51	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	22_table_merged_headers	stress	table_merged_headers	True	0.8	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	23_side_by_side_tables	stress	side_by_side_tables	True	10.59	98.2222	100.0	1.0	1.0				97.7778	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.9444	0.9444	0.9444	1.0	True	100.0	1.0	True				
-camelot_lattice	23_side_by_side_tables	stress	side_by_side_tables	True	7.24	95.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	23_side_by_side_tables	stress	side_by_side_tables	True	3.08	46.1111	75.0	0.75	0.75				38.8889	0.6667	1.0	0.5	2	1	0.0	0.0	0.0	0.3889	0.3889	0.3889	1.0	True							
-camelot_auto	23_side_by_side_tables	stress	side_by_side_tables	True	288.69	95.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	23_side_by_side_tables	stress	side_by_side_tables	False	5.46																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	23_side_by_side_tables	stress	side_by_side_tables	True	5.15	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	23_side_by_side_tables	stress	side_by_side_tables	True	6.28	96.4444	100.0	1.0	1.0				95.5556	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.8889	0.8889	0.8889	0.5	True	100.0	1.0	True				
-pdfminer.six	23_side_by_side_tables	stress	side_by_side_tables	True	6.71	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	23_side_by_side_tables	stress	side_by_side_tables	True	1.13	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	23_side_by_side_tables	stress	side_by_side_tables	True	0.77	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	24_invoice_line_items	stress	invoice	True	10.88	96.0	100.0	1.0	1.0				94.6667	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8667	0.8667	0.8667	0.8	True	100.0	1.0	True				
-camelot_lattice	24_invoice_line_items	stress	invoice	True	12.64	64.3238	50.0	0.5	0.5				69.0984	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8525	0.8387	0.8667	1.0	True							
-camelot_stream	24_invoice_line_items	stress	invoice	True	7.11	38.75	50.0	0.5	0.5				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	24_invoice_line_items	stress	invoice	True	302.42	64.3238	50.0	0.5	0.5				69.0984	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8525	0.8387	0.8667	1.0	True							
-img2table	24_invoice_line_items	stress	invoice	False	5.0																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	24_invoice_line_items	stress	invoice	True	12.18	76.4113	100.0	1.0	1.0				68.5484	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8387	0.8125	0.8667	1.0	True	100.0	1.0	True				
-pymupdf	24_invoice_line_items	stress	invoice	True	15.31	76.4113	100.0	1.0	1.0				68.5484	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8387	0.8125	0.8667	0.4	True	100.0	1.0	True				
-pdfminer.six	24_invoice_line_items	stress	invoice	True	13.68	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	24_invoice_line_items	stress	invoice	True	1.73	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	24_invoice_line_items	stress	invoice	True	0.86	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	25_dense_numeric_grid	stress	dense_numeric	True	15.48	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	25_dense_numeric_grid	stress	dense_numeric	True	146.98	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	25_dense_numeric_grid	stress	dense_numeric	True	167.5	41.0	75.0	0.75	0.75				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	25_dense_numeric_grid	stress	dense_numeric	True	491.74	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	25_dense_numeric_grid	stress	dense_numeric	False	4.92																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	25_dense_numeric_grid	stress	dense_numeric	True	76.88	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	25_dense_numeric_grid	stress	dense_numeric	True	72.1	99.9086	100.0	1.0	1.0				99.8925	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9973	0.9973	0.9973	0.6667	True	100.0	1.0	True				
-pdfminer.six	25_dense_numeric_grid	stress	dense_numeric	True	311.49	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	25_dense_numeric_grid	stress	dense_numeric	True	8.83	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	25_dense_numeric_grid	stress	dense_numeric	True	1.54	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	26_watermark_overlap	stress	watermark_overlap	True	188.3	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-camelot_lattice	26_watermark_overlap	stress	watermark_overlap	True	6.81	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
-camelot_stream	26_watermark_overlap	stress	watermark_overlap	True	2.98	50.0	50.0	0.5	0.5				0.0	0.0	0.0	1.0	0	1								False							
-camelot_auto	26_watermark_overlap	stress	watermark_overlap	True	205.92	25.0	25.0	0.25	0.25				0.0	0.0	0.0	1.0	0	1								False							
-img2table	26_watermark_overlap	stress	watermark_overlap	False	5.56																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	26_watermark_overlap	stress	watermark_overlap	True	2.84	75.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pymupdf	26_watermark_overlap	stress	watermark_overlap	True	4.24	75.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pdfminer.six	26_watermark_overlap	stress	watermark_overlap	True	8.68	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdf	26_watermark_overlap	stress	watermark_overlap	True	0.94	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
-pypdfium2	26_watermark_overlap	stress	watermark_overlap	True	0.76	75.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	0	0								False							
-pdfparser	27_table_with_footnotes	stress	table_footnotes	True	12.47	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	27_table_with_footnotes	stress	table_footnotes	True	8.15	82.0	40.0	0.4	0.4				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	27_table_with_footnotes	stress	table_footnotes	True	3.24	42.5	60.0	0.6	0.6				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	27_table_with_footnotes	stress	table_footnotes	True	299.7	82.0	40.0	0.4	0.4				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	27_table_with_footnotes	stress	table_footnotes	False	5.8																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	27_table_with_footnotes	stress	table_footnotes	True	4.72	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	27_table_with_footnotes	stress	table_footnotes	True	5.82	96.2667	100.0	1.0	1.0				94.6667	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8667	0.8667	0.8667	0.5	True	100.0	1.0	True				
-pdfminer.six	27_table_with_footnotes	stress	table_footnotes	True	6.18	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	27_table_with_footnotes	stress	table_footnotes	True	1.06	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	27_table_with_footnotes	stress	table_footnotes	True	0.72	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	50_multi_table_stacked_page	hard	multi_table_stacked	True	9.36	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	50_multi_table_stacked_page	hard	multi_table_stacked	True	12.19	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	50_multi_table_stacked_page	hard	multi_table_stacked	True	10.34	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_auto	50_multi_table_stacked_page	hard	multi_table_stacked	True	310.86	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	50_multi_table_stacked_page	hard	multi_table_stacked	False	5.18																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	50_multi_table_stacked_page	hard	multi_table_stacked	True	8.21	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	50_multi_table_stacked_page	hard	multi_table_stacked	True	13.3	98.1455	100.0	1.0	1.0				97.8182	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.9455	0.9455	0.9455	0.9167	True	100.0	1.0	True				
-pdfminer.six	50_multi_table_stacked_page	hard	multi_table_stacked	True	12.43	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	50_multi_table_stacked_page	hard	multi_table_stacked	True	1.54	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	50_multi_table_stacked_page	hard	multi_table_stacked	True	1.02	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	51_multi_table_multipage	hard	multi_table_multipage	True	11.16	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	4	4	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	51_multi_table_multipage	hard	multi_table_multipage	True	10.26	93.5714	57.1429	0.5714	0.5714				100.0	1.0	1.0	1.0	4	4	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	51_multi_table_multipage	hard	multi_table_multipage	True	5.71	59.4713	28.5714	0.2857	0.2857				64.9242	0.6667	1.0	0.5	4	2	0.5	0.5	0.5	0.7273	1.0	0.5714	1.0	True							
-camelot_auto	51_multi_table_multipage	hard	multi_table_multipage	True	578.66	93.5714	57.1429	0.5714	0.5714				100.0	1.0	1.0	1.0	4	4	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	51_multi_table_multipage	hard	multi_table_multipage	False	5.36																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	51_multi_table_multipage	hard	multi_table_multipage	True	9.27	97.5714	100.0	1.0	1.0				97.1429	1.0	1.0	1.0	4	4	1.0	1.0	1.0	0.9286	0.9286	0.9286	1.0	True	100.0	1.0	True				
-pymupdf	51_multi_table_multipage	hard	multi_table_multipage	True	13.2	96.3571	100.0	1.0	1.0				95.7143	1.0	1.0	1.0	4	4	1.0	1.0	1.0	0.8929	0.8929	0.8929	0.9167	True	100.0	1.0	True				
-pdfminer.six	51_multi_table_multipage	hard	multi_table_multipage	True	11.38	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	4	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	51_multi_table_multipage	hard	multi_table_multipage	True	1.72	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	4	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	51_multi_table_multipage	hard	multi_table_multipage	True	0.84	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	4	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	52_page_border_noise	hard	page_border_noise	True	9.91	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	52_page_border_noise	hard	page_border_noise	True	7.69	90.0	33.3333	0.3333	0.3333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	52_page_border_noise	hard	page_border_noise	True	2.6	90.0	33.3333	0.3333	0.3333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_auto	52_page_border_noise	hard	page_border_noise	True	296.85	44.75	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-img2table	52_page_border_noise	hard	page_border_noise	False	5.35																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	52_page_border_noise	hard	page_border_noise	True	4.36	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	52_page_border_noise	hard	page_border_noise	True	6.12	98.3	100.0	1.0	1.0				98.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.95	0.95	0.95	0.9167	True	100.0	1.0	True				
-pdfminer.six	52_page_border_noise	hard	page_border_noise	True	5.4	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	52_page_border_noise	hard	page_border_noise	True	0.94	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	52_page_border_noise	hard	page_border_noise	True	0.7	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	53_column_span_header	hard	column_span_header	True	10.23	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	53_column_span_header	hard	column_span_header	True	10.21	97.5	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True							
-camelot_stream	53_column_span_header	hard	column_span_header	True	5.24	42.25	83.3333	0.8333	0.8333				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	0.8333	True							
-camelot_auto	53_column_span_header	hard	column_span_header	True	298.76	97.5	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True							
-img2table	53_column_span_header	hard	column_span_header	False	4.91																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	53_column_span_header	hard	column_span_header	True	7.67	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True	100.0	1.0	True				
-pymupdf	53_column_span_header	hard	column_span_header	True	9.21	95.5263	100.0	1.0	1.0				94.7368	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8684	0.8684	0.8684	0.8333	True	100.0	1.0	True				
-pdfminer.six	53_column_span_header	hard	column_span_header	True	10.66	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	53_column_span_header	hard	column_span_header	True	1.51	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	53_column_span_header	hard	column_span_header	True	0.81	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	54_row_span_categories	hard	row_span_categories	True	9.71	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	54_row_span_categories	hard	row_span_categories	True	9.61	97.5	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True							
-camelot_stream	54_row_span_categories	hard	row_span_categories	True	6.76	44.75	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	0.8333	True							
-camelot_auto	54_row_span_categories	hard	row_span_categories	True	295.78	97.5	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True							
-img2table	54_row_span_categories	hard	row_span_categories	False	5.2																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	54_row_span_categories	hard	row_span_categories	True	6.35	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True	100.0	1.0	True				
-pymupdf	54_row_span_categories	hard	row_span_categories	True	7.99	93.9286	100.0	1.0	1.0				92.8571	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8214	0.8214	0.8214	0.8333	True	100.0	1.0	True				
-pdfminer.six	54_row_span_categories	hard	row_span_categories	True	9.48	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	54_row_span_categories	hard	row_span_categories	True	1.34	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	54_row_span_categories	hard	row_span_categories	True	0.76	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	55_gap_broken_corners	hard	gap_broken_corners	True	8.86	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	55_gap_broken_corners	hard	gap_broken_corners	True	7.3	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-camelot_stream	55_gap_broken_corners	hard	gap_broken_corners	True	3.02	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_auto	55_gap_broken_corners	hard	gap_broken_corners	True	166.47	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	55_gap_broken_corners	hard	gap_broken_corners	False	5.16																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	55_gap_broken_corners	hard	gap_broken_corners	True	4.91	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	55_gap_broken_corners	hard	gap_broken_corners	True	6.35	96.6	100.0	1.0	1.0				96.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9	0.9	0.9	0.9167	True	100.0	1.0	True				
-pdfminer.six	55_gap_broken_corners	hard	gap_broken_corners	True	5.91	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	55_gap_broken_corners	hard	gap_broken_corners	True	0.97	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	55_gap_broken_corners	hard	gap_broken_corners	True	0.7	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	9.17	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	4.32	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	3.07	50.9129	33.3333	0.3333	0.3333				54.0152	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.4545	1.0	0.2941	0.3333	True							
-camelot_auto	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	290.83	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	56_stacked_uneven_tables	hard	stacked_uneven_tables	False	5.42																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	4.67	98.0	100.0	1.0	1.0				97.6471	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.9412	0.9412	0.9412	0.9167	True	100.0	1.0	True				
-pymupdf	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	6.8	97.0	100.0	1.0	1.0				96.4706	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.9118	0.9118	0.9118	0.9167	True	100.0	1.0	True				
-pdfminer.six	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	6.6	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	1.06	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	0.76	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	57_wide_statistical_grid	hard	wide_statistical_grid	True	11.99	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	57_wide_statistical_grid	hard	wide_statistical_grid	True	49.1	97.8571	85.7143	0.8571	0.8571				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	57_wide_statistical_grid	hard	wide_statistical_grid	True	45.71	44.75	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	57_wide_statistical_grid	hard	wide_statistical_grid	True	339.94	97.8571	85.7143	0.8571	0.8571				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	57_wide_statistical_grid	hard	wide_statistical_grid	False	4.99																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	57_wide_statistical_grid	hard	wide_statistical_grid	True	21.26	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	57_wide_statistical_grid	hard	wide_statistical_grid	True	16.38	99.3462	100.0	1.0	1.0				99.2308	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9808	0.9808	0.9808	1.0	True	100.0	1.0	True				
-pdfminer.six	57_wide_statistical_grid	hard	wide_statistical_grid	True	99.38	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	57_wide_statistical_grid	hard	wide_statistical_grid	True	4.73	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	57_wide_statistical_grid	hard	wide_statistical_grid	True	1.02	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	58_multipage_continued_table	hard	multipage_continued_table	True	11.41	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	58_multipage_continued_table	hard	multipage_continued_table	True	23.4	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	58_multipage_continued_table	hard	multipage_continued_table	True	17.48	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_auto	58_multipage_continued_table	hard	multipage_continued_table	True	885.74	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	58_multipage_continued_table	hard	multipage_continued_table	False	5.05																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	58_multipage_continued_table	hard	multipage_continued_table	True	26.48	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	58_multipage_continued_table	hard	multipage_continued_table	True	34.87	99.1282	100.0	1.0	1.0				98.9744	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.9744	0.9744	0.9744	0.9167	True	100.0	1.0	True				
-pdfminer.six	58_multipage_continued_table	hard	multipage_continued_table	True	32.8	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	58_multipage_continued_table	hard	multipage_continued_table	True	3.51	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	58_multipage_continued_table	hard	multipage_continued_table	True	1.68	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	59_stream_multi_region	hard	stream_multi_region	True	169.7	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	59_stream_multi_region	hard	stream_multi_region	True	9.07	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-camelot_stream	59_stream_multi_region	hard	stream_multi_region	True	5.17	34.8333	100.0	1.0	1.0				23.3333	0.6667	1.0	0.5	2	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	59_stream_multi_region	hard	stream_multi_region	True	176.57	65.0673	60.0	0.6	0.6				65.9615	1.0	1.0	1.0	2	2	0.5	0.5	0.5	0.4615	0.4565	0.4667	1.0	True							
-img2table	59_stream_multi_region	hard	stream_multi_region	False	4.91																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	59_stream_multi_region	hard	stream_multi_region	True	4.88	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pymupdf	59_stream_multi_region	hard	stream_multi_region	True	5.69	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pdfminer.six	59_stream_multi_region	hard	stream_multi_region	True	8.45	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	59_stream_multi_region	hard	stream_multi_region	True	1.16	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	59_stream_multi_region	hard	stream_multi_region	True	0.72	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	9.95	66.7083	100.0	1.0	1.0				60.8333	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.625	1.0	0.4545	1.0	True	100.0	1.0	True				
-camelot_lattice	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	4.03	56.7083	33.3333	0.3333	0.3333				60.8333	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.625	1.0	0.4545	1.0	True							
-camelot_stream	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	3.22	24.8333	33.3333	0.3333	0.3333				23.3333	0.6667	1.0	0.5	2	1	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-camelot_auto	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	290.75	56.7083	33.3333	0.3333	0.3333				60.8333	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.625	1.0	0.4545	1.0	True							
-img2table	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	False	6.2																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	4.4	63.875	100.0	1.0	1.0				57.5	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.5417	0.8667	0.3939	0.9167	True	100.0	1.0	True				
-pymupdf	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	6.16	63.875	100.0	1.0	1.0				57.5	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.5417	0.8667	0.3939	0.9167	True	100.0	1.0	True				
-pdfminer.six	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	6.62	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	1.08	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	0.89	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	61_decorative_hline_noise	hard	decorative_hline_noise	True	8.8	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	61_decorative_hline_noise	hard	decorative_hline_noise	True	7.93	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	61_decorative_hline_noise	hard	decorative_hline_noise	True	2.45	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_auto	61_decorative_hline_noise	hard	decorative_hline_noise	True	286.14	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	61_decorative_hline_noise	hard	decorative_hline_noise	False	5.32																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	61_decorative_hline_noise	hard	decorative_hline_noise	True	4.3	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-pymupdf	61_decorative_hline_noise	hard	decorative_hline_noise	True	6.23	96.2222	100.0	1.0	1.0				95.5556	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8889	0.8889	0.8889	0.8333	True	100.0	1.0	True				
-pdfminer.six	61_decorative_hline_noise	hard	decorative_hline_noise	True	5.25	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	61_decorative_hline_noise	hard	decorative_hline_noise	True	0.95	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	61_decorative_hline_noise	hard	decorative_hline_noise	True	0.7	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
-pdfparser	62_two_close_grids	hard	two_close_grids	True	9.83	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
-camelot_lattice	62_two_close_grids	hard	two_close_grids	True	9.22	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-camelot_stream	62_two_close_grids	hard	two_close_grids	True	7.22	29.875	100.0	1.0	1.0				17.5	0.5	1.0	0.3333	3	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
-camelot_auto	62_two_close_grids	hard	two_close_grids	True	289.36	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
-img2table	62_two_close_grids	hard	two_close_grids	False	5.27																												ModuleNotFoundError: No module named 'img2table'
-pdfplumber	62_two_close_grids	hard	two_close_grids	True	5.13	95.1429	100.0	1.0	1.0				94.2857	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.8571	0.8571	0.8571	0.9167	True	100.0	1.0	True				
-pymupdf	62_two_close_grids	hard	two_close_grids	True	7.33	95.1429	100.0	1.0	1.0				94.2857	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.8571	0.8571	0.8571	0.9167	True	100.0	1.0	True				
-pdfminer.six	62_two_close_grids	hard	two_close_grids	True	7.71	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdf	62_two_close_grids	hard	two_close_grids	True	1.14	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
-pypdfium2	62_two_close_grids	hard	two_close_grids	True	0.72	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+pdfplumber	03_large_multipage	basic	large_multipage	True	2057.92	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pymupdf	03_large_multipage	basic	large_multipage	True	2171.64	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pdfminer.six	03_large_multipage	basic	large_multipage	True	1441.12	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdf	03_large_multipage	basic	large_multipage	True	103.21	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdfium2	03_large_multipage	basic	large_multipage	True	42.06	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False							
+tabula	03_large_multipage	basic	large_multipage	True	0.0												0	0								False							
+pdfparser	04_image_heavy	basic	image_heavy	True	27.1	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+camelot_lattice	04_image_heavy	basic	image_heavy	True	8.39	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+camelot_stream	04_image_heavy	basic	image_heavy	True	6.05	100.0	100.0	1.0	1.0				0.0	0.0	0.0	1.0	0	1								False							
+camelot_auto	04_image_heavy	basic	image_heavy	True	431.33	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+img2table	04_image_heavy	basic	image_heavy	True	281.4	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+pdfplumber	04_image_heavy	basic	image_heavy	True	5.05	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pymupdf	04_image_heavy	basic	image_heavy	True	4.38	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pdfminer.six	04_image_heavy	basic	image_heavy	True	3.37	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdf	04_image_heavy	basic	image_heavy	True	1.01	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdfium2	04_image_heavy	basic	image_heavy	True	1.35	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False							
+tabula	04_image_heavy	basic	image_heavy	True	1372.53	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+pdfparser	05_special_objects	basic	special_objects	True	11.06	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True	1.0	1.0	1.0	
+camelot_lattice	05_special_objects	basic	special_objects	True	6.39	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False	0.0			0.0	0.0	0.0	
+camelot_stream	05_special_objects	basic	special_objects	True	3.15	30.0	100.0	1.0	1.0				0.0	0.0	0.0	1.0	0	2								False	0.0			0.0	0.0	0.0	
+camelot_auto	05_special_objects	basic	special_objects	True	448.89	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False	0.0			0.0	0.0	0.0	
+img2table	05_special_objects	basic	special_objects	True	297.33	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False	0.0			0.0	0.0	0.0	
+pdfplumber	05_special_objects	basic	special_objects	True	10.36	65.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	50.0	1.0	True	1.0	0.0	0.0	
+pymupdf	05_special_objects	basic	special_objects	True	10.46	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True	1.0	1.0	1.0	
+pdfminer.six	05_special_objects	basic	special_objects	True	5.26	65.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	50.0	1.0	True	0.0	0.0	1.0	
+pypdf	05_special_objects	basic	special_objects	True	3.18	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True	1.0	1.0	1.0	
+pypdfium2	05_special_objects	basic	special_objects	True	1.07	30.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	0.0			0.0	0.0	0.0	
+tabula	05_special_objects	basic	special_objects	True	409.36	0.0	0.0	0.0	0.0				0.0	0.0	0.0	1.0	0	1								False	0.0			0.0	0.0	0.0	
+pdfparser	06_table_lattice	basic	table_lattice	True	15.9	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	06_table_lattice	basic	table_lattice	True	10.98	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	06_table_lattice	basic	table_lattice	True	9.83	51.25	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	06_table_lattice	basic	table_lattice	True	450.72	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	06_table_lattice	basic	table_lattice	True	443.88	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	06_table_lattice	basic	table_lattice	True	4.69	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	06_table_lattice	basic	table_lattice	True	6.93	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pdfminer.six	06_table_lattice	basic	table_lattice	True	11.16	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	06_table_lattice	basic	table_lattice	True	1.15	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	06_table_lattice	basic	table_lattice	True	1.0	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	06_table_lattice	basic	table_lattice	True	316.52	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	07_table_stream	basic	table_stream	True	227.26	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	07_table_stream	basic	table_stream	True	10.07	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+camelot_stream	07_table_stream	basic	table_stream	True	9.61	51.25	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	07_table_stream	basic	table_stream	True	262.37	51.25	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+img2table	07_table_stream	basic	table_stream	True	260.66	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+pdfplumber	07_table_stream	basic	table_stream	True	7.63	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pymupdf	07_table_stream	basic	table_stream	True	6.1	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pdfminer.six	07_table_stream	basic	table_stream	True	5.49	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	07_table_stream	basic	table_stream	True	1.2	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	07_table_stream	basic	table_stream	True	1.15	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	07_table_stream	basic	table_stream	True	1321.68	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	08_table_partial_border	basic	table_partial_border	True	204.35	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	08_table_partial_border	basic	table_partial_border	True	8.83	47.0833	83.3333	0.8333	0.8333				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_stream	08_table_partial_border	basic	table_partial_border	True	3.79	95.8333	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_auto	08_table_partial_border	basic	table_partial_border	True	480.96	47.0833	83.3333	0.8333	0.8333				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+img2table	08_table_partial_border	basic	table_partial_border	True	254.38	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+pdfplumber	08_table_partial_border	basic	table_partial_border	True	4.6	51.25	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True	100.0	1.0	True				
+pymupdf	08_table_partial_border	basic	table_partial_border	True	4.06	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pdfminer.six	08_table_partial_border	basic	table_partial_border	True	8.36	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	08_table_partial_border	basic	table_partial_border	True	2.22	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	08_table_partial_border	basic	table_partial_border	True	1.47	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	08_table_partial_border	basic	table_partial_border	True	544.42	47.0833	83.3333	0.8333	0.8333				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+pdfparser	09_table_complex	basic	table_complex	True	15.88	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	09_table_complex	basic	table_complex	True	15.07	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	09_table_complex	basic	table_complex	True	5.92	48.0	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	09_table_complex	basic	table_complex	True	687.18	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	09_table_complex	basic	table_complex	True	445.38	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	09_table_complex	basic	table_complex	True	8.89	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	09_table_complex	basic	table_complex	True	14.89	99.0588	100.0	1.0	1.0				98.8235	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9706	0.9706	0.9706	1.0	True	100.0	1.0	True				
+pdfminer.six	09_table_complex	basic	table_complex	True	13.81	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	09_table_complex	basic	table_complex	True	2.88	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	09_table_complex	basic	table_complex	True	1.48	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	09_table_complex	basic	table_complex	True	506.14	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	10_mixed_document	basic	mixed_document	True	14.75	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	10_mixed_document	basic	mixed_document	True	10.65	85.0	60.0	0.6	0.6				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	10_mixed_document	basic	mixed_document	True	3.27	85.0	60.0	0.6	0.6				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_auto	10_mixed_document	basic	mixed_document	True	506.93	85.0	60.0	0.6	0.6				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	10_mixed_document	basic	mixed_document	True	461.17	85.0	60.0	0.6	0.6				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	10_mixed_document	basic	mixed_document	True	5.07	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	10_mixed_document	basic	mixed_document	True	6.16	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pdfminer.six	10_mixed_document	basic	mixed_document	True	9.85	50.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	10_mixed_document	basic	mixed_document	True	1.55	50.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	10_mixed_document	basic	mixed_document	True	1.22	37.5	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	10_mixed_document	basic	mixed_document	True	463.1	85.0	60.0	0.6	0.6				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	11_rotated_page	basic	rotated_page	True	13.02	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+camelot_lattice	11_rotated_page	basic	rotated_page	True	9.83	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+camelot_stream	11_rotated_page	basic	rotated_page	True	4.05	100.0	100.0	1.0	1.0				0.0	0.0	0.0	1.0	0	2								False							
+camelot_auto	11_rotated_page	basic	rotated_page	True	518.08	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+img2table	11_rotated_page	basic	rotated_page	True	352.19	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+pdfplumber	11_rotated_page	basic	rotated_page	True	2.96	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pymupdf	11_rotated_page	basic	rotated_page	True	5.1	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pdfminer.six	11_rotated_page	basic	rotated_page	True	5.07	50.0	50.0	0.5	0.5				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdf	11_rotated_page	basic	rotated_page	True	1.4	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdfium2	11_rotated_page	basic	rotated_page	True	1.54	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False							
+tabula	11_rotated_page	basic	rotated_page	True	1282.58	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+pdfparser	12_encrypted_password	basic	encrypted_password	False	10.85	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0																	RuntimeError: password decrypt not in Phase U
+camelot_lattice	12_encrypted_password	basic	encrypted_password	True	23.66	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+camelot_stream	12_encrypted_password	basic	encrypted_password	True	5.78	100.0	100.0	1.0	1.0				0.0	0.0	0.0	1.0	0	1								False							
+camelot_auto	12_encrypted_password	basic	encrypted_password	True	18.42	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+img2table	12_encrypted_password	basic	encrypted_password	False	108.58	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0																	RuntimeError: pypdfium2._helpers.misc.PdfiumError: Failed to load document (PDFium: Incorrect password error).
+pdfplumber	12_encrypted_password	basic	encrypted_password	True	4.75	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pymupdf	12_encrypted_password	basic	encrypted_password	True	26.48	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pdfminer.six	12_encrypted_password	basic	encrypted_password	True	5.34	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdf	12_encrypted_password	basic	encrypted_password	True	4.05	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdfium2	12_encrypted_password	basic	encrypted_password	True	4.76	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False							
+tabula	12_encrypted_password	basic	encrypted_password	True	1552.96	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+pdfparser	20_bank_statement_multipage	stress	bank_statement	True	17.14	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1							1.0	False	100.0	1.0	True				
+camelot_lattice	20_bank_statement_multipage	stress	bank_statement	True	106.88	71.9683	42.8571	0.4286	0.4286				84.4444	0.6667	0.5	1.0	1	2							1.0	False							
+camelot_stream	20_bank_statement_multipage	stress	bank_statement	True	382.78	79.381	85.7143	0.8571	0.8571				76.6667	0.5	0.3333	1.0	1	3							1.0	False							
+camelot_auto	20_bank_statement_multipage	stress	bank_statement	True	1129.09	71.9683	42.8571	0.4286	0.4286				84.4444	0.6667	0.5	1.0	1	2							1.0	False							
+img2table	20_bank_statement_multipage	stress	bank_statement	True	633.92	59.5238	42.8571	0.4286	0.4286				66.6667	0.6667	0.5	1.0	1	2							0.6667	False							
+pdfplumber	20_bank_statement_multipage	stress	bank_statement	True	140.54	89.1111	100.0	1.0	1.0				84.4444	0.6667	0.5	1.0	1	2							1.0	False	100.0	1.0	True				
+pymupdf	20_bank_statement_multipage	stress	bank_statement	True	198.44	76.6667	100.0	1.0	1.0				66.6667	0.6667	0.5	1.0	1	2							0.6667	False	100.0	1.0	True				
+pdfminer.six	20_bank_statement_multipage	stress	bank_statement	True	212.1	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0							0.0	False	100.0	1.0	True				
+pypdf	20_bank_statement_multipage	stress	bank_statement	True	17.35	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0							0.0	False	100.0	1.0	True				
+pypdfium2	20_bank_statement_multipage	stress	bank_statement	True	5.01	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0							0.0	False							
+tabula	20_bank_statement_multipage	stress	bank_statement	True	785.83	71.9683	42.8571	0.4286	0.4286				84.4444	0.6667	0.5	1.0	1	2							1.0	False							
+pdfparser	21_table_overflow_cells	stress	table_overflow	True	15.7	89.5385	100.0	1.0	1.0				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True	100.0	1.0	True				
+camelot_lattice	21_table_overflow_cells	stress	table_overflow	True	37.13	85.5385	80.0	0.8	0.8				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True							
+camelot_stream	21_table_overflow_cells	stress	table_overflow	True	34.85	48.0	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	21_table_overflow_cells	stress	table_overflow	True	465.53	85.5385	80.0	0.8	0.8				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True							
+img2table	21_table_overflow_cells	stress	table_overflow	True	446.89	85.5385	80.0	0.8	0.8				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True							
+pdfplumber	21_table_overflow_cells	stress	table_overflow	True	93.24	89.5385	100.0	1.0	1.0				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True	100.0	1.0	True				
+pymupdf	21_table_overflow_cells	stress	table_overflow	True	93.5	89.5385	100.0	1.0	1.0				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	0.5	True	100.0	1.0	True				
+pdfminer.six	21_table_overflow_cells	stress	table_overflow	True	40.3	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	21_table_overflow_cells	stress	table_overflow	True	3.23	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	21_table_overflow_cells	stress	table_overflow	True	2.14	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	21_table_overflow_cells	stress	table_overflow	True	547.43	85.5385	80.0	0.8	0.8				86.9231	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.6731	0.6731	0.6731	1.0	True							
+pdfparser	22_table_merged_headers	stress	table_merged_headers	True	14.57	99.1579	100.0	1.0	1.0				98.9474	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9737	0.9737	0.9737	1.0	True	100.0	1.0	True				
+camelot_lattice	22_table_merged_headers	stress	table_merged_headers	True	18.32	96.6579	87.5	0.875	0.875				98.9474	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9737	0.9737	0.9737	1.0	True							
+camelot_stream	22_table_merged_headers	stress	table_merged_headers	True	15.1	45.5	87.5	0.875	0.875				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	22_table_merged_headers	stress	table_merged_headers	True	461.5	96.6579	87.5	0.875	0.875				98.9474	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9737	0.9737	0.9737	1.0	True							
+img2table	22_table_merged_headers	stress	table_merged_headers	True	399.34	95.1	87.5	0.875	0.875				97.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.925	0.881	0.9737	1.0	True							
+pdfplumber	22_table_merged_headers	stress	table_merged_headers	True	14.76	99.1579	100.0	1.0	1.0				98.9474	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9737	0.9737	0.9737	1.0	True	100.0	1.0	True				
+pymupdf	22_table_merged_headers	stress	table_merged_headers	True	18.67	95.7895	100.0	1.0	1.0				94.7368	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8684	0.8684	0.8684	0.8	True	100.0	1.0	True				
+pdfminer.six	22_table_merged_headers	stress	table_merged_headers	True	25.01	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	22_table_merged_headers	stress	table_merged_headers	True	2.1	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	22_table_merged_headers	stress	table_merged_headers	True	1.22	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	22_table_merged_headers	stress	table_merged_headers	True	476.35	94.9737	87.5	0.875	0.875				96.8421	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9211	0.9211	0.9211	1.0	True							
+pdfparser	23_side_by_side_tables	stress	side_by_side_tables	True	16.1	98.2222	100.0	1.0	1.0				97.7778	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.9444	0.9444	0.9444	1.0	True	100.0	1.0	True				
+camelot_lattice	23_side_by_side_tables	stress	side_by_side_tables	True	13.29	95.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	23_side_by_side_tables	stress	side_by_side_tables	True	7.1	46.1111	75.0	0.75	0.75				38.8889	0.6667	1.0	0.5	2	1	0.0	0.0	0.0	0.3889	0.3889	0.3889	1.0	True							
+camelot_auto	23_side_by_side_tables	stress	side_by_side_tables	True	397.86	95.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	23_side_by_side_tables	stress	side_by_side_tables	True	459.41	95.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	23_side_by_side_tables	stress	side_by_side_tables	True	7.13	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	23_side_by_side_tables	stress	side_by_side_tables	True	10.68	96.4444	100.0	1.0	1.0				95.5556	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.8889	0.8889	0.8889	0.5	True	100.0	1.0	True				
+pdfminer.six	23_side_by_side_tables	stress	side_by_side_tables	True	8.0	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	23_side_by_side_tables	stress	side_by_side_tables	True	1.55	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	23_side_by_side_tables	stress	side_by_side_tables	True	1.64	20.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	23_side_by_side_tables	stress	side_by_side_tables	True	325.72	95.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	24_invoice_line_items	stress	invoice	True	15.4	96.0	100.0	1.0	1.0				94.6667	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8667	0.8667	0.8667	0.8	True	100.0	1.0	True				
+camelot_lattice	24_invoice_line_items	stress	invoice	True	14.51	64.3238	50.0	0.5	0.5				69.0984	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8525	0.8387	0.8667	1.0	True							
+camelot_stream	24_invoice_line_items	stress	invoice	True	19.17	38.75	50.0	0.5	0.5				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	24_invoice_line_items	stress	invoice	True	503.61	64.3238	50.0	0.5	0.5				69.0984	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8525	0.8387	0.8667	1.0	True							
+img2table	24_invoice_line_items	stress	invoice	True	457.25	39.6591	50.0	0.5	0.5				36.2121	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.0303	0.0278	0.0333	0.8	True							
+pdfplumber	24_invoice_line_items	stress	invoice	True	15.93	76.4113	100.0	1.0	1.0				68.5484	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8387	0.8125	0.8667	1.0	True	100.0	1.0	True				
+pymupdf	24_invoice_line_items	stress	invoice	True	22.06	76.4113	100.0	1.0	1.0				68.5484	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8387	0.8125	0.8667	0.4	True	100.0	1.0	True				
+pdfminer.six	24_invoice_line_items	stress	invoice	True	21.61	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	24_invoice_line_items	stress	invoice	True	3.08	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	24_invoice_line_items	stress	invoice	True	1.46	25.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	24_invoice_line_items	stress	invoice	True	417.0	63.9113	50.0	0.5	0.5				68.5484	1.0	1.0	1.0	1	1	0.0	0.0	1.0	0.8387	0.8125	0.8667	1.0	True							
+pdfparser	25_dense_numeric_grid	stress	dense_numeric	True	22.62	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	25_dense_numeric_grid	stress	dense_numeric	True	402.58	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	25_dense_numeric_grid	stress	dense_numeric	True	332.12	41.0	75.0	0.75	0.75				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	25_dense_numeric_grid	stress	dense_numeric	True	772.22	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	25_dense_numeric_grid	stress	dense_numeric	True	484.79	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	25_dense_numeric_grid	stress	dense_numeric	True	102.07	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	25_dense_numeric_grid	stress	dense_numeric	True	130.23	99.9086	100.0	1.0	1.0				99.8925	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9973	0.9973	0.9973	0.6667	True	100.0	1.0	True				
+pdfminer.six	25_dense_numeric_grid	stress	dense_numeric	True	598.66	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	25_dense_numeric_grid	stress	dense_numeric	True	12.7	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	25_dense_numeric_grid	stress	dense_numeric	True	2.15	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	25_dense_numeric_grid	stress	dense_numeric	True	430.84	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	26_watermark_overlap	stress	watermark_overlap	True	301.32	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+camelot_lattice	26_watermark_overlap	stress	watermark_overlap	True	9.89	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+camelot_stream	26_watermark_overlap	stress	watermark_overlap	True	8.36	50.0	50.0	0.5	0.5				0.0	0.0	0.0	1.0	0	1								False							
+camelot_auto	26_watermark_overlap	stress	watermark_overlap	True	318.72	25.0	25.0	0.25	0.25				0.0	0.0	0.0	1.0	0	1								False							
+img2table	26_watermark_overlap	stress	watermark_overlap	True	250.53	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+pdfplumber	26_watermark_overlap	stress	watermark_overlap	True	4.17	75.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pymupdf	26_watermark_overlap	stress	watermark_overlap	True	5.71	75.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pdfminer.six	26_watermark_overlap	stress	watermark_overlap	True	10.34	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdf	26_watermark_overlap	stress	watermark_overlap	True	1.11	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	0	0								False	100.0	1.0	True				
+pypdfium2	26_watermark_overlap	stress	watermark_overlap	True	1.12	75.0	75.0	0.75	0.75				100.0	1.0	1.0	1.0	0	0								False							
+tabula	26_watermark_overlap	stress	watermark_overlap	True	1331.6	0.0	0.0	0.0	0.0				100.0	1.0	1.0	1.0	0	0								False							
+pdfparser	27_table_with_footnotes	stress	table_footnotes	True	11.85	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	27_table_with_footnotes	stress	table_footnotes	True	11.96	82.0	40.0	0.4	0.4				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	27_table_with_footnotes	stress	table_footnotes	True	10.53	42.5	60.0	0.6	0.6				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	27_table_with_footnotes	stress	table_footnotes	True	388.57	82.0	40.0	0.4	0.4				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	27_table_with_footnotes	stress	table_footnotes	True	453.85	82.0	40.0	0.4	0.4				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	27_table_with_footnotes	stress	table_footnotes	True	6.54	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	27_table_with_footnotes	stress	table_footnotes	True	8.6	96.2667	100.0	1.0	1.0				94.6667	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8667	0.8667	0.8667	0.5	True	100.0	1.0	True				
+pdfminer.six	27_table_with_footnotes	stress	table_footnotes	True	10.47	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	27_table_with_footnotes	stress	table_footnotes	True	1.45	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	27_table_with_footnotes	stress	table_footnotes	True	1.16	30.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	27_table_with_footnotes	stress	table_footnotes	True	460.56	82.0	40.0	0.4	0.4				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	50_multi_table_stacked_page	hard	multi_table_stacked	True	15.33	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	50_multi_table_stacked_page	hard	multi_table_stacked	True	20.45	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	50_multi_table_stacked_page	hard	multi_table_stacked	True	16.77	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_auto	50_multi_table_stacked_page	hard	multi_table_stacked	True	460.27	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	50_multi_table_stacked_page	hard	multi_table_stacked	True	413.96	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	50_multi_table_stacked_page	hard	multi_table_stacked	True	14.83	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	50_multi_table_stacked_page	hard	multi_table_stacked	True	22.49	98.1455	100.0	1.0	1.0				97.8182	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.9455	0.9455	0.9455	0.9167	True	100.0	1.0	True				
+pdfminer.six	50_multi_table_stacked_page	hard	multi_table_stacked	True	20.98	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	50_multi_table_stacked_page	hard	multi_table_stacked	True	2.19	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	50_multi_table_stacked_page	hard	multi_table_stacked	True	1.52	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	50_multi_table_stacked_page	hard	multi_table_stacked	True	324.96	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	51_multi_table_multipage	hard	multi_table_multipage	True	12.37	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	4	4	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	51_multi_table_multipage	hard	multi_table_multipage	True	13.01	93.5714	57.1429	0.5714	0.5714				100.0	1.0	1.0	1.0	4	4	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	51_multi_table_multipage	hard	multi_table_multipage	True	7.9	59.4713	28.5714	0.2857	0.2857				64.9242	0.6667	1.0	0.5	4	2	0.5	0.5	0.5	0.7273	1.0	0.5714	1.0	True							
+camelot_auto	51_multi_table_multipage	hard	multi_table_multipage	True	805.84	93.5714	57.1429	0.5714	0.5714				100.0	1.0	1.0	1.0	4	4	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	51_multi_table_multipage	hard	multi_table_multipage	True	448.18	93.5714	57.1429	0.5714	0.5714				100.0	1.0	1.0	1.0	4	4	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	51_multi_table_multipage	hard	multi_table_multipage	True	11.73	97.5714	100.0	1.0	1.0				97.1429	1.0	1.0	1.0	4	4	1.0	1.0	1.0	0.9286	0.9286	0.9286	1.0	True	100.0	1.0	True				
+pymupdf	51_multi_table_multipage	hard	multi_table_multipage	True	20.63	96.3571	100.0	1.0	1.0				95.7143	1.0	1.0	1.0	4	4	1.0	1.0	1.0	0.8929	0.8929	0.8929	0.9167	True	100.0	1.0	True				
+pdfminer.six	51_multi_table_multipage	hard	multi_table_multipage	True	14.32	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	4	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	51_multi_table_multipage	hard	multi_table_multipage	True	2.35	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	4	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	51_multi_table_multipage	hard	multi_table_multipage	True	1.24	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	4	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	51_multi_table_multipage	hard	multi_table_multipage	True	312.8	85.6429	28.5714	0.2857	0.2857				95.7143	1.0	1.0	1.0	4	4	1.0	1.0	1.0	0.8929	0.8929	0.8929	1.0	True							
+pdfparser	52_page_border_noise	hard	page_border_noise	True	12.23	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	52_page_border_noise	hard	page_border_noise	True	10.57	90.0	33.3333	0.3333	0.3333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	52_page_border_noise	hard	page_border_noise	True	3.62	90.0	33.3333	0.3333	0.3333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_auto	52_page_border_noise	hard	page_border_noise	True	378.64	44.75	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+img2table	52_page_border_noise	hard	page_border_noise	True	444.45	90.0	33.3333	0.3333	0.3333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	52_page_border_noise	hard	page_border_noise	True	6.27	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	52_page_border_noise	hard	page_border_noise	True	8.05	98.3	100.0	1.0	1.0				98.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.95	0.95	0.95	0.9167	True	100.0	1.0	True				
+pdfminer.six	52_page_border_noise	hard	page_border_noise	True	6.42	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	52_page_border_noise	hard	page_border_noise	True	1.32	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	52_page_border_noise	hard	page_border_noise	True	1.23	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	52_page_border_noise	hard	page_border_noise	True	328.22	35.9301	100.0	1.0	1.0				24.6237	0.6667	0.5	1.0	1	2	0.0	0.0	1.0	0.0323	0.0238	0.05	1.0	True							
+pdfparser	53_column_span_header	hard	column_span_header	True	10.51	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	53_column_span_header	hard	column_span_header	True	11.35	97.5	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True							
+camelot_stream	53_column_span_header	hard	column_span_header	True	6.66	42.25	83.3333	0.8333	0.8333				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	0.8333	True							
+camelot_auto	53_column_span_header	hard	column_span_header	True	398.38	97.5	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True							
+img2table	53_column_span_header	hard	column_span_header	True	407.12	95.8	83.3333	0.8333	0.8333				98.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.95	0.9048	1.0	0.8333	True							
+pdfplumber	53_column_span_header	hard	column_span_header	True	11.65	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True	100.0	1.0	True				
+pymupdf	53_column_span_header	hard	column_span_header	True	12.04	95.5263	100.0	1.0	1.0				94.7368	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8684	0.8684	0.8684	0.8333	True	100.0	1.0	True				
+pdfminer.six	53_column_span_header	hard	column_span_header	True	18.0	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	53_column_span_header	hard	column_span_header	True	4.28	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	53_column_span_header	hard	column_span_header	True	1.22	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	53_column_span_header	hard	column_span_header	True	282.17	95.7105	83.3333	0.8333	0.8333				97.8947	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9474	0.9474	0.9474	0.8333	True							
+pdfparser	54_row_span_categories	hard	row_span_categories	True	10.0	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	54_row_span_categories	hard	row_span_categories	True	10.38	97.5	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True							
+camelot_stream	54_row_span_categories	hard	row_span_categories	True	8.68	44.75	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	0.8333	True							
+camelot_auto	54_row_span_categories	hard	row_span_categories	True	403.0	97.5	83.3333	0.8333	0.8333				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True							
+img2table	54_row_span_categories	hard	row_span_categories	True	430.46	95.2333	83.3333	0.8333	0.8333				97.3333	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9333	0.875	1.0	0.8333	True							
+pdfplumber	54_row_span_categories	hard	row_span_categories	True	12.2	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	0.8333	True	100.0	1.0	True				
+pymupdf	54_row_span_categories	hard	row_span_categories	True	10.52	93.9286	100.0	1.0	1.0				92.8571	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8214	0.8214	0.8214	0.8333	True	100.0	1.0	True				
+pdfminer.six	54_row_span_categories	hard	row_span_categories	True	10.82	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	54_row_span_categories	hard	row_span_categories	True	1.74	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	54_row_span_categories	hard	row_span_categories	True	1.13	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	54_row_span_categories	hard	row_span_categories	True	297.03	93.8571	83.3333	0.8333	0.8333				95.7143	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8929	0.8929	0.8929	0.8333	True							
+pdfparser	55_gap_broken_corners	hard	gap_broken_corners	True	13.7	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	55_gap_broken_corners	hard	gap_broken_corners	True	8.52	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+camelot_stream	55_gap_broken_corners	hard	gap_broken_corners	True	4.3	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_auto	55_gap_broken_corners	hard	gap_broken_corners	True	227.92	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	55_gap_broken_corners	hard	gap_broken_corners	True	236.96	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+pdfplumber	55_gap_broken_corners	hard	gap_broken_corners	True	11.77	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	55_gap_broken_corners	hard	gap_broken_corners	True	12.2	96.6	100.0	1.0	1.0				96.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9	0.9	0.9	0.9167	True	100.0	1.0	True				
+pdfminer.six	55_gap_broken_corners	hard	gap_broken_corners	True	8.06	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	55_gap_broken_corners	hard	gap_broken_corners	True	1.37	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	55_gap_broken_corners	hard	gap_broken_corners	True	1.14	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	55_gap_broken_corners	hard	gap_broken_corners	True	1025.99	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	17.48	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	13.86	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	4.86	50.9129	33.3333	0.3333	0.3333				54.0152	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.4545	1.0	0.2941	0.3333	True							
+camelot_auto	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	447.58	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	417.23	94.0	66.6667	0.6667	0.6667				98.8235	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.9706	0.9706	0.9706	0.9167	True							
+pdfplumber	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	8.11	98.0	100.0	1.0	1.0				97.6471	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.9412	0.9412	0.9412	0.9167	True	100.0	1.0	True				
+pymupdf	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	12.76	97.0	100.0	1.0	1.0				96.4706	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.9118	0.9118	0.9118	0.9167	True	100.0	1.0	True				
+pdfminer.six	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	8.42	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	1.43	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	1.11	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	56_stacked_uneven_tables	hard	stacked_uneven_tables	True	279.71	82.0	0.0	0.0	0.0				96.4706	1.0	1.0	1.0	2	2	1.0	1.0	1.0	0.9118	0.9118	0.9118	0.9167	True							
+pdfparser	57_wide_statistical_grid	hard	wide_statistical_grid	True	14.86	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	57_wide_statistical_grid	hard	wide_statistical_grid	True	62.02	97.8571	85.7143	0.8571	0.8571				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	57_wide_statistical_grid	hard	wide_statistical_grid	True	73.3	44.75	100.0	1.0	1.0				35.0	1.0	1.0	1.0	1	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	57_wide_statistical_grid	hard	wide_statistical_grid	True	528.72	97.8571	85.7143	0.8571	0.8571				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	57_wide_statistical_grid	hard	wide_statistical_grid	True	405.54	97.8571	85.7143	0.8571	0.8571				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	57_wide_statistical_grid	hard	wide_statistical_grid	True	38.08	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	57_wide_statistical_grid	hard	wide_statistical_grid	True	22.01	99.3462	100.0	1.0	1.0				99.2308	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.9808	0.9808	0.9808	1.0	True	100.0	1.0	True				
+pdfminer.six	57_wide_statistical_grid	hard	wide_statistical_grid	True	146.37	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	57_wide_statistical_grid	hard	wide_statistical_grid	True	6.73	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	57_wide_statistical_grid	hard	wide_statistical_grid	True	1.44	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	57_wide_statistical_grid	hard	wide_statistical_grid	True	355.98	97.8571	85.7143	0.8571	0.8571				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	58_multipage_continued_table	hard	multipage_continued_table	True	13.0	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	58_multipage_continued_table	hard	multipage_continued_table	True	37.16	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	58_multipage_continued_table	hard	multipage_continued_table	True	24.47	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_auto	58_multipage_continued_table	hard	multipage_continued_table	True	1242.06	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	58_multipage_continued_table	hard	multipage_continued_table	True	581.13	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	58_multipage_continued_table	hard	multipage_continued_table	True	48.82	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	58_multipage_continued_table	hard	multipage_continued_table	True	49.04	99.1282	100.0	1.0	1.0				98.9744	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.9744	0.9744	0.9744	0.9167	True	100.0	1.0	True				
+pdfminer.six	58_multipage_continued_table	hard	multipage_continued_table	True	44.63	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	58_multipage_continued_table	hard	multipage_continued_table	True	4.78	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	58_multipage_continued_table	hard	multipage_continued_table	True	4.62	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	58_multipage_continued_table	hard	multipage_continued_table	True	376.55	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	59_stream_multi_region	hard	stream_multi_region	True	307.11	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	2	2	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	59_stream_multi_region	hard	stream_multi_region	True	14.73	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+camelot_stream	59_stream_multi_region	hard	stream_multi_region	True	7.9	34.8333	100.0	1.0	1.0				23.3333	0.6667	1.0	0.5	2	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	59_stream_multi_region	hard	stream_multi_region	True	270.21	65.0673	60.0	0.6	0.6				65.9615	1.0	1.0	1.0	2	2	0.5	0.5	0.5	0.4615	0.4565	0.4667	1.0	True							
+img2table	59_stream_multi_region	hard	stream_multi_region	True	265.7	0.0	0.0	0.0	0.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+pdfplumber	59_stream_multi_region	hard	stream_multi_region	True	6.73	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pymupdf	59_stream_multi_region	hard	stream_multi_region	True	7.31	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pdfminer.six	59_stream_multi_region	hard	stream_multi_region	True	11.89	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	59_stream_multi_region	hard	stream_multi_region	True	1.56	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	59_stream_multi_region	hard	stream_multi_region	True	1.18	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	59_stream_multi_region	hard	stream_multi_region	True	1088.88	65.1336	40.0	0.4	0.4				69.569	1.0	1.0	1.0	2	2	0.5	0.5	0.5	0.5517	0.5714	0.5333	1.0	True							
+pdfparser	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	15.07	66.7083	100.0	1.0	1.0				60.8333	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.625	1.0	0.4545	1.0	True	100.0	1.0	True				
+camelot_lattice	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	8.43	56.7083	33.3333	0.3333	0.3333				60.8333	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.625	1.0	0.4545	1.0	True							
+camelot_stream	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	11.61	24.8333	33.3333	0.3333	0.3333				23.3333	0.6667	1.0	0.5	2	1	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+camelot_auto	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	436.45	56.7083	33.3333	0.3333	0.3333				60.8333	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.625	1.0	0.4545	1.0	True							
+img2table	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	382.18	55.2917	33.3333	0.3333	0.3333				59.1667	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.5833	0.9333	0.4242	0.9167	True							
+pdfplumber	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	9.99	63.875	100.0	1.0	1.0				57.5	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.5417	0.8667	0.3939	0.9167	True	100.0	1.0	True				
+pymupdf	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	9.81	63.875	100.0	1.0	1.0				57.5	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.5417	0.8667	0.3939	0.9167	True	100.0	1.0	True				
+pdfminer.six	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	11.8	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	1.47	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	1.46	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	2	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	60_mixed_lattice_stream_page	hard	mixed_lattice_stream	True	292.11	48.875	0.0	0.0	0.0				57.5	0.6667	1.0	0.5	2	1	0.5	0.5	0.5	0.5417	0.8667	0.3939	0.9167	True							
+pdfparser	61_decorative_hline_noise	hard	decorative_hline_noise	True	12.82	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	61_decorative_hline_noise	hard	decorative_hline_noise	True	11.27	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	61_decorative_hline_noise	hard	decorative_hline_noise	True	3.48	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_auto	61_decorative_hline_noise	hard	decorative_hline_noise	True	410.51	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	61_decorative_hline_noise	hard	decorative_hline_noise	True	409.48	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfplumber	61_decorative_hline_noise	hard	decorative_hline_noise	True	5.63	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+pymupdf	61_decorative_hline_noise	hard	decorative_hline_noise	True	9.3	96.2222	100.0	1.0	1.0				95.5556	1.0	1.0	1.0	1	1	1.0	1.0	1.0	0.8889	0.8889	0.8889	0.8333	True	100.0	1.0	True				
+pdfminer.six	61_decorative_hline_noise	hard	decorative_hline_noise	True	6.43	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	61_decorative_hline_noise	hard	decorative_hline_noise	True	1.32	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	61_decorative_hline_noise	hard	decorative_hline_noise	True	1.1	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	1	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	61_decorative_hline_noise	hard	decorative_hline_noise	True	332.54	95.0	66.6667	0.6667	0.6667				100.0	1.0	1.0	1.0	1	1	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+pdfparser	62_two_close_grids	hard	two_close_grids	True	14.8	100.0	100.0	1.0	1.0				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True	100.0	1.0	True				
+camelot_lattice	62_two_close_grids	hard	two_close_grids	True	14.55	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+camelot_stream	62_two_close_grids	hard	two_close_grids	True	5.8	29.875	100.0	1.0	1.0				17.5	0.5	1.0	0.3333	3	1	0.0	0.0	0.0	0.0	0.0	0.0	1.0	True							
+camelot_auto	62_two_close_grids	hard	two_close_grids	True	392.42	96.25	75.0	0.75	0.75				100.0	1.0	1.0	1.0	3	3	1.0	1.0	1.0	1.0	1.0	1.0	1.0	True							
+img2table	62_two_close_grids	hard	two_close_grids	True	404.18	93.8214	75.0	0.75	0.75				97.1429	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.9286	0.9286	0.9286	0.9167	True							
+pdfplumber	62_two_close_grids	hard	two_close_grids	True	7.11	95.1429	100.0	1.0	1.0				94.2857	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.8571	0.8571	0.8571	0.9167	True	100.0	1.0	True				
+pymupdf	62_two_close_grids	hard	two_close_grids	True	10.61	95.1429	100.0	1.0	1.0				94.2857	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.8571	0.8571	0.8571	0.9167	True	100.0	1.0	True				
+pdfminer.six	62_two_close_grids	hard	two_close_grids	True	11.12	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdf	62_two_close_grids	hard	two_close_grids	True	1.65	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True	100.0	1.0	True				
+pypdfium2	62_two_close_grids	hard	two_close_grids	True	1.15	15.0	100.0	1.0	1.0				0.0	0.0	0.0	0.0	3	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	True							
+tabula	62_two_close_grids	hard	two_close_grids	True	296.79	80.1429	0.0	0.0	0.0				94.2857	1.0	1.0	1.0	3	3	1.0	1.0	1.0	0.8571	0.8571	0.8571	0.9167	True							

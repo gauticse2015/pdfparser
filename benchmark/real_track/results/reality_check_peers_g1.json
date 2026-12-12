@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11T09:34:00.018913+00:00",
+  "generated_at": "2026-12-12T04:55:02.509414+00:00",
   "manifest": "/Users/gautam/Desktop/DataAnnotation/pdfparser/benchmark/real_track/manifests/real_structure_v0.json",
   "environment": {
     "schema": "pdfparser_env_record_v1",
-    "generated_at": "2026-12-11T09:34:00+00:00",
-    "commit": "964d722b52c79930a6c6be3b6ac05b06e32194f3",
+    "generated_at": "2026-12-12T04:55:02+00:00",
+    "commit": "a9336673637e16046d7516b9d6ddfc0b8f8e652e",
     "engine_sources_dirty": false,
     "engine_tree_hash": "7ecea370e2fff0be3c1d7eea149a0dd70afcfd4142f8a2a48129fa0ece28bdcf",
     "binary_sha256": "5c75ff181a520035492816c6d38db3e4740a6587d3fc27a1801445b197c8e154",
@@ -28,7 +28,13 @@
     "pdfparser_engine_v2",
     "camelot_lattice",
     "camelot_stream",
-    "pdfplumber"
+    "pdfplumber",
+    "camelot_auto",
+    "camelot_hybrid_vector",
+    "pymupdf",
+    "tabula_lattice",
+    "tabula_stream",
+    "img2table"
   ],
   "summary": {
     "pdfparser_auto": {
@@ -62,7 +68,7 @@
       "mean_det_f1": 0.787037037037037,
       "mean_shape": 0.4888888888888889,
       "mean_score_0_100": 63.37961537153155,
-      "wins_best_cell": 6
+      "wins_best_cell": 5
     },
     "camelot_stream": {
       "n_scored": 18,
@@ -85,6 +91,72 @@
       "mean_shape": 0.5222222222222223,
       "mean_score_0_100": 62.61361456468118,
       "wins_best_cell": 2
+    },
+    "camelot_auto": {
+      "n_scored": 18,
+      "n_error": 0,
+      "n_not_independent": 15,
+      "mean_cell_f1": 0.5075553502665358,
+      "mean_cell_f1_independent": 0.2509157509157509,
+      "mean_det_f1": 0.8425925925925926,
+      "mean_shape": 0.4666666666666667,
+      "mean_score_0_100": 63.35369686073638,
+      "wins_best_cell": 0
+    },
+    "camelot_hybrid_vector": {
+      "n_scored": 18,
+      "n_error": 0,
+      "n_not_independent": 15,
+      "mean_cell_f1": 0.682505475242597,
+      "mean_cell_f1_independent": 0.5036953877818318,
+      "mean_det_f1": 0.8592592592592593,
+      "mean_shape": 0.6555555555555556,
+      "mean_score_0_100": 70.09277510067915,
+      "wins_best_cell": 0
+    },
+    "pymupdf": {
+      "n_scored": 18,
+      "n_error": 0,
+      "n_not_independent": 0,
+      "mean_cell_f1": 0.5577063671257705,
+      "mean_cell_f1_independent": 0.5577063671257705,
+      "mean_det_f1": 0.8777777777777778,
+      "mean_shape": 0.4888888888888889,
+      "mean_score_0_100": 70.33095297826642,
+      "wins_best_cell": 1
+    },
+    "tabula_lattice": {
+      "n_scored": 18,
+      "n_error": 0,
+      "n_not_independent": 0,
+      "mean_cell_f1": 0.43165166964973584,
+      "mean_cell_f1_independent": 0.43165166964973584,
+      "mean_det_f1": 0.7596618357487923,
+      "mean_shape": 0.4222222222222222,
+      "mean_score_0_100": 53.38396064693966,
+      "wins_best_cell": 0
+    },
+    "tabula_stream": {
+      "n_scored": 18,
+      "n_error": 0,
+      "n_not_independent": 0,
+      "mean_cell_f1": 0.23704178787489166,
+      "mean_cell_f1_independent": 0.23704178787489166,
+      "mean_det_f1": 0.8981481481481483,
+      "mean_shape": 0.15555555555555556,
+      "mean_score_0_100": 49.799541077311204,
+      "wins_best_cell": 0
+    },
+    "img2table": {
+      "n_scored": 18,
+      "n_error": 0,
+      "n_not_independent": 0,
+      "mean_cell_f1": 0.49151149994569143,
+      "mean_cell_f1_independent": 0.49151149994569143,
+      "mean_det_f1": 0.8055555555555556,
+      "mean_shape": 0.4888888888888889,
+      "mean_score_0_100": 65.59667962781936,
+      "wins_best_cell": 0
     }
   },
   "documents": [
@@ -93,7 +165,9 @@
       "not_independent_for": [
         "camelot_lattice",
         "camelot_stream",
-        "pdfplumber"
+        "pdfplumber",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -523,25 +597,369 @@
           "score_0_100": 88.88030888030887,
           "n_pred": 1,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 0.9961389961389961,
+            "f1": 0.9980657640232108,
+            "tp": 258,
+            "fp": 0,
+            "fn": 1,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 0.9961389961389961,
+              "f1": 0.9980657640232108,
+              "tp": 258,
+              "fp": 0,
+              "fn": 1
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 1,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 99.92263056092843,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 0.9961389961389961,
+            "f1": 0.9980657640232108,
+            "tp": 258,
+            "fp": 0,
+            "fn": 1,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 0.9961389961389961,
+              "f1": 0.9980657640232108,
+              "tp": 258,
+              "fp": 0,
+              "fn": 1
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 1,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 99.92263056092843,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 259,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 259,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.722007722007722,
+            "recall": 0.722007722007722,
+            "f1": 0.722007722007722,
+            "tp": 187,
+            "fp": 72,
+            "fn": 72,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.722007722007722,
+              "recall": 0.722007722007722,
+              "f1": 0.722007722007722,
+              "tp": 187,
+              "fp": 72,
+              "fn": 72
+            },
+            "missed_cells": {
+              "whitespace_only": 72,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 88.88030888030887,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.4362934362934363,
+            "recall": 0.4362934362934363,
+            "f1": 0.4362934362934363,
+            "tp": 113,
+            "fp": 146,
+            "fn": 146,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.4362934362934363,
+              "recall": 0.4362934362934363,
+              "f1": 0.4362934362934363,
+              "tp": 113,
+              "fp": 146,
+              "fn": 146
+            },
+            "missed_cells": {
+              "whitespace_only": 72,
+              "glued": 36,
+              "wrong_column": 38,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 52.45173745173746,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 259,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 259,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.096,
-        "pdfparser_engine_v2": 0.084,
-        "camelot_lattice": 0.694,
-        "camelot_stream": 0.044,
-        "pdfplumber": 0.134
+        "pdfparser_auto": 0.125,
+        "pdfparser_engine_v2": 0.121,
+        "camelot_lattice": 0.789,
+        "camelot_stream": 0.062,
+        "pdfplumber": 0.242,
+        "camelot_auto": 11.245,
+        "camelot_hybrid_vector": 1.915,
+        "pymupdf": 3.208,
+        "tabula_lattice": 11.022,
+        "tabula_stream": 32.771,
+        "img2table": 2.491
       },
-      "best_cell_lib": "camelot_lattice",
-      "best_cell_f1": 0.9980657640232108
+      "best_cell_lib": "pymupdf",
+      "best_cell_f1": 1.0
     },
     {
       "id": "33_real_argentina_votes",
       "not_independent_for": [
         "camelot_lattice",
         "camelot_stream",
-        "pdfplumber"
+        "pdfplumber",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -1131,15 +1549,357 @@
           "score_0_100": 61.98991696322658,
           "n_pred": 1,
           "n_exp": 3
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 3,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 3,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 44,
+            "fn": 154,
+            "unmatched_pred_fp": 44,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 44,
+              "fn": 154
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 154
+            }
+          },
+          "score_0_100": 17.5,
+          "n_pred": 1,
+          "n_exp": 3
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 3,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.3333333333333333,
+            "col_accuracy": 0.3333333333333333,
+            "shape_exact_rate": 0.3333333333333333,
+            "n_gold_tables": 3,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.7426900584795322,
+            "recall": 0.8246753246753247,
+            "f1": 0.7815384615384615,
+            "tp": 127,
+            "fp": 44,
+            "fn": 27,
+            "unmatched_pred_fp": 44,
+            "row_tolerant": {
+              "precision": 0.7426900584795322,
+              "recall": 0.8246753246753247,
+              "f1": 0.7815384615384615,
+              "tp": 127,
+              "fp": 44,
+              "fn": 27
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 27
+            }
+          },
+          "score_0_100": 67.59487179487179,
+          "n_pred": 2,
+          "n_exp": 3
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 3,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.3333333333333333,
+            "col_accuracy": 0.3333333333333333,
+            "shape_exact_rate": 0.3333333333333333,
+            "n_gold_tables": 3,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9844961240310077,
+            "recall": 0.8246753246753247,
+            "f1": 0.8975265017667844,
+            "tp": 127,
+            "fp": 2,
+            "fn": 27,
+            "unmatched_pred_fp": 2,
+            "row_tolerant": {
+              "precision": 0.9844961240310077,
+              "recall": 0.8246753246753247,
+              "f1": 0.8975265017667844,
+              "tp": 127,
+              "fp": 2,
+              "fn": 27
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 27
+            }
+          },
+          "score_0_100": 72.2343934040047,
+          "n_pred": 2,
+          "n_exp": 3
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 3,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.3333333333333333,
+            "col_accuracy": 0.3333333333333333,
+            "shape_exact_rate": 0.3333333333333333,
+            "n_gold_tables": 3,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 0.8246753246753247,
+            "f1": 0.9039145907473309,
+            "tp": 127,
+            "fp": 0,
+            "fn": 27,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 0.8246753246753247,
+              "f1": 0.9039145907473309,
+              "tp": 127,
+              "fp": 0,
+              "fn": 27
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 27
+            }
+          },
+          "score_0_100": 61.98991696322658,
+          "n_pred": 1,
+          "n_exp": 3
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 3,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.3333333333333333,
+            "col_accuracy": 0.3333333333333333,
+            "shape_exact_rate": 0.3333333333333333,
+            "n_gold_tables": 3,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 0.8246753246753247,
+            "f1": 0.9039145907473309,
+            "tp": 127,
+            "fp": 0,
+            "fn": 27,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 0.8246753246753247,
+              "f1": 0.9039145907473309,
+              "tp": 127,
+              "fp": 0,
+              "fn": 27
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 27
+            }
+          },
+          "score_0_100": 61.98991696322658,
+          "n_pred": 1,
+          "n_exp": 3
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 3,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.3333333333333333,
+            "col_accuracy": 0.3333333333333333,
+            "shape_exact_rate": 0.3333333333333333,
+            "n_gold_tables": 3,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 0.8246753246753247,
+            "f1": 0.9039145907473309,
+            "tp": 127,
+            "fp": 0,
+            "fn": 27,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 0.8246753246753247,
+              "f1": 0.9039145907473309,
+              "tp": 127,
+              "fp": 0,
+              "fn": 27
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 27
+            }
+          },
+          "score_0_100": 61.98991696322658,
+          "n_pred": 1,
+          "n_exp": 3
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.01,
-        "pdfparser_engine_v2": 0.009,
-        "camelot_lattice": 0.217,
-        "camelot_stream": 0.054,
-        "pdfplumber": 0.061
+        "pdfparser_auto": 0.013,
+        "pdfparser_engine_v2": 0.013,
+        "camelot_lattice": 0.267,
+        "camelot_stream": 0.077,
+        "pdfplumber": 0.085,
+        "camelot_auto": 0.355,
+        "camelot_hybrid_vector": 0.085,
+        "pymupdf": 0.097,
+        "tabula_lattice": 0.313,
+        "tabula_stream": 1.267,
+        "img2table": 0.451
       },
       "best_cell_lib": "pdfparser_auto",
       "best_cell_f1": 0.9039145907473309
@@ -1149,7 +1909,9 @@
       "not_independent_for": [
         "camelot_lattice",
         "camelot_stream",
-        "pdfplumber"
+        "pdfplumber",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -1579,15 +2341,357 @@
           "score_0_100": 98.87323943661971,
           "n_pred": 1,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.8806366047745358,
+            "recall": 0.7867298578199052,
+            "f1": 0.8310387984981227,
+            "tp": 332,
+            "fp": 45,
+            "fn": 90,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.8806366047745358,
+              "recall": 0.7867298578199052,
+              "f1": 0.8310387984981227,
+              "tp": 332,
+              "fp": 45,
+              "fn": 90
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 45,
+              "wrong_column": 0,
+              "glued_other_column": 45,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 93.2415519399249,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.8806366047745358,
+            "recall": 0.7867298578199052,
+            "f1": 0.8310387984981227,
+            "tp": 332,
+            "fp": 45,
+            "fn": 90,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.8806366047745358,
+              "recall": 0.7867298578199052,
+              "f1": 0.8310387984981227,
+              "tp": 332,
+              "fp": 45,
+              "fn": 90
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 45,
+              "wrong_column": 0,
+              "glued_other_column": 45,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 93.2415519399249,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9627906976744186,
+            "recall": 0.981042654028436,
+            "f1": 0.971830985915493,
+            "tp": 414,
+            "fp": 16,
+            "fn": 8,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9627906976744186,
+              "recall": 0.981042654028436,
+              "f1": 0.971830985915493,
+              "tp": 414,
+              "fp": 16,
+              "fn": 8
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 8,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 98.87323943661971,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9627906976744186,
+            "recall": 0.981042654028436,
+            "f1": 0.971830985915493,
+            "tp": 414,
+            "fp": 16,
+            "fn": 8,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9627906976744186,
+              "recall": 0.981042654028436,
+              "f1": 0.971830985915493,
+              "tp": 414,
+              "fp": 16,
+              "fn": 8
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 3,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 5
+            }
+          },
+          "score_0_100": 98.87323943661971,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.4084507042253521,
+            "recall": 0.34360189573459715,
+            "f1": 0.3732303732303732,
+            "tp": 145,
+            "fp": 210,
+            "fn": 277,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.4084507042253521,
+              "recall": 0.34360189573459715,
+              "f1": 0.3732303732303732,
+              "tp": 145,
+              "fp": 210,
+              "fn": 277
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 67,
+              "wrong_column": 143,
+              "glued_other_column": 67,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 49.92921492921493,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9627906976744186,
+            "recall": 0.981042654028436,
+            "f1": 0.971830985915493,
+            "tp": 414,
+            "fp": 16,
+            "fn": 8,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9627906976744186,
+              "recall": 0.981042654028436,
+              "f1": 0.971830985915493,
+              "tp": 414,
+              "fp": 16,
+              "fn": 8
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 8,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 98.87323943661971,
+          "n_pred": 1,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.047,
-        "pdfparser_engine_v2": 0.046,
-        "camelot_lattice": 0.228,
-        "camelot_stream": 0.064,
-        "pdfplumber": 0.104
+        "pdfparser_auto": 0.064,
+        "pdfparser_engine_v2": 0.069,
+        "camelot_lattice": 0.291,
+        "camelot_stream": 0.08,
+        "pdfplumber": 0.166,
+        "camelot_auto": 2.677,
+        "camelot_hybrid_vector": 0.78,
+        "pymupdf": 0.875,
+        "tabula_lattice": 1.894,
+        "tabula_stream": 6.885,
+        "img2table": 1.031
       },
       "best_cell_lib": "pdfplumber",
       "best_cell_f1": 0.971830985915493
@@ -1597,7 +2701,9 @@
       "not_independent_for": [
         "camelot_lattice",
         "camelot_stream",
-        "pdfplumber"
+        "pdfplumber",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -2026,15 +3132,357 @@
           "score_0_100": 100.0,
           "n_pred": 1,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 43,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 43,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 43,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 43,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.8837209302325582,
+            "recall": 0.8837209302325582,
+            "f1": 0.8837209302325582,
+            "tp": 38,
+            "fp": 5,
+            "fn": 5,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.8837209302325582,
+              "recall": 0.8837209302325582,
+              "f1": 0.8837209302325582,
+              "tp": 38,
+              "fp": 5,
+              "fn": 5
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 5
+            }
+          },
+          "score_0_100": 95.34883720930233,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 43,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 43,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.023255813953488372,
+            "recall": 0.023255813953488372,
+            "f1": 0.02325581395348837,
+            "tp": 1,
+            "fp": 42,
+            "fn": 42,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.46511627906976744,
+              "recall": 0.46511627906976744,
+              "f1": 0.46511627906976744,
+              "tp": 20,
+              "fp": 23,
+              "fn": 23
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 1,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 20,
+              "elsewhere": 14,
+              "absent": 7
+            }
+          },
+          "score_0_100": 35.93023255813953,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.8571428571428571,
+            "recall": 0.9767441860465116,
+            "f1": 0.9130434782608695,
+            "tp": 42,
+            "fp": 7,
+            "fn": 1,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.8571428571428571,
+              "recall": 0.9767441860465116,
+              "f1": 0.9130434782608695,
+              "tp": 42,
+              "fp": 7,
+              "fn": 1
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 1
+            }
+          },
+          "score_0_100": 96.52173913043478,
+          "n_pred": 1,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.009,
-        "pdfparser_engine_v2": 0.007,
-        "camelot_lattice": 0.168,
-        "camelot_stream": 0.025,
-        "pdfplumber": 0.036
+        "pdfparser_auto": 0.011,
+        "pdfparser_engine_v2": 0.011,
+        "camelot_lattice": 0.214,
+        "camelot_stream": 0.031,
+        "pdfplumber": 0.049,
+        "camelot_auto": 0.443,
+        "camelot_hybrid_vector": 0.042,
+        "pymupdf": 0.063,
+        "tabula_lattice": 0.269,
+        "tabula_stream": 0.877,
+        "img2table": 0.357
       },
       "best_cell_lib": "camelot_lattice",
       "best_cell_f1": 1.0
@@ -2044,7 +3492,9 @@
       "not_independent_for": [
         "camelot_lattice",
         "camelot_stream",
-        "pdfplumber"
+        "pdfplumber",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -2561,15 +4011,357 @@
           "score_0_100": 32.196969696969695,
           "n_pred": 20,
           "n_exp": 2
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 59,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 59,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.5,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.5,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.23225806451612904,
+            "recall": 0.6101694915254238,
+            "f1": 0.33644859813084116,
+            "tp": 36,
+            "fp": 119,
+            "fn": 23,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.2838709677419355,
+              "recall": 0.7457627118644068,
+              "f1": 0.411214953271028,
+              "tp": 44,
+              "fp": 111,
+              "fn": 15
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 10,
+              "elsewhere": 0,
+              "absent": 13
+            }
+          },
+          "score_0_100": 60.95794392523365,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.5,
+            "col_accuracy": 0.5,
+            "shape_exact_rate": 0.5,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.421875,
+            "recall": 0.4576271186440678,
+            "f1": 0.43902439024390244,
+            "tp": 27,
+            "fp": 37,
+            "fn": 32,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.4375,
+              "recall": 0.4745762711864407,
+              "f1": 0.45528455284552843,
+              "tp": 28,
+              "fp": 36,
+              "fn": 31
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 9,
+              "glued_other_column": 2,
+              "split_across_columns": 0,
+              "row_shift": 1,
+              "elsewhere": 19,
+              "absent": 1
+            }
+          },
+          "score_0_100": 65.0609756097561,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 21,
+            "tp": 2,
+            "fp": 19,
+            "fn": 0,
+            "precision": 0.09523809523809523,
+            "recall": 1.0,
+            "f1": 0.17391304347826084,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 21,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.01875,
+            "recall": 0.05084745762711865,
+            "f1": 0.0273972602739726,
+            "tp": 3,
+            "fp": 157,
+            "fn": 56,
+            "unmatched_pred_fp": 51,
+            "row_tolerant": {
+              "precision": 0.06875,
+              "recall": 0.1864406779661017,
+              "f1": 0.1004566210045662,
+              "tp": 11,
+              "fp": 149,
+              "fn": 48
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 15,
+              "glued_other_column": 2,
+              "split_across_columns": 0,
+              "row_shift": 12,
+              "elsewhere": 24,
+              "absent": 3
+            }
+          },
+          "score_0_100": 7.182846932698032,
+          "n_pred": 21,
+          "n_exp": 2
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.022900763358778626,
+            "recall": 0.05084745762711865,
+            "f1": 0.031578947368421054,
+            "tp": 3,
+            "fp": 128,
+            "fn": 56,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.04580152671755725,
+              "recall": 0.1016949152542373,
+              "f1": 0.06315789473684211,
+              "tp": 6,
+              "fp": 125,
+              "fn": 53
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 1,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 6,
+              "elsewhere": 5,
+              "absent": 44
+            }
+          },
+          "score_0_100": 36.26315789473684,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.7397260273972602,
+            "recall": 0.9152542372881356,
+            "f1": 0.818181818181818,
+            "tp": 54,
+            "fp": 19,
+            "fn": 5,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.7397260273972602,
+              "recall": 0.9152542372881356,
+              "f1": 0.818181818181818,
+              "tp": 54,
+              "fp": 19,
+              "fn": 5
+            },
+            "missed_cells": {
+              "whitespace_only": 1,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 1,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 3
+            }
+          },
+          "score_0_100": 92.72727272727272,
+          "n_pred": 2,
+          "n_exp": 2
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.009,
-        "pdfparser_engine_v2": 0.007,
-        "camelot_lattice": 0.215,
-        "camelot_stream": 0.041,
-        "pdfplumber": 0.077
+        "pdfparser_auto": 0.014,
+        "pdfparser_engine_v2": 0.012,
+        "camelot_lattice": 0.291,
+        "camelot_stream": 0.053,
+        "pdfplumber": 0.104,
+        "camelot_auto": 0.568,
+        "camelot_hybrid_vector": 0.06,
+        "pymupdf": 0.108,
+        "tabula_lattice": 0.368,
+        "tabula_stream": 1.054,
+        "img2table": 0.38
       },
       "best_cell_lib": "camelot_lattice",
       "best_cell_f1": 1.0
@@ -2579,7 +4371,9 @@
       "not_independent_for": [
         "camelot_lattice",
         "camelot_stream",
-        "pdfplumber"
+        "pdfplumber",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -3009,15 +4803,357 @@
           "score_0_100": 0.0,
           "n_pred": 0,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.21866666666666668,
+            "recall": 0.23295454545454544,
+            "f1": 0.22558459422283356,
+            "tp": 82,
+            "fp": 293,
+            "fn": 270,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9066666666666666,
+              "recall": 0.9659090909090909,
+              "f1": 0.9353507565337001,
+              "tp": 340,
+              "fp": 35,
+              "fn": 12
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 1,
+              "wrong_column": 24,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 233,
+              "elsewhere": 1,
+              "absent": 11
+            }
+          },
+          "score_0_100": 44.02338376891334,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.21866666666666668,
+            "recall": 0.23295454545454544,
+            "f1": 0.22558459422283356,
+            "tp": 82,
+            "fp": 293,
+            "fn": 270,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9066666666666666,
+              "recall": 0.9659090909090909,
+              "f1": 0.9353507565337001,
+              "tp": 340,
+              "fp": 35,
+              "fn": 12
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 1,
+              "wrong_column": 24,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 233,
+              "elsewhere": 1,
+              "absent": 11
+            }
+          },
+          "score_0_100": 44.02338376891334,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 0,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 352,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 352
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 352
+            }
+          },
+          "score_0_100": 0.0,
+          "n_pred": 0,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 0,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 352,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 352
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 352
+            }
+          },
+          "score_0_100": 0.0,
+          "n_pred": 0,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.2225201072386059,
+            "recall": 0.23579545454545456,
+            "f1": 0.22896551724137934,
+            "tp": 83,
+            "fp": 290,
+            "fn": 269,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9115281501340483,
+              "recall": 0.9659090909090909,
+              "f1": 0.9379310344827587,
+              "tp": 340,
+              "fp": 33,
+              "fn": 12
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 4,
+              "wrong_column": 38,
+              "glued_other_column": 1,
+              "split_across_columns": 0,
+              "row_shift": 214,
+              "elsewhere": 1,
+              "absent": 11
+            }
+          },
+          "score_0_100": 44.15862068965517,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 0,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 352,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 352
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 352
+            }
+          },
+          "score_0_100": 0.0,
+          "n_pred": 0,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.009,
-        "pdfparser_engine_v2": 0.008,
-        "camelot_lattice": 0.274,
-        "camelot_stream": 0.142,
-        "pdfplumber": 0.015
+        "pdfparser_auto": 0.013,
+        "pdfparser_engine_v2": 0.013,
+        "camelot_lattice": 0.377,
+        "camelot_stream": 0.191,
+        "pdfplumber": 0.02,
+        "camelot_auto": 0.492,
+        "camelot_hybrid_vector": 0.227,
+        "pymupdf": 0.049,
+        "tabula_lattice": 0.228,
+        "tabula_stream": 0.799,
+        "img2table": 0.207
       },
       "best_cell_lib": "camelot_stream",
       "best_cell_f1": 0.22896551724137934
@@ -3026,7 +5162,9 @@
       "id": "31_real_background_checks",
       "not_independent_for": [
         "camelot_lattice",
-        "camelot_stream"
+        "camelot_stream",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -3456,15 +5594,357 @@
           "score_0_100": 35.099378881987576,
           "n_pred": 1,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 106,
+            "fn": 1321,
+            "unmatched_pred_fp": 106,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 106,
+              "fn": 1321
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 1321
+            }
+          },
+          "score_0_100": 35.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.1889644746787604,
+            "recall": 0.18925056775170326,
+            "f1": 0.18910741301059,
+            "tp": 250,
+            "fp": 1073,
+            "fn": 1071,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.5956160241874527,
+              "recall": 0.5965177895533686,
+              "f1": 0.5960665658093797,
+              "tp": 788,
+              "fp": 535,
+              "fn": 533
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 31,
+              "wrong_column": 352,
+              "glued_other_column": 111,
+              "split_across_columns": 12,
+              "row_shift": 367,
+              "elsewhere": 198,
+              "absent": 0
+            }
+          },
+          "score_0_100": 42.5642965204236,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.006920415224913495,
+            "recall": 0.001514004542013626,
+            "f1": 0.002484472049689441,
+            "tp": 2,
+            "fp": 287,
+            "fn": 1319,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.09342560553633218,
+              "recall": 0.02043906131718395,
+              "f1": 0.03354037267080745,
+              "tp": 27,
+              "fp": 262,
+              "fn": 1294
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 152,
+              "wrong_column": 12,
+              "glued_other_column": 54,
+              "split_across_columns": 4,
+              "row_shift": 25,
+              "elsewhere": 1072,
+              "absent": 0
+            }
+          },
+          "score_0_100": 35.099378881987576,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.003472222222222222,
+            "recall": 0.000757002271006813,
+            "f1": 0.0012430080795525172,
+            "tp": 1,
+            "fp": 287,
+            "fn": 1320,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.08333333333333333,
+              "recall": 0.018168054504163512,
+              "f1": 0.02983219390926041,
+              "tp": 24,
+              "fp": 264,
+              "fn": 1297
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 150,
+              "wrong_column": 1,
+              "glued_other_column": 68,
+              "split_across_columns": 4,
+              "row_shift": 23,
+              "elsewhere": 1074,
+              "absent": 0
+            }
+          },
+          "score_0_100": 35.0497203231821,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.09304703476482618,
+            "recall": 0.06888720666161999,
+            "f1": 0.07916485428447151,
+            "tp": 91,
+            "fp": 887,
+            "fn": 1230,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.5603271983640081,
+              "recall": 0.41483724451173354,
+              "f1": 0.4767290126141801,
+              "tp": 548,
+              "fp": 430,
+              "fn": 773
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 110,
+              "wrong_column": 381,
+              "glued_other_column": 166,
+              "split_across_columns": 8,
+              "row_shift": 346,
+              "elsewhere": 219,
+              "absent": 0
+            }
+          },
+          "score_0_100": 38.16659417137886,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 328,
+            "fn": 1321,
+            "unmatched_pred_fp": 328,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 328,
+              "fn": 1321
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 1321
+            }
+          },
+          "score_0_100": 35.0,
+          "n_pred": 1,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.026,
-        "pdfparser_engine_v2": 0.025,
-        "camelot_lattice": 0.341,
-        "camelot_stream": 0.243,
-        "pdfplumber": 0.17
+        "pdfparser_auto": 0.034,
+        "pdfparser_engine_v2": 0.032,
+        "camelot_lattice": 0.431,
+        "camelot_stream": 0.342,
+        "pdfplumber": 0.218,
+        "camelot_auto": 0.84,
+        "camelot_hybrid_vector": 0.432,
+        "pymupdf": 0.233,
+        "tabula_lattice": 0.413,
+        "tabula_stream": 1.307,
+        "img2table": 0.441
       },
       "best_cell_lib": "pdfparser_auto",
       "best_cell_f1": 0.7814622453056332
@@ -3473,7 +5953,9 @@
       "id": "32_real_census_table324",
       "not_independent_for": [
         "camelot_lattice",
-        "camelot_stream"
+        "camelot_stream",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -3983,15 +6465,357 @@
           "score_0_100": 35.0,
           "n_pred": 2,
           "n_exp": 2
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.23529411764705882,
+            "recall": 0.007532956685499058,
+            "f1": 0.014598540145985403,
+            "tp": 4,
+            "fp": 13,
+            "fn": 527,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.23529411764705882,
+              "recall": 0.007532956685499058,
+              "f1": 0.014598540145985403,
+              "tp": 4,
+              "fp": 13,
+              "fn": 527
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 7,
+              "wrong_column": 2,
+              "glued_other_column": 14,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 496,
+              "absent": 8
+            }
+          },
+          "score_0_100": 35.583941605839414,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.5,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0018450184501845018,
+            "recall": 0.0018832391713747645,
+            "f1": 0.001863932898415657,
+            "tp": 1,
+            "fp": 541,
+            "fn": 530,
+            "unmatched_pred_fp": 201,
+            "row_tolerant": {
+              "precision": 0.4907749077490775,
+              "recall": 0.5009416195856874,
+              "f1": 0.4958061509785648,
+              "tp": 266,
+              "fp": 276,
+              "fn": 265
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 6,
+              "glued_other_column": 6,
+              "split_across_columns": 1,
+              "row_shift": 283,
+              "elsewhere": 30,
+              "absent": 204
+            }
+          },
+          "score_0_100": 35.07455731593662,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.23529411764705882,
+            "recall": 0.007532956685499058,
+            "f1": 0.014598540145985403,
+            "tp": 4,
+            "fp": 13,
+            "fn": 527,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.23529411764705882,
+              "recall": 0.007532956685499058,
+              "f1": 0.014598540145985403,
+              "tp": 4,
+              "fp": 13,
+              "fn": 527
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 7,
+              "wrong_column": 2,
+              "glued_other_column": 14,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 496,
+              "absent": 8
+            }
+          },
+          "score_0_100": 35.583941605839414,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 8,
+            "fn": 531,
+            "unmatched_pred_fp": 8,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 8,
+              "fn": 531
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 531
+            }
+          },
+          "score_0_100": 35.0,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.5,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0018450184501845018,
+            "recall": 0.0018832391713747645,
+            "f1": 0.001863932898415657,
+            "tp": 1,
+            "fp": 541,
+            "fn": 530,
+            "unmatched_pred_fp": 201,
+            "row_tolerant": {
+              "precision": 0.4907749077490775,
+              "recall": 0.5009416195856874,
+              "f1": 0.4958061509785648,
+              "tp": 266,
+              "fp": 276,
+              "fn": 265
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 6,
+              "glued_other_column": 6,
+              "split_across_columns": 1,
+              "row_shift": 283,
+              "elsewhere": 30,
+              "absent": 204
+            }
+          },
+          "score_0_100": 35.07455731593662,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.17647058823529413,
+            "recall": 0.005649717514124294,
+            "f1": 0.010948905109489052,
+            "tp": 3,
+            "fp": 14,
+            "fn": 528,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.17647058823529413,
+              "recall": 0.005649717514124294,
+              "f1": 0.010948905109489052,
+              "tp": 3,
+              "fp": 14,
+              "fn": 528
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 1,
+              "wrong_column": 0,
+              "glued_other_column": 4,
+              "split_across_columns": 0,
+              "row_shift": 1,
+              "elsewhere": 86,
+              "absent": 436
+            }
+          },
+          "score_0_100": 35.43795620437956,
+          "n_pred": 2,
+          "n_exp": 2
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.017,
-        "pdfparser_engine_v2": 0.016,
-        "camelot_lattice": 0.206,
-        "camelot_stream": 0.136,
-        "pdfplumber": 0.087
+        "pdfparser_auto": 0.021,
+        "pdfparser_engine_v2": 0.024,
+        "camelot_lattice": 0.26,
+        "camelot_stream": 0.212,
+        "pdfplumber": 0.113,
+        "camelot_auto": 0.425,
+        "camelot_hybrid_vector": 0.366,
+        "pymupdf": 0.235,
+        "tabula_lattice": 0.337,
+        "tabula_stream": 1.001,
+        "img2table": 0.356
       },
       "best_cell_lib": "pdfparser_auto",
       "best_cell_f1": 0.3596938775510204
@@ -4000,7 +6824,9 @@
       "id": "R018_camelot_health",
       "not_independent_for": [
         "camelot_lattice",
-        "camelot_stream"
+        "camelot_stream",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": false,
       "failure_classes": [
@@ -4430,15 +7256,357 @@
           "score_0_100": 37.73764258555133,
           "n_pred": 1,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 394,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 394,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 394,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 394,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.06835443037974684,
+            "recall": 0.06852791878172589,
+            "f1": 0.06844106463878327,
+            "tp": 27,
+            "fp": 368,
+            "fn": 367,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9974683544303797,
+              "recall": 1.0,
+              "f1": 0.9987325728770595,
+              "tp": 394,
+              "fp": 1,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 8,
+              "split_across_columns": 0,
+              "row_shift": 359,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 37.73764258555133,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.06835443037974684,
+            "recall": 0.06852791878172589,
+            "f1": 0.06844106463878327,
+            "tp": 27,
+            "fp": 368,
+            "fn": 367,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9924050632911392,
+              "recall": 0.9949238578680203,
+              "f1": 0.9936628643852978,
+              "tp": 392,
+              "fp": 3,
+              "fn": 2
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 8,
+              "split_across_columns": 0,
+              "row_shift": 358,
+              "elsewhere": 1,
+              "absent": 0
+            }
+          },
+          "score_0_100": 37.73764258555133,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 52,
+            "fn": 394,
+            "unmatched_pred_fp": 52,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 52,
+              "fn": 394
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 394
+            }
+          },
+          "score_0_100": 35.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0661764705882353,
+            "recall": 0.06852791878172589,
+            "f1": 0.06733167082294264,
+            "tp": 27,
+            "fp": 381,
+            "fn": 367,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9583333333333334,
+              "recall": 0.9923857868020305,
+              "f1": 0.975062344139651,
+              "tp": 391,
+              "fp": 17,
+              "fn": 3
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 6,
+              "wrong_column": 0,
+              "glued_other_column": 6,
+              "split_across_columns": 0,
+              "row_shift": 354,
+              "elsewhere": 0,
+              "absent": 1
+            }
+          },
+          "score_0_100": 37.69326683291771,
+          "n_pred": 1,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.011,
-        "pdfparser_engine_v2": 0.009,
-        "camelot_lattice": 0.381,
-        "camelot_stream": 0.231,
-        "pdfplumber": 0.126
+        "pdfparser_auto": 0.015,
+        "pdfparser_engine_v2": 0.013,
+        "camelot_lattice": 0.516,
+        "camelot_stream": 0.333,
+        "pdfplumber": 0.172,
+        "camelot_auto": 0.746,
+        "camelot_hybrid_vector": 0.333,
+        "pymupdf": 0.194,
+        "tabula_lattice": 0.424,
+        "tabula_stream": 1.193,
+        "img2table": 0.482
       },
       "best_cell_lib": "camelot_lattice",
       "best_cell_f1": 1.0
@@ -4876,15 +8044,357 @@
           "score_0_100": 99.76237623762376,
           "n_pred": 1,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.5263157894736842,
+            "recall": 0.03937007874015748,
+            "f1": 0.07326007326007325,
+            "tp": 10,
+            "fp": 9,
+            "fn": 244,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.5263157894736842,
+              "recall": 0.03937007874015748,
+              "f1": 0.07326007326007325,
+              "tp": 10,
+              "fp": 9,
+              "fn": 244
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 9,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 235,
+              "absent": 0
+            }
+          },
+          "score_0_100": 37.93040293040293,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.054901960784313725,
+            "recall": 0.05511811023622047,
+            "f1": 0.0550098231827112,
+            "tp": 14,
+            "fp": 241,
+            "fn": 240,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.984313725490196,
+              "recall": 0.9881889763779528,
+              "f1": 0.9862475442043221,
+              "tp": 251,
+              "fp": 4,
+              "fn": 3
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 2,
+              "wrong_column": 8,
+              "glued_other_column": 12,
+              "split_across_columns": 0,
+              "row_shift": 217,
+              "elsewhere": 0,
+              "absent": 1
+            }
+          },
+          "score_0_100": 37.20039292730844,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 254,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 254,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.8893280632411067,
+            "recall": 0.8858267716535433,
+            "f1": 0.8875739644970414,
+            "tp": 225,
+            "fp": 28,
+            "fn": 29,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.8893280632411067,
+              "recall": 0.8858267716535433,
+              "f1": 0.8875739644970414,
+              "tp": 225,
+              "fp": 28,
+              "fn": 29
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 27,
+              "wrong_column": 1,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 1
+            }
+          },
+          "score_0_100": 95.50295857988166,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.01568627450980392,
+            "recall": 0.015748031496062992,
+            "f1": 0.015717092337917484,
+            "tp": 4,
+            "fp": 251,
+            "fn": 250,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.24313725490196078,
+              "recall": 0.2440944881889764,
+              "f1": 0.243614931237721,
+              "tp": 62,
+              "fp": 193,
+              "fn": 192
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 1,
+              "wrong_column": 18,
+              "glued_other_column": 13,
+              "split_across_columns": 0,
+              "row_shift": 56,
+              "elsewhere": 161,
+              "absent": 1
+            }
+          },
+          "score_0_100": 35.6286836935167,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 0,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 254,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 254
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 254
+            }
+          },
+          "score_0_100": 0.0,
+          "n_pred": 0,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.792,
-        "pdfparser_engine_v2": 0.726,
-        "camelot_lattice": 0.202,
-        "camelot_stream": 0.06,
-        "pdfplumber": 0.095
+        "pdfparser_auto": 0.952,
+        "pdfparser_engine_v2": 0.958,
+        "camelot_lattice": 0.264,
+        "camelot_stream": 0.08,
+        "pdfplumber": 0.162,
+        "camelot_auto": 95.177,
+        "camelot_hybrid_vector": 19.175,
+        "pymupdf": 22.441,
+        "tabula_lattice": 87.874,
+        "tabula_stream": 198.554,
+        "img2table": 20.435
       },
       "best_cell_lib": "pdfparser_auto",
       "best_cell_f1": 1.0
@@ -4893,7 +8403,9 @@
       "id": "R010_bea_nipa_highlights",
       "not_independent_for": [
         "camelot_lattice",
-        "camelot_stream"
+        "camelot_stream",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -5326,15 +8838,357 @@
           "score_0_100": 39.40999138673557,
           "n_pred": 1,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.6774193548387096,
+            "recall": 0.021784232365145227,
+            "f1": 0.04221105527638191,
+            "tp": 21,
+            "fp": 10,
+            "fn": 943,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.6774193548387096,
+              "recall": 0.021784232365145227,
+              "f1": 0.04221105527638191,
+              "tp": 21,
+              "fp": 10,
+              "fn": 943
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 5,
+              "wrong_column": 3,
+              "glued_other_column": 17,
+              "split_across_columns": 0,
+              "row_shift": 2,
+              "elsewhere": 916,
+              "absent": 0
+            }
+          },
+          "score_0_100": 36.688442211055275,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9937759336099585,
+            "recall": 0.9937759336099585,
+            "f1": 0.9937759336099585,
+            "tp": 958,
+            "fp": 6,
+            "fn": 6,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9937759336099585,
+              "recall": 0.9937759336099585,
+              "f1": 0.9937759336099585,
+              "tp": 958,
+              "fp": 6,
+              "fn": 6
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 1,
+              "wrong_column": 5,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 99.75103734439834,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.34854771784232363,
+            "recall": 0.08713692946058091,
+            "f1": 0.13941908713692944,
+            "tp": 84,
+            "fp": 157,
+            "fn": 880,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.5850622406639004,
+              "recall": 0.1462655601659751,
+              "f1": 0.2340248962655602,
+              "tp": 141,
+              "fp": 100,
+              "fn": 823
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 44,
+              "wrong_column": 3,
+              "glued_other_column": 396,
+              "split_across_columns": 1,
+              "row_shift": 57,
+              "elsewhere": 379,
+              "absent": 0
+            }
+          },
+          "score_0_100": 40.57676348547717,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.1116751269035533,
+            "recall": 0.022821576763485476,
+            "f1": 0.03789836347975883,
+            "tp": 22,
+            "fp": 175,
+            "fn": 942,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.20304568527918782,
+              "recall": 0.04149377593360996,
+              "f1": 0.06890611541774332,
+              "tp": 40,
+              "fp": 157,
+              "fn": 924
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 40,
+              "wrong_column": 34,
+              "glued_other_column": 424,
+              "split_across_columns": 0,
+              "row_shift": 17,
+              "elsewhere": 424,
+              "absent": 3
+            }
+          },
+          "score_0_100": 36.515934539190354,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.39221556886227543,
+            "recall": 0.2717842323651452,
+            "f1": 0.321078431372549,
+            "tp": 262,
+            "fp": 406,
+            "fn": 702,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.39221556886227543,
+              "recall": 0.2717842323651452,
+              "f1": 0.321078431372549,
+              "tp": 262,
+              "fp": 406,
+              "fn": 702
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 53,
+              "wrong_column": 287,
+              "glued_other_column": 349,
+              "split_across_columns": 13,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 47.843137254901954,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.08673978065802593,
+            "recall": 0.09024896265560166,
+            "f1": 0.08845958312150483,
+            "tp": 87,
+            "fp": 916,
+            "fn": 877,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.14356929212362912,
+              "recall": 0.14937759336099585,
+              "f1": 0.1464158617183528,
+              "tp": 144,
+              "fp": 859,
+              "fn": 820
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 428,
+              "wrong_column": 0,
+              "glued_other_column": 12,
+              "split_across_columns": 1,
+              "row_shift": 55,
+              "elsewhere": 379,
+              "absent": 2
+            }
+          },
+          "score_0_100": 38.53838332486019,
+          "n_pred": 1,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.581,
-        "pdfparser_engine_v2": 0.582,
-        "camelot_lattice": 1.547,
-        "camelot_stream": 1.516,
-        "pdfplumber": 0.114
+        "pdfparser_auto": 0.704,
+        "pdfparser_engine_v2": 0.663,
+        "camelot_lattice": 1.803,
+        "camelot_stream": 1.868,
+        "pdfplumber": 0.141,
+        "camelot_auto": 13.358,
+        "camelot_hybrid_vector": 10.623,
+        "pymupdf": 1.83,
+        "tabula_lattice": 5.731,
+        "tabula_stream": 15.08,
+        "img2table": 2.38
       },
       "best_cell_lib": "camelot_stream",
       "best_cell_f1": 0.9937759336099585
@@ -5861,15 +9715,357 @@
           "score_0_100": 98.09523809523809,
           "n_pred": 2,
           "n_exp": 2
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.42857142857142855,
+            "recall": 0.42857142857142855,
+            "f1": 0.42857142857142855,
+            "tp": 9,
+            "fp": 12,
+            "fn": 12,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.6190476190476191,
+              "recall": 0.6190476190476191,
+              "f1": 0.6190476190476191,
+              "tp": 13,
+              "fp": 8,
+              "fn": 8
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 4,
+              "elsewhere": 0,
+              "absent": 8
+            }
+          },
+          "score_0_100": 40.476190476190474,
+          "n_pred": 1,
+          "n_exp": 2
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9523809523809523,
+            "recall": 0.9523809523809523,
+            "f1": 0.9523809523809523,
+            "tp": 20,
+            "fp": 1,
+            "fn": 1,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9523809523809523,
+              "recall": 0.9523809523809523,
+              "f1": 0.9523809523809523,
+              "tp": 20,
+              "fp": 1,
+              "fn": 1
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 1
+            }
+          },
+          "score_0_100": 98.09523809523809,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9523809523809523,
+            "recall": 0.9523809523809523,
+            "f1": 0.9523809523809523,
+            "tp": 20,
+            "fp": 1,
+            "fn": 1,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9523809523809523,
+              "recall": 0.9523809523809523,
+              "f1": 0.9523809523809523,
+              "tp": 20,
+              "fp": 1,
+              "fn": 1
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 1
+            }
+          },
+          "score_0_100": 98.09523809523809,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.2413793103448276,
+            "recall": 0.3333333333333333,
+            "f1": 0.28,
+            "tp": 7,
+            "fp": 22,
+            "fn": 14,
+            "unmatched_pred_fp": 9,
+            "row_tolerant": {
+              "precision": 0.3448275862068966,
+              "recall": 0.47619047619047616,
+              "f1": 0.39999999999999997,
+              "tp": 10,
+              "fp": 19,
+              "fn": 11
+            },
+            "missed_cells": {
+              "whitespace_only": 1,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 4,
+              "elsewhere": 0,
+              "absent": 9
+            }
+          },
+          "score_0_100": 46.199999999999996,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 37,
+            "fn": 21,
+            "unmatched_pred_fp": 37,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 37,
+              "fn": 21
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 21
+            }
+          },
+          "score_0_100": 23.333333333333332,
+          "n_pred": 1,
+          "n_exp": 2
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9090909090909091,
+            "recall": 0.9523809523809523,
+            "f1": 0.9302325581395349,
+            "tp": 20,
+            "fp": 2,
+            "fn": 1,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9090909090909091,
+              "recall": 0.9523809523809523,
+              "f1": 0.9302325581395349,
+              "tp": 20,
+              "fp": 2,
+              "fn": 1
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 1
+            }
+          },
+          "score_0_100": 97.20930232558139,
+          "n_pred": 2,
+          "n_exp": 2
         }
       },
       "errors": {},
       "elapsed_s": {
         "pdfparser_auto": 0.009,
-        "pdfparser_engine_v2": 0.007,
-        "camelot_lattice": 0.181,
-        "camelot_stream": 0.015,
-        "pdfplumber": 0.026
+        "pdfparser_engine_v2": 0.008,
+        "camelot_lattice": 0.189,
+        "camelot_stream": 0.017,
+        "pdfplumber": 0.028,
+        "camelot_auto": 0.389,
+        "camelot_hybrid_vector": 0.022,
+        "pymupdf": 0.043,
+        "tabula_lattice": 0.189,
+        "tabula_stream": 0.751,
+        "img2table": 0.304
       },
       "best_cell_lib": "pdfplumber",
       "best_cell_f1": 0.9523809523809523
@@ -5878,7 +10074,9 @@
       "id": "43_real_row_span_gmc",
       "not_independent_for": [
         "camelot_lattice",
-        "camelot_stream"
+        "camelot_stream",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -6309,15 +10507,357 @@
           "score_0_100": 100.0,
           "n_pred": 1,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 94,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 94,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 94,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 94,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 94,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 94,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.574468085106383,
+            "recall": 0.574468085106383,
+            "f1": 0.574468085106383,
+            "tp": 54,
+            "fp": 40,
+            "fn": 40,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.574468085106383,
+              "recall": 0.574468085106383,
+              "f1": 0.574468085106383,
+              "tp": 54,
+              "fp": 40,
+              "fn": 40
+            },
+            "missed_cells": {
+              "whitespace_only": 1,
+              "glued": 0,
+              "wrong_column": 39,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 82.97872340425532,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.1797752808988764,
+            "recall": 0.1702127659574468,
+            "f1": 0.17486338797814208,
+            "tp": 16,
+            "fp": 73,
+            "fn": 78,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.43820224719101125,
+              "recall": 0.4148936170212766,
+              "f1": 0.4262295081967213,
+              "tp": 39,
+              "fp": 50,
+              "fn": 55
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 2,
+              "wrong_column": 16,
+              "glued_other_column": 3,
+              "split_across_columns": 1,
+              "row_shift": 24,
+              "elsewhere": 32,
+              "absent": 0
+            }
+          },
+          "score_0_100": 66.99453551912569,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.5875,
+            "recall": 1.0,
+            "f1": 0.7401574803149606,
+            "tp": 94,
+            "fp": 66,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.5875,
+              "recall": 1.0,
+              "f1": 0.7401574803149606,
+              "tp": 94,
+              "fp": 66,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 89.60629921259842,
+          "n_pred": 1,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.012,
-        "pdfparser_engine_v2": 0.009,
-        "camelot_lattice": 0.186,
+        "pdfparser_auto": 0.011,
+        "pdfparser_engine_v2": 0.01,
+        "camelot_lattice": 0.184,
         "camelot_stream": 0.017,
-        "pdfplumber": 0.035
+        "pdfplumber": 0.036,
+        "camelot_auto": 0.388,
+        "camelot_hybrid_vector": 0.036,
+        "pymupdf": 0.042,
+        "tabula_lattice": 0.255,
+        "tabula_stream": 0.804,
+        "img2table": 0.309
       },
       "best_cell_lib": "camelot_lattice",
       "best_cell_f1": 1.0
@@ -6326,7 +10866,9 @@
       "id": "44_real_spanning_cells",
       "not_independent_for": [
         "camelot_lattice",
-        "camelot_stream"
+        "camelot_stream",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -6845,15 +11387,357 @@
           "score_0_100": 100.0,
           "n_pred": 2,
           "n_exp": 2
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 130,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 130,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 130,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 130,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.5,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 0.5,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.9923664122137404,
+            "recall": 1.0,
+            "f1": 0.9961685823754789,
+            "tp": 130,
+            "fp": 1,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.9923664122137404,
+              "recall": 1.0,
+              "f1": 0.9961685823754789,
+              "tp": 130,
+              "fp": 1,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 87.34674329501915,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 130,
+            "fp": 0,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 130,
+              "fp": 0,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 100.0,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.23863636363636365,
+            "recall": 0.16153846153846155,
+            "f1": 0.1926605504587156,
+            "tp": 21,
+            "fp": 67,
+            "fn": 109,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.23863636363636365,
+              "recall": 0.16153846153846155,
+              "f1": 0.1926605504587156,
+              "tp": 21,
+              "fp": 67,
+              "fn": 109
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 21,
+              "wrong_column": 46,
+              "glued_other_column": 42,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 42.70642201834862,
+          "n_pred": 2,
+          "n_exp": 2
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 2,
+            "predicted": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 2,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.8666666666666667,
+            "recall": 1.0,
+            "f1": 0.9285714285714286,
+            "tp": 130,
+            "fp": 20,
+            "fn": 0,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.8666666666666667,
+              "recall": 1.0,
+              "f1": 0.9285714285714286,
+              "tp": 130,
+              "fp": 20,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 97.14285714285714,
+          "n_pred": 2,
+          "n_exp": 2
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.01,
-        "pdfparser_engine_v2": 0.007,
-        "camelot_lattice": 0.167,
-        "camelot_stream": 0.024,
-        "pdfplumber": 0.038
+        "pdfparser_auto": 0.009,
+        "pdfparser_engine_v2": 0.008,
+        "camelot_lattice": 0.174,
+        "camelot_stream": 0.027,
+        "pdfplumber": 0.042,
+        "camelot_auto": 0.352,
+        "camelot_hybrid_vector": 0.036,
+        "pymupdf": 0.053,
+        "tabula_lattice": 0.213,
+        "tabula_stream": 0.803,
+        "img2table": 0.303
       },
       "best_cell_lib": "camelot_lattice",
       "best_cell_f1": 1.0
@@ -6862,7 +11746,9 @@
       "id": "45_real_campaign_donors",
       "not_independent_for": [
         "camelot_lattice",
-        "camelot_stream"
+        "camelot_stream",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -7293,15 +12179,357 @@
           "score_0_100": 0.0,
           "n_pred": 0,
           "n_exp": 1
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 0,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 391,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 391
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 391
+            }
+          },
+          "score_0_100": 0.0,
+          "n_pred": 0,
+          "n_exp": 1
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 2,
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 2,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.7742574257425743,
+            "recall": 1.0,
+            "f1": 0.8727678571428572,
+            "tp": 391,
+            "fp": 114,
+            "fn": 0,
+            "unmatched_pred_fp": 114,
+            "row_tolerant": {
+              "precision": 0.7742574257425743,
+              "recall": 1.0,
+              "f1": 0.8727678571428572,
+              "tp": 391,
+              "fp": 114,
+              "fn": 0
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 83.24404761904762,
+          "n_pred": 2,
+          "n_exp": 1
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 0,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 391,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 391
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 391
+            }
+          },
+          "score_0_100": 0.0,
+          "n_pred": 0,
+          "n_exp": 1
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 391,
+            "unmatched_pred_fp": 1,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 391
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 391
+            }
+          },
+          "score_0_100": 35.0,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 1.0,
+            "col_accuracy": 1.0,
+            "shape_exact_rate": 1.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 1,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.8363095238095238,
+            "recall": 0.7186700767263428,
+            "f1": 0.7730398899587345,
+            "tp": 281,
+            "fp": 55,
+            "fn": 110,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.8363095238095238,
+              "recall": 0.7186700767263428,
+              "f1": 0.7730398899587345,
+              "tp": 281,
+              "fp": 55,
+              "fn": 110
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 55,
+              "wrong_column": 0,
+              "glued_other_column": 55,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 0
+            }
+          },
+          "score_0_100": 90.92159559834938,
+          "n_pred": 1,
+          "n_exp": 1
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": false,
+            "row_accuracy": 0.0,
+            "col_accuracy": 0.0,
+            "shape_exact_rate": 0.0,
+            "n_gold_tables": 1,
+            "n_pred_tables": 0,
+            "degenerate_gold_tables": []
+          },
+          "cell": {
+            "skipped": false,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 391,
+            "unmatched_pred_fp": 0,
+            "row_tolerant": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 391
+            },
+            "missed_cells": {
+              "whitespace_only": 0,
+              "glued": 0,
+              "wrong_column": 0,
+              "glued_other_column": 0,
+              "split_across_columns": 0,
+              "row_shift": 0,
+              "elsewhere": 0,
+              "absent": 391
+            }
+          },
+          "score_0_100": 0.0,
+          "n_pred": 0,
+          "n_exp": 1
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 0.476,
-        "pdfparser_engine_v2": 0.471,
-        "camelot_lattice": 0.399,
-        "camelot_stream": 0.199,
-        "pdfplumber": 0.047
+        "pdfparser_auto": 0.501,
+        "pdfparser_engine_v2": 0.501,
+        "camelot_lattice": 0.423,
+        "camelot_stream": 0.202,
+        "pdfplumber": 0.051,
+        "camelot_auto": 0.706,
+        "camelot_hybrid_vector": 0.252,
+        "pymupdf": 0.05,
+        "tabula_lattice": 0.215,
+        "tabula_stream": 0.818,
+        "img2table": 0.197
       },
       "best_cell_lib": "camelot_stream",
       "best_cell_f1": 1.0
@@ -7490,15 +12718,171 @@
           "score_0_100": 100.0,
           "n_pred": 0,
           "n_exp": 0
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 47.044,
-        "pdfparser_engine_v2": 47.212,
-        "camelot_lattice": 0.157,
-        "camelot_stream": 0.02,
-        "pdfplumber": 0.025
+        "pdfparser_auto": 49.983,
+        "pdfparser_engine_v2": 50.146,
+        "camelot_lattice": 0.162,
+        "camelot_stream": 0.021,
+        "pdfplumber": 0.028,
+        "camelot_auto": 36.939,
+        "camelot_hybrid_vector": 2.374,
+        "pymupdf": 4.913,
+        "tabula_lattice": 43.309,
+        "tabula_stream": 119.728,
+        "img2table": 9.4
       }
     },
     {
@@ -7506,7 +12890,9 @@
       "not_independent_for": [
         "camelot_lattice",
         "camelot_stream",
-        "pdfplumber"
+        "pdfplumber",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -7688,15 +13074,171 @@
           "score_0_100": 100.0,
           "n_pred": 0,
           "n_exp": 0
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 2,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 0.0,
+          "n_pred": 2,
+          "n_exp": 0
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 2,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 0.0,
+          "n_pred": 2,
+          "n_exp": 0
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 0.0,
+          "n_pred": 1,
+          "n_exp": 0
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 1.31,
-        "pdfparser_engine_v2": 1.322,
-        "camelot_lattice": 0.19,
-        "camelot_stream": 0.039,
-        "pdfplumber": 0.064
+        "pdfparser_auto": 1.299,
+        "pdfparser_engine_v2": 1.297,
+        "camelot_lattice": 0.186,
+        "camelot_stream": 0.035,
+        "pdfplumber": 0.064,
+        "camelot_auto": 2.023,
+        "camelot_hybrid_vector": 0.23,
+        "pymupdf": 0.469,
+        "tabula_lattice": 1.265,
+        "tabula_stream": 4.62,
+        "img2table": 0.49
       }
     },
     {
@@ -7704,7 +13246,9 @@
       "not_independent_for": [
         "camelot_lattice",
         "camelot_stream",
-        "pdfplumber"
+        "pdfplumber",
+        "camelot_auto",
+        "camelot_hybrid_vector"
       ],
       "struggle": true,
       "failure_classes": [
@@ -7886,15 +13430,171 @@
           "score_0_100": 0.0,
           "n_pred": 1,
           "n_exp": 0
+        },
+        "camelot_auto": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 0.0,
+          "n_pred": 1,
+          "n_exp": 0
+        },
+        "camelot_hybrid_vector": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 0.0,
+          "n_pred": 1,
+          "n_exp": 0
+        },
+        "pymupdf": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "tabula_lattice": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0,
+            "exact": false,
+            "within_tolerance": false,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 0.0,
+          "n_pred": 1,
+          "n_exp": 0
+        },
+        "tabula_stream": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
+        },
+        "img2table": {
+          "detection_count": {
+            "skipped": false,
+            "expected": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact": true,
+            "within_tolerance": true,
+            "tolerance": 0
+          },
+          "structure": {
+            "skipped": true
+          },
+          "cell": {
+            "skipped": true
+          },
+          "score_0_100": 100.0,
+          "n_pred": 0,
+          "n_exp": 0
         }
       },
       "errors": {},
       "elapsed_s": {
-        "pdfparser_auto": 2.377,
-        "pdfparser_engine_v2": 2.383,
-        "camelot_lattice": 0.182,
-        "camelot_stream": 0.035,
-        "pdfplumber": 0.053
+        "pdfparser_auto": 2.429,
+        "pdfparser_engine_v2": 2.369,
+        "camelot_lattice": 0.181,
+        "camelot_stream": 0.031,
+        "pdfplumber": 0.052,
+        "camelot_auto": 2.265,
+        "camelot_hybrid_vector": 0.143,
+        "pymupdf": 0.225,
+        "tabula_lattice": 1.949,
+        "tabula_stream": 6.533,
+        "img2table": 0.677
       }
     }
   ]
