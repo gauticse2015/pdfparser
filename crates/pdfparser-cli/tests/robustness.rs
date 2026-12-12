@@ -166,6 +166,21 @@ fn sec17_high_but_legitimate_ratio_extracts() {
 }
 
 #[test]
+fn sec20_forty_forms_all_drawn() {
+    // 40 forms each show one word; the cap of 32 dropped eight.
+    let out = Command::new(env!("CARGO_BIN_EXE_pdfparser"))
+        .args(["extract", "--format", "text"])
+        .arg(corpus("forms_33plus.pdf"))
+        .output()
+        .expect("run");
+    assert!(out.status.success());
+    let words = String::from_utf8_lossy(&out.stdout)
+        .split_whitespace()
+        .count();
+    assert_eq!(words, 40);
+}
+
+#[test]
 fn sec14_operand_flood_is_handled() {
     // Like token_amp100M.pdf (too large to commit), at 20 MB: a content stream of
     // nothing but '['. It used to become a token per byte, then an operand stack entry

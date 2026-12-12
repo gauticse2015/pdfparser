@@ -18,7 +18,12 @@ use text::{show_text, show_text_array};
 /// Max Form XObject nesting depth (PR2a / K19).
 pub const MAX_FORM_DEPTH: u32 = 4;
 /// Max Form expansions on a single page interpret.
-pub const MAX_FORM_EXPANSIONS_PER_PAGE: u32 = 32;
+///
+/// SEC-20: was 32, which dropped content from valid pages (40 forms drew 32). Each
+/// expansion needs a `Do` operator, counted against the page's operation budget, and a
+/// stream decode, charged to the document's expansion budget; this cap only keeps the
+/// count of tiny forms reasonable for CPU. Truncation gives a `LimitSoft` warning.
+pub const MAX_FORM_EXPANSIONS_PER_PAGE: u32 = 4096;
 /// Hard max `q`/`Q` graphics-state nesting (aligned with core `hard_max::MAX_NESTING_DEPTH`).
 pub const MAX_GSTACK_DEPTH: u32 = 64;
 /// Most operands kept before an operator (SEC-14). Far above real content: a long
@@ -1713,5 +1718,77 @@ mod tests {
             .warnings
             .iter()
             .any(|w| matches!(w, VmWarning::MaxPageOps)));
+    }
+
+    #[test]
+    fn forty_forms_on_a_page_all_expand() {
+        // SEC-20: the cap was 32, so the last 8 of 40 forms were dropped.
+        let mut forms = HashMap::new();
+        let mut page = String::new();
+        for i in 0..40u32 {
+            forms.insert(
+                format!("Fm{i}"),
+                FormXObject {
+                    id: ObjectId {
+                        num: 100 + i,
+                        gen: 0,
+                    },
+                    stream: format!("{} 0 m {} 50 l S\n", i * 10, i * 10).into_bytes(),
+                    matrix: Matrix3x2::identity(),
+                    b_box: None,
+                },
+            );
+            page.push_str(&format!("/Fm{i} Do\n"));
+        }
+        let mut resolver = MockResolver {
+            forms,
+            enter_count: 0,
+            leave_count: 0,
+        };
+        let opts = InterpretOptions {
+            capture_rules: true,
+            ..InterpretOptions::default()
+        };
+        let r = interpret_page_with_resolver(
+            page.as_bytes(),
+            &empty_fonts(),
+            &opts,
+            Some(&mut resolver),
+        );
+        assert_eq!(resolver.enter_count, 40);
+        assert_eq!(r.rules.len(), 40);
+        assert!(!r
+            .warnings
+            .iter()
+            .any(|w| matches!(w, VmWarning::FormExpansions(_))));
+    }
+
+    #[test]
+    fn expansions_past_the_cap_are_reported() {
+        let mut resolver = MockResolver {
+            forms: HashMap::from([(
+                "Fm1".into(),
+                FormXObject {
+                    id: ObjectId { num: 5, gen: 0 },
+                    stream: b"0 0 m 0 50 l S\n".to_vec(),
+                    matrix: Matrix3x2::identity(),
+                    b_box: None,
+                },
+            )]),
+            enter_count: 0,
+            leave_count: 0,
+        };
+        let page = "/Fm1 Do\n".repeat(MAX_FORM_EXPANSIONS_PER_PAGE as usize + 5);
+        let r = interpret_page_with_resolver(
+            page.as_bytes(),
+            &empty_fonts(),
+            &InterpretOptions::default(),
+            Some(&mut resolver),
+        );
+        assert_eq!(resolver.enter_count, MAX_FORM_EXPANSIONS_PER_PAGE);
+        assert!(r
+            .warnings
+            .iter()
+            .any(|w| matches!(w, VmWarning::FormExpansions(_))));
     }
 }
