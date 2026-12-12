@@ -123,3 +123,27 @@ fn dropped_items_are_reported() {
     assert_eq!(w[0].code, WarningCode::Other);
     assert!(w[0].message.contains(":100"), "{}", w[0].message);
 }
+
+#[test]
+fn a_page_past_the_detection_cap_is_reported() {
+    // SEC-17: 50,001 shows on one page. Text is kept; table detection is skipped, and
+    // extraction says so.
+    let mut c = String::from("BT /F1 10 Tf 100 700 Td ");
+    for _ in 0..50_001 {
+        c.push_str("(x) Tj ");
+    }
+    c.push_str("ET\n");
+    let doc = Document::from_bytes(&pdf(&c), OpenOptions::default()).expect("open");
+    let out = doc.extract(&ExtractOptions::default()).expect("extract");
+    assert!(out.warnings.iter().any(|w| w.page == Some(0)
+        && w.code == WarningCode::LimitSoft
+        && w.message
+            .starts_with("table detection skipped: 50001 text runs")));
+    let opts = TableOptions::from_preset(TablePreset::Auto);
+    let tables = doc
+        .page(0)
+        .unwrap()
+        .tables(&TextOptions::default(), &opts)
+        .unwrap();
+    assert!(tables.is_empty());
+}

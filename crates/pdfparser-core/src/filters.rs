@@ -55,13 +55,14 @@ pub(crate) struct OutputCap {
 impl OutputCap {
     fn for_step(gov: &ResourceGovernor, encoded_len: u64) -> Self {
         // check_expand_ratio fails once decoded / encoded > ratio (integer division),
-        // that is from encoded * (ratio + 1) bytes on.
+        // that is from encoded * (ratio + 1) bytes on, and never below the floor.
         let ratio_max = if encoded_len == 0 {
             u64::MAX
         } else {
             encoded_len
                 .saturating_mul(gov.limits.max_expand_ratio.saturating_add(1))
                 .saturating_sub(1)
+                .max(crate::limits::hard_max::RATIO_CHECK_FLOOR_BYTES)
         };
         let remaining = gov.remaining_expanded();
         if ratio_max <= remaining {
@@ -522,6 +523,20 @@ mod cap_tests {
         let packed = deflated_zeros(100 << 20);
         let gov = ResourceGovernor::new(ResourceLimits::default());
         let r = decode_stream_data(&flate_dict(), &packed, &gov);
+        assert_eq!(kind(r), Some(LimitKind::StreamExpansion));
+    }
+
+    #[test]
+    fn a_small_stream_may_compress_far_beyond_the_ratio() {
+        // SEC-17: 2 KB inflating to 1.4 MB (669:1) is real content, not a bomb.
+        let packed = deflated_zeros(1_400_000);
+        assert!(packed.len() * 200 < 1_400_000);
+        let gov = ResourceGovernor::new(ResourceLimits::default());
+        let out = decode_stream_data(&flate_dict(), &packed, &gov).unwrap();
+        assert_eq!(out.len(), 1_400_000);
+        // Past the floor, the ratio applies again.
+        let big = deflated_zeros(32 << 20);
+        let r = decode_stream_data(&flate_dict(), &big, &gov);
         assert_eq!(kind(r), Some(LimitKind::StreamExpansion));
     }
 

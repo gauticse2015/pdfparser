@@ -12,5 +12,5 @@ mod prefer;
 
 pub use page::{
     detect_tables_document, detect_tables_document_with_raster, detect_tables_page,
-    detect_tables_page_with_raster,
+    detect_tables_page_with_raster, exceeds_detection_cap, MAX_TABLE_DETECT_ITEMS,
 };

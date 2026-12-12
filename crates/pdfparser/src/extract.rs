@@ -91,6 +91,20 @@ pub fn page_content(
         .map(|(name, _)| name.as_str())
         .collect();
     missing_tu.sort_unstable();
+    // SEC-17: table detection skips a page this large; say so here, where it's seen.
+    if pdfparser_tables::exceeds_detection_cap(result.runs.len(), result.rules.len()) {
+        warnings.push(ExtractWarning {
+            code: WarningCode::LimitSoft,
+            page: Some(page_index as u32),
+            message: format!(
+                "table detection skipped: {} text runs and {} rules exceed {} per page",
+                result.runs.len(),
+                result.rules.len(),
+                pdfparser_tables::MAX_TABLE_DETECT_ITEMS
+            ),
+            recoverable: true,
+        });
+    }
     // SEC-19: a CMap the resource budget refused, so this page's text from that font
     // may be wrong. Said once per page and font.
     for name in &over_budget_fonts {

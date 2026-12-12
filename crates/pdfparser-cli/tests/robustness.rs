@@ -159,6 +159,13 @@ fn sec13_tounicode_bomb_behind_unsupported_filter() {
 }
 
 #[test]
+fn sec17_high_but_legitimate_ratio_extracts() {
+    // 2 KB inflating to 1.4 MB (669:1) used to refuse the whole document.
+    assert_ok("legit_ratio.pdf");
+    assert_ok("font_clone_dos.pdf");
+}
+
+#[test]
 fn sec14_operand_flood_is_handled() {
     // Like token_amp100M.pdf (too large to commit), at 20 MB: a content stream of
     // nothing but '['. It used to become a token per byte, then an operand stack entry
