@@ -1,6 +1,6 @@
 # Status (single source of truth)
 
-**Updated:** 2026-12-11 (TA-2 baseline)
+**Updated:** 2026-12-12 (TA-2 complete: baseline signed off, nightly green on `main`)
 **This file is the only place that may say PASS/FAIL for gates.** Other docs (README, CHANGELOG, freeze notes, phase reports) point here.
 How each row is checked, and what is planned next: [the plan](implementation-plan-table-accuracy-cycle.md). The old `GATE-0` to `GATE-5` and `G0.x` to `G5.x` labels are retired; section 13 of the plan maps them to the rows below (VLD-9).
 
