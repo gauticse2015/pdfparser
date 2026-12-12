@@ -32,5 +32,6 @@ fuzz/run.sh lexer 600        # target, seconds
 |---|---|---|---|
 | SEC-26 | `lexer` | Dashed stroke under a huge CTM: 2 GB of rule segments, and an `f32` loop that stopped advancing | Dash step budget (`vm/path.rs`) |
 | SEC-27 | `extract` | 48,000 runs on one line: quadratic text-line building, 2.5 s per table call | Running sum (`network/mod.rs`) |
+| SEC-29 | `extract` | `startxref` pointing at a stream with `/Columns` 2^40: `lopdf` allocated 1 TB while loading (aborts on Linux) | Pre-scan predictor check (`core/nesting.rs`) |
 
 TA-3's exit asks for at least 4 hours per target with no new crashes; results are in the plan's TA-3 section. The nightly workflow runs each target for 10 minutes.
