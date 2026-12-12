@@ -43,6 +43,7 @@ benchmark/downloads/
 benchmark/corpus/robustness/*
 !benchmark/corpus/robustness/README.md
 !benchmark/corpus/robustness/MANIFEST.json
+!benchmark/corpus/robustness/raster_overflow.pdf
 !benchmark/corpus/robustness/outline_cycle.pdf
 !benchmark/corpus/robustness/acro_dag.pdf
 !benchmark/corpus/robustness/predictor_neg.pdf

@@ -305,7 +305,7 @@
    "sha256": "e485d28d83fffa74a9951a1c8742a7136eeb743551285f65a6b56ea27f687b63",
    "group": "default",
    "bytes": 878,
-   "baseline": "panic"
+   "baseline": "ok"
   },
   {
    "name": "recharge2.pdf",

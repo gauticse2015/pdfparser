@@ -18,7 +18,7 @@ mod morph;
 // the crate surface (`crate::raster::*`); allow unused_imports for pure re-exports.
 #[allow(unused_imports)]
 pub use morph::{
-    combined_line_masks, contour_seeds_from_page, detect_line_segments,
+    area, buffer_fits, combined_line_masks, contour_seeds_from_page, detect_line_segments,
     detect_line_segments_combined, detect_line_segments_from_ink, find_contour_seeds,
     gray_from_rgb, gray_from_rgba, page_to_pix, stamp_vector_rules_into_gray,
     stamp_vector_rules_into_mask, threshold_ink, ContourSeed, RasterConfig, RasterPage, RasterRule,

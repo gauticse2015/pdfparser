@@ -4,7 +4,7 @@ use lopdf::{Dictionary, Object, ObjectId};
 use pdfparser_content::ImagePlacement;
 use pdfparser_core::{Error, PageResources, PdfDocument, Result};
 use pdfparser_ir::Matrix3x2;
-use pdfparser_tables::{gray_from_rgb, RasterPage};
+use pdfparser_tables::{buffer_fits, gray_from_rgb, RasterPage};
 use std::collections::HashMap;
 
 /// Build raster pages from image placements on one PDF page.
@@ -147,8 +147,13 @@ fn decode_image_xobject(
             Object::Stream(s) => &s.dict,
             _ => return None,
         };
-        let w = dict.get(b"Width").ok().and_then(|o| o.as_i64().ok())? as usize;
-        let h = dict.get(b"Height").ok().and_then(|o| o.as_i64().ok())? as usize;
+        // Negative values wrapped to huge sizes (SEC-6); zero falls back below, as before.
+        let dim = |key: &[u8]| -> Option<usize> {
+            let v = dict.get(key).ok().and_then(|o| o.as_i64().ok())?;
+            usize::try_from(v).ok()
+        };
+        let w = dim(b"Width")?;
+        let h = dim(b"Height")?;
         let cs = dict
             .get(b"ColorSpace")
             .ok()
@@ -170,14 +175,15 @@ fn decode_image_xobject(
     }
 
     let gray = match color_space.as_str() {
+        // Checked sizes (SEC-6): 2^32 x 2^32 wrapped to 0 pixels and passed this test.
         "DeviceGray" | "Gray" => {
-            if bytes.len() < width * height {
+            if !buffer_fits(bytes.len(), width, height, 1) {
                 return decode_via_image_crate(&bytes, ctm);
             }
             bytes[..width * height].to_vec()
         }
         "DeviceRGB" | "RGB" => {
-            if bytes.len() < width * height * 3 {
+            if !buffer_fits(bytes.len(), width, height, 3) {
                 return decode_via_image_crate(&bytes, ctm);
             }
             match gray_from_rgb(&bytes, width, height) {
