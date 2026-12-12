@@ -116,6 +116,17 @@ fn sec7_non_finite_coordinates() {
     assert_ok("nan_sort_tables.pdf");
 }
 
+#[test]
+fn sec8_page_tree_dag() {
+    assert_ok("pagetree_dag.pdf");
+}
+
+#[test]
+fn sec8_page_tree_parent_cycle_still_ok() {
+    assert_ok("parent_cycle.pdf");
+    assert_ok("kids_indirect.pdf");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]
