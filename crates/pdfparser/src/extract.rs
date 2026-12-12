@@ -172,11 +172,12 @@ fn interpret_warning_code(w: &VmWarning) -> WarningCode {
         VmWarning::MaxPageOps
         | VmWarning::PerFormMaxOps
         | VmWarning::GstackNestingDepth
-        | VmWarning::OperandStackLimit => WarningCode::LimitSoft,
+        | VmWarning::OperandStackLimit
+        // SEC-20: content was cut at the expansion cap; a soft limit, not "other".
+        | VmWarning::FormExpansions(_) => WarningCode::LimitSoft,
         VmWarning::StackUnderflowNumeric
         | VmWarning::FormCycle(_)
         | VmWarning::FormDepth(_)
-        | VmWarning::FormExpansions(_)
         | VmWarning::NonFiniteGeometry(_) => WarningCode::Other,
         VmWarning::ClipAabbOnly | VmWarning::IgnoredOperator(_) | VmWarning::StrokeWidthIgnored => {
             WarningCode::Unsupported
@@ -681,7 +682,7 @@ mod vm_warning_code_tests {
         );
         assert_eq!(
             interpret_warning_code(&VmWarning::FormExpansions("Fm1".into())),
-            WarningCode::Other
+            WarningCode::LimitSoft
         );
         assert_eq!(
             interpret_warning_code(&VmWarning::ClipAabbOnly),
