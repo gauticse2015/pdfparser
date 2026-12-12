@@ -43,6 +43,9 @@ benchmark/downloads/
 benchmark/corpus/robustness/*
 !benchmark/corpus/robustness/README.md
 !benchmark/corpus/robustness/MANIFEST.json
+!benchmark/corpus/robustness/predictor_neg.pdf
+!benchmark/corpus/robustness/predictor_huge.pdf
+!benchmark/corpus/robustness/predictor_big.pdf
 !benchmark/corpus/robustness/form_res_cycle_objects.pdf
 !benchmark/corpus/robustness/form_res_cycle_textonly.pdf
 !benchmark/corpus/robustness/raster_cycle.pdf

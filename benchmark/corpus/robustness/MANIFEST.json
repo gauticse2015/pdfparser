@@ -284,14 +284,14 @@
    "sha256": "6cf36db9cab1d3bae1aa8ead34c7485ff08a7e7baea2b5ea45bdb8d6e5e7359b",
    "group": "default",
    "bytes": 671,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "predictor_neg.pdf",
    "sha256": "08ea6411c2b326dc66d049d2927b00c0fe062d54838fcca309c2efddf8df3557",
    "group": "default",
    "bytes": 654,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "raster_cycle.pdf",
