@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | Active. TA-0 and TA-1 complete on 2026-12-11. TA-2 complete on 2026-12-12: new baseline `g4_baseline`, mean cell F1 0.651. TA-3 and TA-4 can start |
+| **Status** | Active. TA-0 and TA-1 complete on 2026-12-11. TA-2 complete on 2026-12-12: new baseline `g4_baseline`, mean cell F1 0.651. TA-3: automated exit passed 2026-12-12; closes when 4 h of fuzzing per target completes. TA-4 can start |
 | **Date** | 2026-12-10; TA-0 and TA-1 closed 2026-12-11; TA-2 closed 2026-12-12 |
 | **Base commit** | `511bfef` (`main`) at the start of the cycle; TA-0 and TA-1 merged as `028265e` |
 | **Scope** | Goldens, validation, benchmark and gate fixes, crash hardening, data-loss fixes, font fixes, `TJ` split, cleanup, accuracy improvements |
@@ -436,7 +436,7 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
 ### Ongoing protection
 
 - [x] **SEC-21** [M] Add `robustness` tests running every corpus file with a time and memory limit, building on `run_robustness_corpus.py`. Done when: in CI on all committed files, with a per-file expected result. Done 2026-12-12: `run_robustness_corpus.py` measures each file's time and peak RSS (`wait4`) and `--check` fails on a changed outcome, any crash or hang, or a file over its limit (5 s / 400 MB default, 8 s / 400 MB stress, in `MANIFEST.json`). `validate.py robustness` runs both groups in CI on every PR and nightly; `crates/pdfparser-cli/tests/robustness.rs` checks every committed file in `cargo test`. The corpus is committed; `token_amp100M.pdf` is rebuilt by `generators/token_amp100M.py` and checked by SHA-256.
-- [ ] **SEC-22** [M] Add `cargo fuzz` targets for the lexer, CMap parser, filters, and full extract. Done when: runnable with documented commands and a time-boxed nightly run; findings become corpus files.
+- [x] **SEC-22** [M] Add `cargo fuzz` targets for the lexer, CMap parser, filters, and full extract. Done when: runnable with documented commands and a time-boxed nightly run; findings become corpus files. Done 2026-12-12: four targets in `fuzz/` (`lexer`, `cmap`, `filters`, `extract`), run with `fuzz/run.sh TARGET SECONDS` (`fuzz/README.md`); the nightly workflow fuzzes each for 10 minutes; `fuzz/Cargo.lock` follows the workspace lock so fuzzing uses the shipped dependencies. Findings became corpus files, seeds and tests: SEC-26, SEC-27, SEC-29. A quick deterministic stand-in runs in every `cargo test`: `crates/pdfparser-cli/tests/mutation_smoke.rs` mutates every corpus file and seed (348 mutants, 1.9 s) and finds a hang, two aborts and a panic in the `main` binary.
 - [x] **SEC-23** [S] Update `SECURITY.md` and inventory items A2.13 and A2.23 to describe actual guarantees. Done 2026-12-12: `SECURITY.md` lists the guarantees, how each holds and what checks it, and what isn't guaranteed; inventory A2.13 and A2.23 describe the TA-3 fixes with measured peaks.
 - [x] **SEC-24** [M] Evaluate upgrading `lopdf` from 0.34 to the latest release (0.48 on 2026-12-10). It may fix the object-stream merge and parser nesting issues (SEC-9). If it does, remove `object_streams.rs`. Done when: a decision is recorded, and any upgrade is dump-identical or its differences are explained. Done 2026-12-12. **Decided (owner, 2026-12-12): stay on `lopdf` 0.34 for now.** Evidence, from a worktree build: 0.48 needed four mechanical API changes; it was byte-identical on all 247 corpus PDFs in default and suite modes, **also with `object_streams.rs` disabled**; the robustness corpus was unchanged; and its parser has a native nesting limit. The blocker is that 0.48 requires Rust 1.88 and edition 2024, and the workspace MSRV is 1.75. Revisit with an MSRV decision; the upgrade could then remove `object_streams.rs`.
 - [x] **SEC-25** [S] Make the CLI exit quietly when stdout closes. `pdfparser-cli/src/main.rs`. [found during SEC-17] `println!` panicked on a closed pipe (`pdfparser extract ... | head`: exit 101). Done 2026-12-12: stdout goes through `out!`/`outln!`, which exit 0 on a broken pipe and report other write errors. Test fails on the old code.
@@ -450,12 +450,16 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
 
 **Validate:** `validate.py exit ta-3`. Automated: `robustness` with no abort, panic, or hang; `identical`; memory limits on stress files. Manual: fuzz results.
 
-- [ ] All crash PDFs committed with their fixes, and the `.gitignore` exception removed.
-- [ ] Robustness corpus: 0 aborts, 0 panics, 0 hangs, with each file under 5 s (the larger CPU and memory stress files excepted, with their own stated limits).
-- [ ] Peak memory on bomb and amplification files stays within `ResourceLimits`, measured in CI.
-- [ ] At least 4 hours of fuzzing per target, with 0 new crashes.
-- [ ] Suite dumps identical to before the phase, or each difference is explained. SEC-17 to SEC-20 may legitimately add content.
-- [ ] Fast latency within freeze budget.
+- [x] All crash PDFs committed with their fixes, and the `.gitignore` exception removed. Met 2026-12-12: 61 files committed (`corpus_committed` check); only `token_amp100M.pdf` (100 MB) is ignored, rebuilt by its generator and checked by SHA-256.
+- [x] Robustness corpus: 0 aborts, 0 panics, 0 hangs, with each file under 5 s (the larger CPU and memory stress files excepted, with their own stated limits). Met 2026-12-12: 58 default and 3 stress files, slowest 0.6 s locally and 1.0 s on CI (was 8 aborts, 2 panics, 4 hangs).
+- [x] Peak memory on bomb and amplification files stays within `ResourceLimits`, measured in CI. Met 2026-12-12: CI on ubuntu measures every file's peak RSS against 400 MB (128 MB input + 256 MB expansion, plus headroom): largest 165 MB default, 290 MB stress (`token_amp100M.pdf`). Before: 717 MB, 1.35 GB and 5.6 GB on the three bombs.
+- [ ] At least 4 hours of fuzzing per target, with 0 new crashes. **In progress** (runs in the background; doesn't block merging). At 08:57 UTC on 2026-12-12, CPU time per target: `cmap` 80 min, `lexer` 66, `filters` 66, `extract` 23 (restarted after SEC-29). Findings so far: SEC-26, SEC-27, SEC-29, all fixed; the other alerts were slow units from the laptop sleeping, each replaying in milliseconds. CPU time, not wall time, is what counts.
+- [x] Suite dumps identical to before the phase, or each difference is explained. SEC-17 to SEC-20 may legitimately add content. Met 2026-12-12: `identical` PASS, and the full output of all 247 corpus PDFs (default and suite modes) is byte-identical to `main`; `output` shows 0 per-document changes; `stable` gives identical output over 3 runs for all 247.
+- [x] Fast latency within freeze budget. Met 2026-12-12: `latency_freeze` PASS in `output`.
+
+**Automated exit:** `validate.py exit ta-3` passed on 2026-12-12 (`pr`, `robustness`, `identical`, `output`, `corpus_committed`). TA-3 closes when the fuzz criterion above is met.
+
+**Delivered as seven stacked PRs, one concern each** (crash fixes; memory and CPU; valid files refused or cut; CLI stdout; fuzz findings; CI, fuzzing and security docs; plan and status), so each can be reviewed and reverted on its own.
 
 ## 9. TA-4 to TA-10
 
@@ -851,7 +855,7 @@ Update when a phase exits. `STATUS.md` remains the gate board.
 | 0 | 2026-12-11 | `028265e`, [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) | `baseline_dump_auto` at `028265e` | 0.706 (published goldens) | 0.667 | Decisions and setup. `exit ta-0` PASS; CI 8 of 8; baseline re-recorded from a clean commit |
 | 1 | 2026-12-11 | `028265e`, then the GLD-16 PR | `baseline_dump_auto` at `028265e` | 0.612 | 0.667 | `exit ta-1` PASS, nothing manual. GLD-16 signed off; doc 33 has 3 tables (0.679 and 0.733 before) |
 | 2 | 2026-12-12 | `a933667`, [PR #63](https://github.com/gauticse2015/pdfparser/pull/63) (stacked PRs #58-#62); freeze at `964d722` | `g4_baseline` | 0.651 | 0.689 | Scorer 2. `exit ta-2` PASS; nightly green on `main` and fails on a deliberate regression (CHK-10); manual review signed off by gauticse2015. MET-12 deferred to TA-9 |
-| 3 | | | | | | |
+| 3 | Automated exit 2026-12-12; fuzz criterion running | `ta3/1` to `ta3/7` stacked PRs | `baseline_dump_auto` unchanged (dump-identical) | 0.651 | 0.689 | No crash, hang or unbounded allocation in 61 corpus files; memory within limits in CI; 247 PDFs byte-identical; SEC-1 to SEC-29 (SEC-28 deferred to TA-4) |
 | 4 | | | | | | |
 | 5 | | | | | | |
 | 6 | | | | | | |
