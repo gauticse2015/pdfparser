@@ -239,6 +239,13 @@ fn sec27_forty_eight_thousand_runs_on_one_line() {
 }
 
 #[test]
+fn sec29_absurd_predictor_on_the_xref_stream_is_refused() {
+    // From the extract fuzz target: lopdf allocated 1 TB for one predictor row while
+    // loading, which aborts on Linux. Now refused before lopdf sees it.
+    assert_eq!(outcome("fuzz_xref_predictor.pdf"), "refused");
+}
+
+#[test]
 fn sec25_closed_stdout_is_not_a_panic() {
     // `pdfparser extract ... | head` closes the pipe early. println! panicked
     // ("failed printing to stdout: Broken pipe", exit 101).

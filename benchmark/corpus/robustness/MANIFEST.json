@@ -175,6 +175,13 @@
    "baseline": "ok"
   },
   {
+   "name": "fuzz_xref_predictor.pdf",
+   "sha256": "accda7d1577f284ed19c1725835b177b29947e7dd83e6ed328e7f527c23cb00a",
+   "group": "default",
+   "bytes": 710,
+   "baseline": "refused"
+  },
+  {
    "name": "info_utf16.pdf",
    "sha256": "33fdf0f83a81d32f99ad36916c8ef24f2e10fdccd68fc0f6909cb2ba96f25a49",
    "group": "default",
