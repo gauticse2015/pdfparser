@@ -11,7 +11,7 @@
    "sha256": "ff1db8956d50b0c05ea2d45e68dd84c80f8d69935c378eea180314a5f63e7f20",
    "group": "default",
    "bytes": 3087,
-   "baseline": "hang"
+   "baseline": "ok"
   },
   {
    "name": "bfrange_array.pdf",
@@ -256,7 +256,7 @@
    "sha256": "0b49e39bfe25c1d71ecc1f9f8276414359e7838585cf5e5150babfc8f489db80",
    "group": "default",
    "bytes": 718,
-   "baseline": "hang"
+   "baseline": "ok"
   },
   {
    "name": "pagetree_dag.pdf",
