@@ -82,7 +82,7 @@ pub use evidence::{
 };
 pub use orchestrator::{
     detect_tables_document, detect_tables_document_with_raster, detect_tables_page,
-    detect_tables_page_with_raster,
+    detect_tables_page_with_raster, exceeds_detection_cap, MAX_TABLE_DETECT_ITEMS,
 };
 pub use policy::{
     intersection_area, is_hard_owner, is_nested_table_pair, overlaps_owned, ownership_blocks,
@@ -472,5 +472,22 @@ mod tests {
             Some((f32::NAN, f32::INFINITY)),
         );
         assert_eq!(shape(&with_size), shape(&clean));
+    }
+
+    #[test]
+    fn detection_stops_past_the_item_cap() {
+        // SEC-17: a page past MAX_TABLE_DETECT_ITEMS gets no detection (it took 33 s at
+        // 200,000 runs); up to the cap, the same grid is found as before.
+        let (mut runs, rules) = lattice_grid(72.0, 400.0, 3, 3, 80.0, 24.0);
+        let opts = TableOptions::from_preset(TablePreset::Auto);
+        let clean = detect_tables_page(0, &runs, &rules, &opts);
+        assert!(!clean.is_empty());
+        let filler = MAX_TABLE_DETECT_ITEMS - runs.len();
+        runs.extend((0..filler).map(|i| tr("x", 1e5 + i as f32, 10.0, 1e5 + i as f32 + 4.0, 20.0)));
+        assert_eq!(runs.len(), MAX_TABLE_DETECT_ITEMS);
+        assert!(!exceeds_detection_cap(runs.len(), rules.len()));
+        runs.push(tr("x", 9e5, 10.0, 9e5 + 4.0, 20.0));
+        assert!(exceeds_detection_cap(runs.len(), rules.len()));
+        assert!(detect_tables_page(0, &runs, &rules, &opts).is_empty());
     }
 }
