@@ -211,6 +211,27 @@ fn assemble(objects: &[Vec<u8>]) -> Vec<u8> {
     out
 }
 
+#[test]
+fn sec25_closed_stdout_is_not_a_panic() {
+    // `pdfparser extract ... | head` closes the pipe early. println! panicked
+    // ("failed printing to stdout: Broken pipe", exit 101).
+    use std::io::Read;
+    let mut child = Command::new(env!("CARGO_BIN_EXE_pdfparser"))
+        .args(["extract", "--format", "text"])
+        .arg(corpus("legit_ratio.pdf")) // about 200 KB of text: more than a pipe holds
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("spawn");
+    let mut first = [0u8; 16];
+    child.stdout.take().unwrap().read_exact(&mut first).unwrap();
+    // The read end is dropped here, closing the pipe.
+    let out = child.wait_with_output().expect("wait");
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(!stderr.contains("panicked"), "{stderr}");
+    assert_eq!(out.status.code(), Some(0), "{stderr}");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]
