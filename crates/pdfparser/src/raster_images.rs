@@ -51,16 +51,16 @@ fn page_xobject_map(doc: &PdfDocument, page_index: usize) -> Result<HashMap<Stri
         match &page.resources {
             PageResources::Reference(res_id) => {
                 if let Ok(res) = d.get_dictionary(*res_id) {
-                    collect_xobjects_from_res(d, res, &mut map);
+                    collect_xobjects_from_res(d, res, &mut map, &mut Vec::new(), &mut 0);
                 }
             }
             PageResources::Inline(res) => {
-                collect_xobjects_from_res(d, res, &mut map);
+                collect_xobjects_from_res(d, res, &mut map, &mut Vec::new(), &mut 0);
             }
             PageResources::None => {}
         }
         if let Ok((Some(res), _)) = d.get_page_resources(page.id) {
-            collect_xobjects_from_res(d, res, &mut map);
+            collect_xobjects_from_res(d, res, &mut map, &mut Vec::new(), &mut 0);
         }
         map
     })
@@ -72,20 +72,29 @@ fn collect_xobjects(
     map: &mut HashMap<String, ObjectId>,
 ) {
     match page_dict.get(b"Resources") {
-        Ok(Object::Dictionary(res)) => collect_xobjects_from_res(doc, res, map),
+        Ok(Object::Dictionary(res)) => {
+            collect_xobjects_from_res(doc, res, map, &mut Vec::new(), &mut 0)
+        }
         Ok(Object::Reference(id)) => {
             if let Ok(res) = doc.get_dictionary(*id) {
-                collect_xobjects_from_res(doc, res, map);
+                collect_xobjects_from_res(doc, res, map, &mut Vec::new(), &mut 0);
             }
         }
         _ => {}
     }
 }
 
+/// More Form XObject expansions than any real page needs (SEC-3).
+const MAX_FORM_EXPANSIONS: usize = 4096;
+
+/// `path` holds the Form XObjects being expanded: one already on it is a cycle and is
+/// skipped. `expanded` counts every expansion, so a DAG of forms can't grow exponentially.
 fn collect_xobjects_from_res(
     doc: &lopdf::Document,
     res: &Dictionary,
     map: &mut HashMap<String, ObjectId>,
+    path: &mut Vec<ObjectId>,
+    expanded: &mut usize,
 ) {
     let xobj = match res.get(b"XObject") {
         Ok(Object::Dictionary(d)) => d,
@@ -106,14 +115,17 @@ fn collect_xobjects_from_res(
                     .ok()
                     .and_then(|o| o.as_name_str().ok())
                     .unwrap_or("");
-                if subtype == "Form" {
+                if subtype == "Form" && !path.contains(id) && *expanded < MAX_FORM_EXPANSIONS {
+                    *expanded += 1;
+                    path.push(*id);
                     if let Ok(Object::Dictionary(inner)) = s.dict.get(b"Resources") {
-                        collect_xobjects_from_res(doc, inner, map);
+                        collect_xobjects_from_res(doc, inner, map, path, expanded);
                     } else if let Ok(Object::Reference(rid)) = s.dict.get(b"Resources") {
                         if let Ok(inner) = doc.get_dictionary(*rid) {
-                            collect_xobjects_from_res(doc, inner, map);
+                            collect_xobjects_from_res(doc, inner, map, path, expanded);
                         }
                     }
+                    path.pop();
                 }
             }
         }

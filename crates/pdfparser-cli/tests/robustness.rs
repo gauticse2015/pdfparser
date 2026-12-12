@@ -52,6 +52,7 @@ fn assert_ok(name: &str) {
     assert_eq!(outcome(name), "ok", "{name}");
 }
 
+#[allow(dead_code)] // used once a fix makes a file refuse cleanly
 fn assert_handled(name: &str) {
     let got = outcome(name);
     assert!(got == "ok" || got == "refused", "{name}: {got}");
@@ -67,6 +68,21 @@ fn sec1_tounicode_non_ascii_hex() {
 #[test]
 fn sec2_contents_reference_cycle() {
     assert_ok("contents_cycle.pdf");
+}
+
+#[test]
+fn sec3_form_resource_cycle_objects() {
+    assert_ok("form_res_cycle_objects.pdf");
+}
+
+#[test]
+fn sec3_form_resource_cycle_text_only() {
+    assert_ok("form_res_cycle_textonly.pdf");
+}
+
+#[test]
+fn sec3_raster_resource_cycle() {
+    assert_ok("raster_cycle.pdf");
 }
 
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
