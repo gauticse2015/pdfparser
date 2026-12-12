@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security -- crash and resource hardening (TA-3, SEC-1 to SEC-27) (2026-12-12)
+
+- **No crash, hang or unbounded allocation in the robustness corpus:** 8 aborts, 2 panics and 4 hangs are fixed: ToUnicode hex slicing, reference cycles (contents, forms, outline, form fields, page tree), predictor overflow, image dimension overflow, NaN sorts, deep nesting (refused before `lopdf` parses it), and per-show font clones.
+- **Memory bounded by `ResourceLimits`:** decompression stops at the budget instead of after inflating (700 MB bomb: 717 to 172 MB peak); the ToUnicode fallback is governed (1.35 GB to 170 MB); the content lexer is lazy (100 MB of `[`: 5.6 GB to 295 MB).
+- **Valid files no longer refused or cut:** small, highly compressible streams are accepted (the ratio applies above 16 MiB); one bad page leaves the rest readable (`partial`, `PageSkipped`); a CMap shared by many pages is decoded once, so later pages keep their text; 40 forms on a page all draw (the cap was 32).
+- **New warnings** when a limit cuts content: `NonFiniteGeometry`, `OperandStackLimit`, form expansions and CMaps over budget (`LimitSoft`), table detection skipped on a page over 50,000 runs or rules.
+- **Panic boundary:** public `Document` and `Page` methods return `Error::Internal` instead of panicking; the CLI exits quietly on a closed pipe.
+- **Found by new fuzz targets** (`fuzz/`): a dash pattern under a huge transform (ran forever) and quadratic text-line building (2.5 s to 48 ms).
+- **Checks:** the robustness corpus is committed and runs in CI on every PR and nightly, with per-file time (5 s) and memory (400 MB) limits; four cargo-fuzz targets run nightly. `SECURITY.md` states the guarantees.
+- Output is byte-identical on all 247 corpus PDFs.
+
 ### Gold -- corrected goldens, content validation, honest provenance (TA-1) (2026-12-10)
 
 - **Corrected:** docs 30, 31, 32, 37, 42, R008, R009, R010, with reasons in `docs/library-review-2026-12-10.md`. The fixes include a wrong total, invented zeros, a fake footnote row, a missing date, a placeholder cell, and prose stored as tables.

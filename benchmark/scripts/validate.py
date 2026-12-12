@@ -104,7 +104,7 @@ EXIT_CRITERIA: dict[int, dict[str, list[str]]] = {
         # limits (SEC-21). output: Fast latency within the freeze budget, owned floors.
         "checks": ["pr", "robustness", "identical", "output", "corpus_committed"],
         "pending": [],
-        "manual": ["Fuzz results (SEC-22): at least 4 h per target, 0 new crashes"],
+        "manual": [],  # Fuzzing: mutation_smoke.rs runs in `pr` (cargo test); nightly fuzz job
     },
     4: {
         "checks": ["output"],

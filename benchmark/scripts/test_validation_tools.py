@@ -125,7 +125,8 @@ check("exit failure outranks pending", validate.exit_outcome({"pr": False}, ["to
 check("every TA phase has criteria", sorted(validate.EXIT_CRITERIA) == list(range(11)))
 known_checks = {"pr", "output", "identical", "stable", "robustness", "plan_on_main", "dry_run", "gold_signoff", "regression_suite", "freeze", "corpus_committed"}
 # TA-1's one manual item, the GLD-16 sign-off, is now checked from the goldens.
-fully_automated = {1}
+# TA-3's fuzz item became mutation_smoke.rs, which runs in `pr` (owner, 2026-12-12).
+fully_automated = {1, 3}
 for number, spec in validate.EXIT_CRITERIA.items():
     check(f"ta-{number} uses known checks", set(spec["checks"]) <= known_checks)
     check(f"ta-{number} lists manual items", bool(spec["manual"]) or number in fully_automated)
