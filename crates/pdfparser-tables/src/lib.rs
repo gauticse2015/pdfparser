@@ -57,8 +57,8 @@ pub use providers::{
     ExternalCliPageRenderer, NullPageRenderer, PageRenderer, ProviderError, RenderSafety,
 };
 pub use raster::{
-    config_for_raster_page, gray_from_rgb, gray_from_rgba, merge_rules, rules_from_raster,
-    RasterConfig, RasterPage, RasterRule,
+    buffer_fits, config_for_raster_page, gray_from_rgb, gray_from_rgba, merge_rules,
+    rules_from_raster, RasterConfig, RasterPage, RasterRule,
 };
 pub use stats::CellStats;
 pub use stitch::{materialize_stitched, stitch_document};

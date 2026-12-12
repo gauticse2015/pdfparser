@@ -105,6 +105,11 @@ fn sec5_acroform_kids_dag() {
     assert_ok("acro_dag.pdf");
 }
 
+#[test]
+fn sec6_raster_dimension_overflow() {
+    assert_ok("raster_overflow.pdf");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]
