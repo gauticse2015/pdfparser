@@ -70,6 +70,12 @@ pub(crate) fn clip_rule_segment(seg: RuleSegment, clip: Option<Rect>) -> Option<
     None
 }
 
+/// Most dash steps walked along one segment (SEC-26). A 600 pt line with 1 pt dashes
+/// takes about 600; a long line under a tiny pattern took hundreds of millions, each
+/// "on" step a new segment (2 GB from a 27 KB file, found by fuzzing), and once `pos`
+/// grew large an `f32` step stopped advancing it. Past the budget the line is solid.
+const MAX_DASH_STEPS: usize = 20_000;
+
 /// Expand an axis-aligned stroked segment through a PDF dash pattern.
 ///
 /// Walks distance along `seg`, alternating on/off from `dash` (phase applied).
@@ -133,7 +139,12 @@ pub(crate) fn expand_dash_segment(seg: RuleSegment, dash: &[f32], phase: f32) ->
 
     let mut out = Vec::new();
     let mut pos = 0.0f32;
+    let mut steps = 0usize;
     while pos < total_len - 1e-6 {
+        steps += 1;
+        if steps > MAX_DASH_STEPS {
+            return vec![seg];
+        }
         let avail = total_len - pos;
         let step = remaining_in_elem.min(avail).max(0.0);
         if step < 1e-8 {
@@ -341,4 +352,39 @@ fn thin_fill_bbox_rule(
         });
     }
     None
+}
+
+#[cfg(test)]
+mod dash_tests {
+    use super::*;
+
+    fn h(len: f32) -> RuleSegment {
+        RuleSegment {
+            x0: 0.0,
+            y0: 0.0,
+            x1: len,
+            y1: 0.0,
+        }
+    }
+
+    #[test]
+    fn ordinary_dashes_still_split() {
+        // 100 pt with [3 3]: on at 0, 6, ..., 96 -> 17 pieces.
+        let out = expand_dash_segment(h(100.0), &[3.0, 3.0], 0.0);
+        assert_eq!(out.len(), 17);
+        assert!(out
+            .iter()
+            .all(|s| (s.len() - 3.0).abs() < 1e-3 || s.len() >= 1.0));
+    }
+
+    #[test]
+    fn a_huge_dash_count_becomes_one_solid_line() {
+        // SEC-26: 1e9 pt with [1 1] was 5e8 segments (and an f32 loop that stopped
+        // advancing). Now it is one solid segment, at once.
+        let start = std::time::Instant::now();
+        let out = expand_dash_segment(h(1.0e9), &[1.0, 1.0], 0.0);
+        assert_eq!(out.len(), 1);
+        assert_eq!(out[0].len(), 1.0e9);
+        assert!(start.elapsed().as_secs_f32() < 1.0);
+    }
 }
