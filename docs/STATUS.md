@@ -14,7 +14,7 @@ Every number on this page comes from [`freezes/g4_baseline.json`](../benchmark/r
 |---|:--:|---|---|
 | **Owned floors** | **PASS** | `check_owned_gates.py`, run live in CI by `validate.py output` (every PR) and nightly on `main` | All floors in [`owned_gates_v1.json`](../benchmark/real_track/freezes/owned_gates_v1.json) met at the baseline; no doc below its per-doc floor |
 | **Quality targets** | **Not met** | Measured against TA-9 targets (below); not a merge bar | Mean cell F1 0.651 vs target 0.80; shape 0.689 vs 0.85 |
-| **Robustness** | **Not met** | `validate.py robustness` (local; crash PDFs are committed with their TA-3 fixes) | Crash corpus of 55 PDFs: 39 clean exits, 8 aborts, 2 panics, 4 hangs, 2 refusals. TA-3 |
+| **Robustness** | **PASS** | `validate.py robustness` in CI on every PR and nightly: each file's outcome, no crash or hang, under 5 s and 400 MB (stress: 8 s) | 60 files (57 default, 3 stress): 0 panics, 0 aborts, 0 hangs; slowest 0.6 s, largest 295 MB. Was 8 aborts, 2 panics, 4 hangs. TA-3 |
 | **Determinism** | **PASS** | `validate.py stable`: 25 PDFs twice per PR, the full corpus 8 times nightly | 0 of 247 corpus PDFs vary |
 | **Default output** | **Not met** (report only) | `run_output_report.py` (nightly) | R003 loses all 174 page tables; 383 of 468 page tables are dropped by the scrub across 25 docs. TA-4 |
 
