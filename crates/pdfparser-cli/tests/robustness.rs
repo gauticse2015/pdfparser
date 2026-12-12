@@ -52,12 +52,6 @@ fn assert_ok(name: &str) {
     assert_eq!(outcome(name), "ok", "{name}");
 }
 
-#[allow(dead_code)] // used once a fix makes a file refuse cleanly
-fn assert_handled(name: &str) {
-    let got = outcome(name);
-    assert!(got == "ok" || got == "refused", "{name}: {got}");
-}
-
 // ---- One test per fix, named for the item ---------------------------------------------
 
 #[test]
@@ -83,6 +77,22 @@ fn sec3_form_resource_cycle_text_only() {
 #[test]
 fn sec3_raster_resource_cycle() {
     assert_ok("raster_cycle.pdf");
+}
+
+#[test]
+fn sec4_predictor_negative_columns() {
+    assert_ok("predictor_neg.pdf");
+}
+
+#[test]
+fn sec4_predictor_huge_columns() {
+    assert_ok("predictor_huge.pdf");
+}
+
+#[test]
+fn sec4_predictor_big_still_ok() {
+    // Large but sane parameters keep decoding.
+    assert_ok("predictor_big.pdf");
 }
 
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
