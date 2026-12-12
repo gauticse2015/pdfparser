@@ -63,6 +63,7 @@ Use clear, imperative subjects, for example:
 2. Include tests for behavioral changes.
 3. Update docs when public API or user-facing behavior changes.
 4. If accuracy metrics change, re-run the scoreboard and note results in the PR.
+5. If you change the engine (`crates/`, `Cargo.toml`, `Cargo.lock`), run `python3 benchmark/scripts/validate.py output` and paste the per-document changes (`compare_structure_results.py --markdown`) into the PR. CI runs the same suites and gates live; results aren't committed. If a doc's cell F1 drops by more than 0.05 on purpose, name it with a reason in `benchmark/real_track/freezes/per_doc_exceptions.json` (CHK-7).
 
 ## Reporting issues
 

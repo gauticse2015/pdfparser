@@ -26,7 +26,12 @@ BENCH = SCRIPTS.parent
 REPO = BENCH.parent
 sys.path.insert(0, str(SCRIPTS))
 
-from metrics import table_accuracy  # noqa: E402
+from env_record import environment_record  # noqa: E402
+from metrics import SCORER_VERSION, table_accuracy  # noqa: E402
+from validate_structure_gold import not_independent  # noqa: E402
+
+# Library on the board -> the draft tool named in gold provenance (MET-21).
+TOOL_OF_LIB = {"camelot_lattice": "camelot", "camelot_stream": "camelot", "pdfplumber": "pdfplumber"}
 from run_real_structure import (  # noqa: E402
     MANIFEST_DEFAULT,
     RESULTS_DIR,
@@ -146,6 +151,9 @@ def main() -> int:
     ap.add_argument("--skip-peers", action="store_true")
     args = ap.parse_args()
 
+    if args.limit:
+        print("--limit would replace the committed peer board with a partial one; run the full board (MET-15)", file=sys.stderr)
+        return 2
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     binary = find_binary()
     if binary is None or args.build:
@@ -179,6 +187,8 @@ def main() -> int:
         pages = gold_pages(gold)
         row: dict[str, Any] = {
             "id": did,
+            # MET-21: tools that drafted this gold; their score here isn't independent.
+            "not_independent_for": [lib for lib in libs if TOOL_OF_LIB.get(lib) in not_independent(gold)],
             "struggle": bool(doc.get("struggle") or gold.get("struggle_tags")),
             "failure_classes": gold.get("failure_classes") or doc.get("failure_classes") or [],
             "pdf": str(pdf),
@@ -226,10 +236,15 @@ def main() -> int:
             flush=True,
         )
 
-    # Aggregate equal-weight means
-    def mean_for(lib: str, getter) -> Optional[float]:
+    # Aggregate equal-weight means. An error scores 0, so it can't raise a mean (as MET-16).
+    def mean_for(lib: str, getter, independent_only: bool = False) -> Optional[float]:
         vals = []
         for d in per_doc:
+            if d.get("error") or (independent_only and lib in (d.get("not_independent_for") or [])):
+                continue
+            if lib in (d.get("errors") or {}):
+                vals.append(0.0)
+                continue
             m = (d.get("metrics") or {}).get(lib)
             if not m:
                 continue
@@ -245,7 +260,9 @@ def main() -> int:
         summary[lib] = {
             "n_scored": sum(1 for d in per_doc if lib in (d.get("metrics") or {})),
             "n_error": sum(1 for d in per_doc if lib in (d.get("errors") or {})),
+            "n_not_independent": sum(1 for d in per_doc if lib in (d.get("not_independent_for") or [])),
             "mean_cell_f1": mean_for(lib, cell_f1),
+            "mean_cell_f1_independent": mean_for(lib, cell_f1, independent_only=True),
             "mean_det_f1": mean_for(lib, det_f1),
             "mean_shape": mean_for(lib, shape_rate),
             "mean_score_0_100": mean_for(lib, lambda m: m.get("score_0_100")),
@@ -275,8 +292,10 @@ def main() -> int:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "manifest": str(args.manifest),
-        "binary": str(binary),
+        "environment": environment_record(binary, "auto"),
+        "scorer_version": SCORER_VERSION,
         "policy": "same gold + metrics as run_real_structure; stitch off; gold pages only",
+        "independence_note": "mean_cell_f1_independent leaves out docs whose gold the library drafted (MET-21)",
         "libraries": libs,
         "summary": summary,
         "documents": per_doc,
@@ -294,16 +313,16 @@ def main() -> int:
         "",
         "## Mean scores (equal-weight per doc)",
         "",
-        "| library | mean cell F1 | mean det F1 | mean shape | mean score | wins (best cell F1) | n_err |",
-        "|---------|-------------:|------------:|-----------:|-----------:|--------------------:|------:|",
+        "| library | mean cell F1 | cell F1, independent docs | not independent | mean det F1 | mean shape | mean score | wins (best cell F1) | n_err |",
+        "|---------|-------------:|-------------:|----:|------------:|-----------:|-----------:|--------------------:|------:|",
     ]
     for lib in libs:
         s = summary[lib]
         def fmt(x):
             return f"{x:.4f}" if isinstance(x, float) else "—"
         lines.append(
-            f"| **{lib}** | {fmt(s['mean_cell_f1'])} | {fmt(s['mean_det_f1'])} | "
-            f"{fmt(s['mean_shape'])} | {fmt(s['mean_score_0_100'])} | {s['wins_best_cell']} | {s['n_error']} |"
+            f"| **{lib}** | {fmt(s['mean_cell_f1'])} | {fmt(s['mean_cell_f1_independent'])} | {s['n_not_independent']} | "
+            f"{fmt(s['mean_det_f1'])} | {fmt(s['mean_shape'])} | {fmt(s['mean_score_0_100'])} | {s['wins_best_cell']} | {s['n_error']} |"
         )
     lines += [
         "",

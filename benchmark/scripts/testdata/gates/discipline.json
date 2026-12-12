@@ -1,8 +1,26 @@
 {
   "suite": "detect_discipline",
   "version": 1,
-  "generated_at": "2026-12-11T07:25:12.993787+00:00",
-  "binary": "/Users/gautam/Desktop/DataAnnotation/pdfparser/target/release/pdfparser",
+  "generated_at": "2026-12-11T09:01:43.922526+00:00",
+  "environment": {
+    "schema": "pdfparser_env_record_v1",
+    "generated_at": "2026-12-11T09:01:43+00:00",
+    "commit": "81e3ab63271bb40f46ab12752a054ddce39d8044",
+    "engine_sources_dirty": true,
+    "engine_tree_hash": "7ecea370e2fff0be3c1d7eea149a0dd70afcfd4142f8a2a48129fa0ece28bdcf",
+    "binary_sha256": "5c75ff181a520035492816c6d38db3e4740a6587d3fc27a1801445b197c8e154",
+    "preset": "auto",
+    "os": "Darwin",
+    "os_release": "25.6.0",
+    "cpu": "arm64",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "python": "3.15.3",
+    "renderers": {
+      "pdftoppm": "pdftoppm version 26.12.0",
+      "mutool": null,
+      "gs": null
+    }
+  },
   "summary": {
     "n_docs": 25,
     "n_scored": 25,
@@ -15,6 +33,7 @@
     "sum_pred": 21,
     "sum_exp": 21,
     "pred_gt_ratio": 1.0,
+    "failed_ids": [],
     "n_severe_over": 0
   },
   "documents": [

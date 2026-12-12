@@ -127,8 +127,9 @@ fn bank_stitch_20() {
             .collect::<Vec<_>>()
     );
     let t = &logical[0];
-    assert!(t.cols >= 4, "cols {}", t.cols);
-    assert!(t.rows >= 20, "rows {}", t.rows);
+    // generate_complex_corpus.py writes 5 columns and 45 transactions under one header,
+    // repeated on each page; stitching keeps one header.
+    assert_eq!((t.rows, t.cols), (46, 5), "stitched ledger shape");
     let blob: String = t
         .cells
         .iter()
@@ -315,19 +316,18 @@ fn precision_span_header_79() {
         .iter()
         .find(|c| c.text.contains("FY24") || c.text.contains("TOKEN_P79_FY"))
         .expect("FY header cell");
-    assert!(
-        fy.colspan >= 2,
-        "FY group header should colspan≥2, got colspan={} text={:?}",
-        fy.colspan,
-        fy.text
+    assert_eq!(
+        fy.colspan, 2,
+        "FY group header should span Act and Bud, got colspan={} text={:?}",
+        fy.colspan, fy.text
     );
     let metric = t
         .cells
         .iter()
         .find(|c| c.text.contains("Metric"))
         .expect("Metric");
-    assert!(
-        metric.rowspan >= 2,
+    assert_eq!(
+        metric.rowspan, 2,
         "Metric should rowspan into subheader, got rowspan={}",
         metric.rowspan
     );
@@ -366,11 +366,10 @@ fn hard_row_span_54() {
         .iter()
         .find(|c| c.text.contains("Fruit") && c.text.contains("TOKEN_H54_FRUIT"))
         .expect("Fruit category should hold TOKEN in same rowspan cell");
-    assert!(
-        fruit.rowspan >= 3,
+    assert_eq!(
+        fruit.rowspan, 3,
         "Fruit should rowspan 3 (Apples/Bananas/Cherries), got rowspan={} text={:?}",
-        fruit.rowspan,
-        fruit.text
+        fruit.rowspan, fruit.text
     );
     // TOKEN must not sit alone in a lower category column cell
     let orphan = t

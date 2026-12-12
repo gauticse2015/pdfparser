@@ -66,6 +66,41 @@ def renderers_found() -> dict[str, Optional[str]]:
     return found
 
 
+ENGINE_PATHS = ("crates", "Cargo.toml", "Cargo.lock")
+# Folders that can't change engine output: integration tests, benchmarks and examples.
+NOT_ENGINE_DIRS = {"tests", "benches", "examples"}
+
+
+def engine_tree_hash(repo: Path = REPO) -> Optional[str]:
+    """SHA-256 over the engine sources as they are on disk, committed or not.
+
+    Covers tracked and untracked, non-ignored files under ENGINE_PATHS, except those in
+    NOT_ENGINE_DIRS, so a test-only change doesn't make results stale. Results record it,
+    and check_owned_gates.py compares it with the checkout: a mismatch means the engine
+    changed after the results were produced (CHK-3). Line endings are normalized, so a
+    Windows checkout hashes the same.
+    """
+    try:
+        p = subprocess.run(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", *ENGINE_PATHS],
+            cwd=repo, capture_output=True, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if p.returncode != 0:
+        return None
+    h = hashlib.sha256()
+    for rel in sorted({r for r in p.stdout.decode("utf-8").split("\0") if r}):
+        if NOT_ENGINE_DIRS & set(rel.split("/")[:-1]):
+            continue
+        path = repo / rel
+        if not path.is_file():
+            continue
+        h.update(rel.encode("utf-8") + b"\0")
+        h.update(hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).digest())
+    return h.hexdigest()
+
+
 def environment_record(binary: Optional[Path], preset: Optional[str]) -> dict:
     """Build the record. Stores no absolute paths, so results can be shared."""
     dirty = _git("status", "--porcelain", "--", "crates", "Cargo.toml", "Cargo.lock")
@@ -74,6 +109,7 @@ def environment_record(binary: Optional[Path], preset: Optional[str]) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "commit": _git("rev-parse", "HEAD"),
         "engine_sources_dirty": None if dirty is None else bool(dirty),
+        "engine_tree_hash": engine_tree_hash(),
         "binary_sha256": sha256_file(binary) if binary and binary.is_file() else None,
         "preset": preset,
         "os": platform.system(),

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "note": "CHK-7 named exceptions: doc id -> {reason, pr, date}. Add an entry in the PR that drops a doc's cell F1 by more than 0.05 from the freeze, with the reason. Remove it when the next baseline is written.",
+  "documents": {}
+}

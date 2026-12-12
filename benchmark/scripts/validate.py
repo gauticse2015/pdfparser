@@ -50,7 +50,9 @@ PASS, FAIL, CANNOT_RUN = 0, 1, 2
 # GLD-16 sign-off (2026-12-11) added doc 33's two summary tables (0.679/0.733/0.889 before).
 # The engine finds only the main grid, and the greedy table pairing gives it to the first
 # gold table, so doc 33 scores 0 until MET-3 replaces the pairing.
-TA1_DRY_RUN = {"micro_cell_f1": 0.612, "micro_shape_exact_rate": 0.667, "micro_det_count_f1": 0.861}
+# These are per-doc means under the TA-1 scorer (scorer_version absent), so `exit ta-1`
+# can't reproduce them after TA-2's scorer changes; it now checks only that they're recorded.
+TA1_DRY_RUN = {"mean_cell_f1": 0.612, "mean_shape_exact_rate": 0.667, "mean_det_count_f1": 0.861}
 TA1_DRY_RUN_TOLERANCE = 0.01
 
 # The single list of `pr` checks. CI's Rust job runs on three OSes, where `python3` isn't
@@ -62,6 +64,10 @@ RUST_CHECKS = [
 ]
 PYTHON_CHECKS = [
     "test_iou_metrics.py",
+    "test_scoring.py",
+    "test_reports.py",
+    "test_structure_track.py",
+    "test_mutations.py",
     "test_latency_freeze.py",
     "test_check_owned_gates.py",
     "test_validation_tools.py",
@@ -88,8 +94,9 @@ EXIT_CRITERIA: dict[int, dict[str, list[str]]] = {
         "manual": [],
     },
     2: {
-        "checks": ["pr", "stable"],
-        "pending": ["Scorer and gate negative tests (CHK-8)", "New freeze present and clean (BASE-1)"],
+        # `pr` runs the scorer and gate negative tests and the mutation check (CHK-8).
+        "checks": ["pr", "output", "stable", "regression_suite", "freeze"],
+        "pending": [],
         "manual": ["Review of why the numbers changed"],
     },
     3: {
@@ -169,7 +176,9 @@ class Run:
         """Fail if validating changed a committed file. Print the overall result."""
         after = git_status()
         if before is not None and after != before:
-            print("  FAIL  files in the repo changed while validating; check `git status` and `git diff`")
+            print("  FAIL  files in the repo changed while validating:")
+            for path in changed_paths(before, after or ""):
+                print(f"        {path}")
             self.failed.append("working tree changed")
         if self.failed:
             print(f"RESULT: FAIL ({', '.join(self.failed)})")
@@ -181,17 +190,36 @@ class Run:
 def git_status() -> Optional[str]:
     """Fingerprint of the working tree, or None outside a git checkout.
 
-    Includes a hash of the tracked diff, because `git status` alone can't see a further
-    change to a file that is already modified.
+    One line per changed path: its `git status` code, the path, and a hash of its current
+    content, so a further edit to an already modified file still shows. `changed_paths`
+    compares two fingerprints by path (VLD-12).
     """
     try:
-        status = subprocess.run(["git", "status", "--porcelain"], cwd=REPO, capture_output=True, timeout=60)
-        diff = subprocess.run(["git", "diff"], cwd=REPO, capture_output=True, timeout=60)
+        status = subprocess.run(
+            ["git", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=REPO, capture_output=True, timeout=60
+        )
     except (OSError, subprocess.SubprocessError):
         return None
-    if status.returncode != 0 or diff.returncode != 0:
+    if status.returncode != 0:
         return None
-    return status.stdout.decode("utf-8", "replace") + hashlib.sha256(diff.stdout).hexdigest()
+    lines = []
+    for entry in status.stdout.decode("utf-8", "replace").split("\0"):
+        if len(entry) < 4:
+            continue
+        code, path = entry[:2], entry[3:]
+        target = REPO / path
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()[:16] if target.is_file() else "-"
+        lines.append(f"{code}\t{path}\t{digest}")
+    return "\n".join(sorted(lines))
+
+
+def changed_paths(before: str, after: str) -> list[str]:
+    """Paths whose status or content differs between two `git_status` fingerprints."""
+    def by_path(fp: str) -> dict[str, str]:
+        return {line.split("\t")[1]: line for line in fp.splitlines() if line.count("\t") == 2}
+
+    b, a = by_path(before), by_path(after)
+    return sorted(p for p in set(b) | set(a) if b.get(p) != a.get(p))
 
 
 def resolve_binary(args: argparse.Namespace, run: Run) -> Optional[Path]:
@@ -316,10 +344,12 @@ def cmd_output(args: argparse.Namespace) -> int:
         run.step("owned_gates", [py, str(SCRIPTS / "check_owned_gates.py"), "--discipline", str(d / "discipline.json"), "--fp-strict", str(d / "fp_strict.json"), "--structure", str(d / "structure.json")])
         run.step("latency_freeze", [py, str(SCRIPTS / "check_latency_freeze.py"), "--live", str(d / "latency.json")])
         summary = json.loads((d / "structure.json").read_text(encoding="utf-8")).get("summary") or {}
-        print(
-            f"  mean cell {summary.get('micro_cell_f1'):.4f}, shape {summary.get('micro_shape_exact_rate'):.4f}, "
-            f"detection {summary.get('micro_det_count_f1'):.4f}"
-        )
+        def num(key: str) -> str:
+            v = summary.get(key)
+            return "n/a" if v is None else f"{v:.4f}"
+
+        print(f"  mean per doc: cell {num('mean_cell_f1')}, shape {num('mean_shape_exact_rate')}, detection {num('mean_det_count_f1')}")
+        print(f"  pooled micro: cell {num('micro_cell_f1')}, shape {num('micro_shape_exact_rate')}, detection {num('micro_det_count_f1')}")
         previous = args.compare_to or previous_output_run(d)
         if previous is None:
             print("  per-document changes: no earlier run to compare with")
@@ -415,6 +445,9 @@ def cmd_stable(args: argparse.Namespace) -> int:
         return run.finish(before)
     write_env(run, binary)
     pdfs = corpus_pdfs()
+    if getattr(args, "sample", None):
+        # Every Nth file: spread over all corpus folders, and the same files every time.
+        pdfs = pdfs[:: max(1, len(pdfs) // args.sample)][: args.sample]
     jobs = [pdf for pdf in pdfs for _ in range(args.runs)]
     workers = min(os.cpu_count() or 2, 6)
     with ThreadPoolExecutor(workers) as pool:
@@ -460,7 +493,15 @@ def check_dry_run(args: argparse.Namespace) -> bool:
     """Scores with corrected goldens, before TA-2 changes the scorer.
 
     Only meaningful while closing TA-1: the TA-2 scorer fixes change these on purpose.
+    TA-1 closed on 2026-12-11 under scorer 1. With a later scorer the values can't be
+    reproduced, so the check says it is superseded instead of comparing.
     """
+    from metriclib.tables import SCORER_VERSION
+
+    if SCORER_VERSION > 1:
+        print(f"  SUPERSEDED  TA-1 dry-run values were measured with scorer 1; this is scorer {SCORER_VERSION}.")
+        print("              TA-1 closed 2026-12-11; see the plan's completion log. Running output only.")
+        return cmd_output(argparse.Namespace(binary=args.binary, compare_to=None)) == PASS
     sub = argparse.Namespace(binary=args.binary, compare_to=None)
     if cmd_output(sub) != PASS:
         return False
@@ -495,6 +536,51 @@ def check_gold_signoff() -> bool:
     return good
 
 
+def check_regression_suite() -> bool:
+    """The synthetic accuracy suite runs from this checkout (MET-0); pdfparser crashes on
+    nothing but the known encrypted-PDF doc."""
+    tag = "exit_check"
+    r = subprocess.run(
+        [sys.executable, str(SCRIPTS / "run_accuracy_benchmark.py"), "--suite", "regression", "--libs", "pdfparser", "--tag", tag],
+        cwd=REPO, capture_output=True, text=True,
+    )
+    path = BENCH / "results" / f"accuracy_results_{tag}.json"
+    ok_run = r.returncode == 0 and path.is_file()
+    failed = []
+    if ok_run:
+        rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+        failed = [x["doc_id"] for x in rows if not x.get("success") and not x.get("skipped")]
+    for f in (BENCH / "results").glob(f"*_{tag}.*"):
+        f.unlink()
+    good = ok_run and set(failed) <= {"12_encrypted_password"}
+    print(f"  {'PASS' if good else 'FAIL'}  regression suite ran" + (f"; failed docs {failed}" if failed else ""))
+    return good
+
+
+def check_freeze() -> bool:
+    """BASE-1 and BASE-2: the baseline freeze exists, comes from clean engine sources and
+    the current scorer, and the owned floors were derived from it."""
+    from metriclib.tables import SCORER_VERSION
+
+    fz = BENCH / "real_track" / "freezes"
+    try:
+        freeze = json.loads((fz / "g4_baseline.json").read_text(encoding="utf-8"))
+        floors = json.loads((fz / "owned_gates_v1.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"  FAIL  freeze or floors missing: {e}")
+        return False
+    checks = {
+        "freeze from clean engine sources": freeze["environment"].get("engine_sources_dirty") is False,
+        "freeze uses the current scorer": freeze.get("scorer_version") == SCORER_VERSION,
+        "freeze has per-doc values": len(freeze.get("documents") or []) >= 18,
+        "floors derived from this freeze": floors.get("source_freeze") == "g4_baseline.json"
+        and floors.get("source_commit") == freeze["environment"].get("commit"),
+    }
+    for name, passed in checks.items():
+        print(f"  {'PASS' if passed else 'FAIL'}  {name}")
+    return all(checks.values())
+
+
 def check_plan_on_main() -> bool:
     return (
         subprocess.run(
@@ -525,6 +611,12 @@ def cmd_exit(args: argparse.Namespace) -> int:
         print(f"--- {check}")
         if check == "dry_run":
             results[check] = check_dry_run(args)
+            continue
+        if check == "regression_suite":
+            results[check] = check_regression_suite()
+            continue
+        if check == "freeze":
+            results[check] = check_freeze()
             continue
         if check == "gold_signoff":
             results[check] = check_gold_signoff()
@@ -569,6 +661,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = with_binary("stable", "parsing or ordering: repeat runs must match", cmd_stable)
     p.add_argument("--runs", type=int, default=3)
     p.add_argument("--timeout", type=float, default=180.0, help="seconds per file")
+    p.add_argument(
+        "--sample", type=int, default=None,
+        help="check every Nth corpus PDF instead of all, for a quick CI run (MET-14)",
+    )
     with_binary("robustness", "malformed-input handling", cmd_robustness)
     p = with_binary("exit", "a TA phase's exit criteria", cmd_exit)
     p.add_argument("phase", help="for example ta-1")

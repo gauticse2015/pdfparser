@@ -26,6 +26,7 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 # load sibling modules
 sys.path.insert(0, str(SCRIPTS))
 import metrics as M  # noqa: E402
+from env_record import environment_record  # noqa: E402
 
 # load run_benchmark adapters without executing main
 spec = importlib.util.spec_from_file_location("run_benchmark", SCRIPTS / "run_benchmark.py")
@@ -108,7 +109,30 @@ def _r(x, nd=4):
         return None
 
 
+# Score fields of a flat row. A crash scores 0 on each one its gold defines (MET-16).
+SCORE_FIELDS = (
+    "overall_score", "text_score", "text_token_f1", "text_token_recall", "text_similarity",
+    "table_score", "table_detect_f1", "table_detect_precision", "table_detect_recall",
+    "table_shape_exact_rate", "table_row_accuracy", "table_col_accuracy", "table_cell_f1",
+    "table_cell_precision", "table_cell_recall", "table_content_token_recall",
+    "objects_score", "images_score", "links_f1", "forms_f1", "outline_f1",
+)
+
+
+def crash_row(row: dict, applicable: dict) -> dict:
+    """A failed extraction: 0 on every score the gold defines, so a crash can't raise a mean."""
+    out = dict(row)
+    for k in SCORE_FIELDS:
+        out[k] = 0.0 if applicable.get(k) is not None else None
+    return out
+
+
 def aggregate(rows: list[dict]) -> dict:
+    """Per-library means over every doc that was run, crashes included at 0 (MET-16).
+
+    Rows marked `skipped` (a peer that didn't run a heavy scan) are left out of every mean
+    and counted in n_skipped, so an unrun doc can't earn a free score.
+    """
     by_lib = {}
     for r in rows:
         by_lib.setdefault(r["library"], []).append(r)
@@ -118,21 +142,24 @@ def aggregate(rows: list[dict]) -> dict:
         return sum(vals) / len(vals) if vals else None
 
     summary = {}
-    for lib, rs in by_lib.items():
-        ok = [r for r in rs if r["success"]]
+    for lib, all_rows in by_lib.items():
+        rs = [r for r in all_rows if not r.get("skipped")]
+        ok = rs
         summary[lib] = {
-            "n_docs": len(rs),
-            "n_success": len(ok),
-            "overall_score_mean": _r(avg([r["overall_score"] for r in ok])),
-            "text_score_mean": _r(avg([r["text_score"] for r in ok])),
-            "text_token_f1_mean": _r(avg([r["text_token_f1"] for r in ok])),
-            "text_cer_mean": _r(avg([r["text_cer"] for r in ok])),
-            "table_score_mean": _r(avg([r["table_score"] for r in ok])),
-            "table_detect_f1_mean": _r(avg([r["table_detect_f1"] for r in ok])),
-            "table_cell_f1_mean": _r(avg([r["table_cell_f1"] for r in ok])),
-            "table_shape_exact_rate_mean": _r(avg([r["table_shape_exact_rate"] for r in ok])),
-            "objects_score_mean": _r(avg([r["objects_score"] for r in ok])),
-            "wall_ms_mean": _r(avg([r["wall_ms"] for r in ok]), 2),
+            "n_docs": len(all_rows),
+            "n_success": len([r for r in rs if r.get("success")]),
+            "n_failed": len([r for r in rs if not r.get("success")]),
+            "n_skipped": len(all_rows) - len(rs),
+            "overall_score_mean": _r(avg([r.get("overall_score") for r in ok])),
+            "text_score_mean": _r(avg([r.get("text_score") for r in ok])),
+            "text_token_f1_mean": _r(avg([r.get("text_token_f1") for r in ok])),
+            "text_cer_mean": _r(avg([r.get("text_cer") for r in ok])),
+            "table_score_mean": _r(avg([r.get("table_score") for r in ok])),
+            "table_detect_f1_mean": _r(avg([r.get("table_detect_f1") for r in ok])),
+            "table_cell_f1_mean": _r(avg([r.get("table_cell_f1") for r in ok])),
+            "table_shape_exact_rate_mean": _r(avg([r.get("table_shape_exact_rate") for r in ok])),
+            "objects_score_mean": _r(avg([r.get("objects_score") for r in ok])),
+            "wall_ms_mean": _r(avg([r.get("wall_ms") for r in ok]), 2),
             # tier splits
             "by_tier": {},
         }
@@ -174,8 +201,8 @@ def aggregate(rows: list[dict]) -> dict:
             "table_score_mean": _r(avg([r["table_score"] for r in grid])),
         }
         # top-level row/col for compete-style reporting
-        summary[lib]["table_row_accuracy_mean"] = _r(avg([r["table_row_accuracy"] for r in ok]))
-        summary[lib]["table_col_accuracy_mean"] = _r(avg([r["table_col_accuracy"] for r in ok]))
+        summary[lib]["table_row_accuracy_mean"] = _r(avg([r.get("table_row_accuracy") for r in ok]))
+        summary[lib]["table_col_accuracy_mean"] = _r(avg([r.get("table_col_accuracy") for r in ok]))
     return summary
 
 
@@ -672,9 +699,11 @@ def main() -> None:
                 wall = 0.0
                 acc = score_extraction(res, gold)
                 row = flat_row(lib, doc_id, gold, res, acc, wall)
+                # Not run, so not scored: no free detection F1 for an empty answer (MET-16).
+                row = {**{k: v for k, v in row.items() if k not in SCORE_FIELDS}, **{k: None for k in SCORE_FIELDS}, "skipped": True}
                 flat.append(row)
-                detailed.append({**row, "accuracy_detail": acc, "supports": res.supports, "notes": res.notes})
-                print(f"  {lib:16} SKIP heavy no-table doc")
+                detailed.append({**row, "accuracy_detail": None, "supports": res.supports, "notes": res.notes})
+                print(f"  {lib:16} SKIP heavy no-table doc (not scored)")
                 continue
 
             t0 = time.perf_counter()
@@ -693,14 +722,21 @@ def main() -> None:
             res.wall_ms = wall
             if res.success:
                 acc = score_extraction(res, gold)
+                row = flat_row(lib, doc_id, gold, res, acc, wall)
+            elif (res.error or "").startswith(("ModuleNotFoundError", "ImportError")):
+                # The library isn't installed: not run, so neither scored nor a crash.
+                acc = {"not_installed": True}
+                row = {**{k: v for k, v in flat_row(lib, doc_id, gold, res, {
+                    "text": {}, "tables": {}, "objects": {}, "overall": {},
+                }, wall).items() if k not in SCORE_FIELDS}, **{k: None for k in SCORE_FIELDS}, "skipped": True}
             else:
-                acc = {
-                    "text": {"score_0_100": 0.0},
-                    "tables": {"score_0_100": 0.0},
-                    "objects": {"score_0_100": 0.0},
-                    "overall": {"score_0_100": 0.0},
-                }
-            row = flat_row(lib, doc_id, gold, res, acc, wall)
+                # Score an empty answer only to learn which scores this gold defines.
+                empty = rb.ExtractResult(library=lib, doc_id=doc_id, success=True, text="", tables=[])
+                applicable = flat_row(lib, doc_id, gold, empty, score_extraction(empty, gold), wall)
+                acc = {"crashed": True}
+                row = crash_row(flat_row(lib, doc_id, gold, res, {
+                    "text": {}, "tables": {}, "objects": {}, "overall": {},
+                }, wall), applicable)
             flat.append(row)
             detailed.append(
                 {
@@ -722,6 +758,9 @@ def main() -> None:
     lib_names = list(adapters.keys())
     out = {
         "benchmark": "pdfparser-accuracy-v2",
+        # Results with a different scorer_version (none before TA-2) aren't comparable.
+        "scorer_version": M.SCORER_VERSION,
+        "environment": environment_record(ROOT.parent / "target" / "release" / "pdfparser", "auto"),
         "suite": args.suite,
         "tier": args.tier,
         "libraries": lib_names,

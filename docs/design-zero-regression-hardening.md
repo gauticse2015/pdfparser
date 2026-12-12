@@ -167,8 +167,8 @@ Live source unless noted: `benchmark/real_track/results/real_structure_latest.js
 
 | ID | Issue | Status | Evidence | Residual |
 |----|-------|--------|----------|----------|
-| A4.1 | Soft-pass tests 93/94/95; missing fixtures skip | **Fixed** | Fixtures exist under `benchmark/corpus/hard_sensing/`. `phase_v_tables.rs` `assert!(path.is_file())` on 90–95. | No remaining test debt. |
-| A4.2 | Census e2e locks count/disjoint, not 10-col cell F1 | **Open** | `phase15_census.rs` only `len>=2` + vertical gap. | Shadow metric Phase 0; assert Phase 5. |
+| A4.1 | Soft-pass tests 93/94/95; missing fixtures skip | **Fixed** | Fixtures exist under `benchmark/corpus/hard_sensing/`. `table_strategies.rs` `assert!(path.is_file())` on 90–95. | No remaining test debt. |
+| A4.2 | Census e2e locks count/disjoint, not 10-col cell F1 | **Open** | `census.rs` only `len>=2` + vertical gap. | Shadow metric Phase 0; assert Phase 5. |
 | A4.3 | Phase V uses Full, not product Auto | **Fixed** | `table_opts()` = `from_preset(Auto)`. | — |
 | A4.4 | CI phase 3–5 `continue-on-error` | **Open** | `ci.yml` real-track-gates. Honest until green; **must not** be labeled PASS. | Keep continue-on-error until live green; fix docs. |
 | A4.5 | Real-track gates read committed JSON, not live binary | **Open** | `ci.yml` explicit. `check_phase_gates.py` has **no `--binary`**; loads `*_latest.json`. `--phase 1/2` also **hard-require ICDAR JSON** today. | P0.6: `--owned-only` + `--binary` on runners; nightly live; PR CI never ICDAR metrics. |
@@ -862,8 +862,8 @@ python3 benchmark/scripts/run_fp_strict.py
 python3 benchmark/scripts/run_real_structure.py
 python3 benchmark/scripts/run_latency_probe.py
 
-cargo test -p pdfparser --test phase_v_tables --test phase_u_tables \
-  --test phase15_census --test phase14_multitable --test form_table_rules
+cargo test -p pdfparser --test table_strategies --test lattice_tables \
+  --test census --test multitable --test form_table_rules
 ```
 
 **Do not** run `check_phase_gates.py --phase 1` or `--phase 2` as a PR merge bar today: they load ICDAR metrics (H8). CI must stop doing that in P0.6.
@@ -895,8 +895,8 @@ python3 benchmark/scripts/run_real_structure.py --binary "$BIN"
 python3 benchmark/scripts/run_latency_probe.py --binary "$BIN"
 python3 benchmark/scripts/check_phase_gates.py --owned-only
 
-cargo test -p pdfparser --test phase_v_tables --test phase_u_tables \
-  --test phase15_census --test phase14_multitable --test form_table_rules
+cargo test -p pdfparser --test table_strategies --test lattice_tables \
+  --test census --test multitable --test form_table_rules
 
 # mechanical PRs:
 python3 benchmark/scripts/dump_product_tables.py --binary "$BIN" \
@@ -1312,7 +1312,7 @@ One person can execute Phase 0–1. Full exclusive-first + quality is a team qua
 | Phase 4 honest joints drops weak lattices | High | Freeze band on **soup**; unknown != auto-pass |
 | H-Flip vs P4 order confusion | High | H19 single sequence; soup through P4 |
 | `check_phase_gates --phase 1` ICDAR merge bar | High | P0.6 `--owned-only`; CI never ICDAR metrics |
-| Encoding default flip mojibake | Med | Opt-in; phase_t_text + dumps |
+| Encoding default flip mojibake | Med | Opt-in; text tests + dumps |
 | Latency freeze `min()` dead budget | Med | Two independent rules: budget ceiling + same-class +10% vs prev commit |
 | Nightly optional undercuts H15 | High | Nightly **required** for detector merges |
 | Contributors retune on ICDAR | High | H8 + `--owned-only` + assert_no_icdar PDFs |

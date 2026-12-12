@@ -77,11 +77,20 @@ def load_score_fn(camelot_root: Path | None):
         prec = tp / (tp + fp) if (tp + fp) else 0.0
         rec = tp / (tp + fn) if (tp + fn) else 0.0
         f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0
+        # MET-17: TEDS, row and col over every gold table, a missed table scoring 0, so a
+        # tool can't raise them by finding fewer tables. *_matched keeps the old
+        # matched-pairs-only values for comparison with earlier reports.
+        n_gold = tp + fn
         return {
             "f1": f1,
-            "teds": sum(teds) / len(teds) if teds else 0.0,
-            "row": rows_ok / matched if matched else 0.0,
-            "col": cols_ok / matched if matched else 0.0,
+            "teds": sum(teds) / n_gold if n_gold else 0.0,
+            "row": rows_ok / n_gold if n_gold else 0.0,
+            "col": cols_ok / n_gold if n_gold else 0.0,
+            "teds_matched": sum(teds) / len(teds) if teds else 0.0,
+            "row_matched": rows_ok / matched if matched else 0.0,
+            "col_matched": cols_ok / matched if matched else 0.0,
+            "n_gold_tables": n_gold,
+            "n_matched": matched,
         }
 
     return score

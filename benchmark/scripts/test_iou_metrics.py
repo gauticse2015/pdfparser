@@ -70,12 +70,15 @@ def test_iou_page_must_match() -> None:
 
 
 def test_iou_greedy_one_to_one() -> None:
-    # two gold; one pred overlaps both — only one TP
+    # Two overlapping golds; one pred overlaps both above the threshold (IoU 0.90 and
+    # 0.82). It may match only one of them, so there is one TP, not two.
     gold = [
         {"page": 0, "bbox": {"x0": 0, "y0": 0, "x1": 100, "y1": 40}},
-        {"page": 0, "bbox": {"x0": 0, "y0": 50, "x1": 100, "y1": 90}},
+        {"page": 0, "bbox": {"x0": 10, "y0": 0, "x1": 110, "y1": 40}},
     ]
-    pred = [{"page": 0, "bbox": {"x0": 0, "y0": 0, "x1": 100, "y1": 40}}]
+    pred = [{"page": 0, "bbox": {"x0": 5, "y0": 0, "x1": 105, "y1": 40}}]
+    assert M.rect_iou(pred[0]["bbox"], gold[0]["bbox"]) >= 0.5
+    assert M.rect_iou(pred[0]["bbox"], gold[1]["bbox"]) >= 0.5
     m = M.table_detection_metrics_iou(pred, gold, iou_thresh=0.5)
     assert m["tp"] == 1
     assert m["fp"] == 0

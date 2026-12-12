@@ -43,3 +43,7 @@ benchmark/downloads/
 benchmark/corpus/robustness/*
 !benchmark/corpus/robustness/README.md
 !benchmark/corpus/robustness/MANIFEST.json
+
+# VLD-10: suite results are CI artifacts, not committed. Freezes stay committed.
+benchmark/real_track/results/*_latest.json
+benchmark/real_track/results/*_latest.env.json

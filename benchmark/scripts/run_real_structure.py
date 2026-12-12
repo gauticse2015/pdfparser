@@ -43,7 +43,9 @@ BENCH = SCRIPTS.parent
 REPO = BENCH.parent
 sys.path.insert(0, str(SCRIPTS))
 
+from env_record import environment_record  # noqa: E402
 from metrics import (  # noqa: E402
+    SCORER_VERSION,
     table_accuracy,
     table_detection_metrics_iou,
 )
@@ -173,6 +175,8 @@ def tables_to_grids(tables: list) -> list[list[list[str]]]:
             # try infer from cell list
             cells_in = t.get("cells") or []
             if not cells_in:
+                # Keep it: a table without cells still counts as a predicted table (MET-7).
+                grids.append([])
                 continue
             max_r = max(int(c.get("row", 0)) for c in cells_in if isinstance(c, dict))
             max_c = max(int(c.get("col", 0)) for c in cells_in if isinstance(c, dict))
@@ -224,32 +228,40 @@ def collect_root_tables(payload: dict) -> list:
     return out
 
 
-def filter_preds_to_gold_pages(pred_tables: list, gold: dict) -> tuple[list, dict]:
-    """Keep predictions only on pages that appear in gold (page-local T3).
+def scored_pages(gold: dict, doc: Optional[dict] = None) -> Optional[set[int]]:
+    """Pages to score, or None for every page (MET-7).
+
+    Order: the gold's `page_scope` and `gold_pages`, then the manifest entry's, then the
+    pages of the gold tables, then page 0. `page_scope: all` scores every page.
+    """
+    for src in (gold, doc or {}):
+        scope = src.get("page_scope")
+        if scope == "all":
+            return None
+        if scope == "first_page":
+            return {0}
+        if src.get("gold_pages"):
+            return {int(p) for p in src["gold_pages"]}
+    pages = {int(t["page"]) for t in gold.get("expected_tables") or [] if isinstance(t, dict) and "page" in t}
+    return pages or {0}
+
+
+def filter_preds_to_gold_pages(pred_tables: list, gold: dict, doc: Optional[dict] = None) -> tuple[list, dict]:
+    """Keep predictions only on the scored pages (page-local T3).
 
     Multipage PDFs (e.g. CA WARN) often have one gold table on page 0 while the
     extract returns every page — counting those as FP is unfair for structure eval.
     """
-    gold_tabs = gold.get("expected_tables") or []
-    pages = set()
-    for t in gold_tabs:
-        if isinstance(t, dict) and "page" in t:
-            pages.add(int(t["page"]))
-    if not pages:
-        # default: only page 0 when gold is page-local soft structure
-        pages = {0}
+    pages = scored_pages(gold, doc)
     filtered = []
     for t in pred_tables:
         if not isinstance(t, dict):
             continue
         p = t.get("page")
-        if p is None:
-            filtered.append(t)  # keep unpaged
-            continue
-        if int(p) in pages:
-            filtered.append(t)
+        if pages is None or p is None or int(p) in pages:
+            filtered.append(t)  # unpaged tables are kept
     meta = {
-        "gold_pages": sorted(pages),
+        "gold_pages": sorted(pages) if pages is not None else "all",
         "n_pred_all_pages": len(pred_tables),
         "n_pred_gold_pages": len(filtered),
         "filtered": len(pred_tables) != len(filtered),
@@ -257,8 +269,8 @@ def filter_preds_to_gold_pages(pred_tables: list, gold: dict) -> tuple[list, dic
     return filtered, meta
 
 
-def score_doc(gold: dict, pred_tables: list) -> dict[str, Any]:
-    pred_tables, page_filter = filter_preds_to_gold_pages(pred_tables, gold)
+def score_doc(gold: dict, pred_tables: list, doc: Optional[dict] = None) -> dict[str, Any]:
+    pred_tables, page_filter = filter_preds_to_gold_pages(pred_tables, gold, doc)
     grids = tables_to_grids(pred_tables)
     acc = table_accuracy(grids, gold)
     # IoU detection when gold has bboxes
@@ -273,8 +285,10 @@ def score_doc(gold: dict, pred_tables: list) -> dict[str, Any]:
                 }
             )
     pred_for_iou = tables_with_bbox(pred_tables)
+    # Scored whenever every gold table has a bbox, including when nothing was predicted
+    # (IoU 0, MET-6) and for zero-table golds (any prediction is an FP).
     iou_det = None
-    if gold_for_iou and any(p.get("bbox") for p in pred_for_iou):
+    if len(gold_for_iou) == len(gold_tabs):
         try:
             iou_det = table_detection_metrics_iou(pred_for_iou, gold_for_iou, iou_thresh=0.5)
         except Exception as e:
@@ -294,7 +308,42 @@ def score_doc(gold: dict, pred_tables: list) -> dict[str, Any]:
     }
 
 
-def micro_average(docs: list[dict], key_path: tuple[str, ...]) -> Optional[float]:
+def _f1(tp: int, fp: int, fn: int) -> Optional[float]:
+    if tp + fp + fn == 0:
+        return None
+    p = tp / (tp + fp) if tp + fp else 0.0
+    r = tp / (tp + fn) if tp + fn else 0.0
+    return 2 * p * r / (p + r) if p + r else 0.0
+
+
+def pooled_micro(docs: list[dict]) -> dict[str, Optional[float]]:
+    """True micro scores: TP, FP and FN summed over docs, then one F1 (MET-9)."""
+    def pool(*path: str) -> Optional[float]:
+        tp = fp = fn = 0
+        seen = False
+        for d in docs:
+            cur: Any = d.get("metrics") or {}
+            for k in path:
+                cur = cur.get(k) if isinstance(cur, dict) else None
+            if isinstance(cur, dict) and not cur.get("skipped") and "tp" in cur:
+                seen = True
+                tp, fp, fn = tp + int(cur["tp"]), fp + int(cur["fp"]), int(cur["fn"]) + fn
+        return _f1(tp, fp, fn) if seen else None
+
+    exact = total = 0
+    for d in docs:
+        for t in (d.get("metrics") or {}).get("per_table") or []:
+            total += 1
+            exact += 1 if t.get("shape_exact") else 0
+    return {
+        "micro_cell_f1": pool("cell"),
+        "micro_det_count_f1": pool("detection_count"),
+        "micro_det_iou_f1": pool("detection_iou"),
+        "micro_shape_exact_rate": exact / total if total else None,
+    }
+
+
+def mean_over_docs(docs: list[dict], key_path: tuple[str, ...]) -> Optional[float]:
     vals = []
     for d in docs:
         cur: Any = d
@@ -351,7 +400,7 @@ def run_preset(
         pred = collect_root_tables(payload)
         entry["cli_preset"] = payload.get("table_preset")
         entry["cli_stitch_multipage"] = payload.get("stitch_multipage")
-        scores = score_doc(gold, pred)
+        scores = score_doc(gold, pred, doc)
         entry["status"] = "ok"
         entry["metrics"] = scores
         entry["method_mix"] = [
@@ -371,18 +420,16 @@ def run_preset(
         "n_docs": len(docs_out),
         "n_ok": len(ok_docs),
         "n_fail": len(docs_out) - len(ok_docs),
-        "micro_cell_f1": micro_average(ok_docs, ("metrics", "cell", "f1")),
-        "micro_shape_exact_rate": micro_average(
-            ok_docs, ("metrics", "structure", "shape_exact_rate")
-        ),
-        "micro_det_count_f1": micro_average(
-            ok_docs, ("metrics", "detection_count", "f1")
-        ),
-        "micro_det_iou_f1": micro_average(
-            ok_docs, ("metrics", "detection_iou", "f1")
-        ),
-        "micro_score_0_100": micro_average(ok_docs, ("metrics", "score_0_100")),
-        "note": "soft progressive scores; G1 not claimed",
+        "failed_ids": [d.get("id") for d in docs_out if d.get("status") != "ok"],
+        # mean_*: the per-doc value averaged over docs, each doc weighing the same.
+        "mean_cell_f1": mean_over_docs(ok_docs, ("metrics", "cell", "f1")),
+        "mean_shape_exact_rate": mean_over_docs(ok_docs, ("metrics", "structure", "shape_exact_rate")),
+        "mean_det_count_f1": mean_over_docs(ok_docs, ("metrics", "detection_count", "f1")),
+        "mean_det_iou_f1": mean_over_docs(ok_docs, ("metrics", "detection_iou", "f1")),
+        "mean_score_0_100": mean_over_docs(ok_docs, ("metrics", "score_0_100")),
+        # micro_*: counts pooled over every doc first, so big tables weigh more (MET-9).
+        **pooled_micro(ok_docs),
+        "note": "mean_* average per-doc values; micro_* pool counts over all docs",
     }
     return {
         "preset": preset,
@@ -475,6 +522,10 @@ def main() -> int:
             print("missing pdfparser binary; pass --build or --binary", file=sys.stderr)
             return 2
 
+    if args.limit is not None and args.out.resolve() == OUT_DEFAULT.resolve():
+        print("--limit runs a partial suite; pass --out so it can't replace the default results (MET-15)", file=sys.stderr)
+        return 2
+
     runs = [run_preset(binary, man, args.preset, args.limit)]
     if args.compare and args.preset != "engine-v2":
         runs.append(run_preset(binary, man, "engine-v2", args.limit))
@@ -482,8 +533,10 @@ def main() -> int:
     out = {
         "suite": "real_structure",
         "version": 1,
+        "scorer_version": SCORER_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "binary": str(binary),
+        "environment": environment_record(binary, args.preset),
+        "binary": _rel(binary, REPO),
         "manifest": _rel(args.manifest, REPO),
         "g1_ready": bool(man.get("g1_ready")),
         "g1_min_docs": man.get("g1_min_docs"),
@@ -509,14 +562,14 @@ def main() -> int:
     s = runs[0]["summary"]
     print(
         f"wrote {args.out} preset={args.preset} n_ok={s['n_ok']}/{s['n_docs']} "
-        f"cell_f1={s.get('micro_cell_f1')} shape={s.get('micro_shape_exact_rate')} "
-        f"det_f1={s.get('micro_det_count_f1')}"
+        f"mean cell_f1={s.get('mean_cell_f1')} shape={s.get('mean_shape_exact_rate')} "
+        f"det_f1={s.get('mean_det_count_f1')}; micro cell_f1={s.get('micro_cell_f1')}"
     )
     if args.compare and len(runs) > 1:
         s2 = runs[1]["summary"]
         print(
-            f"  compare engine-v2 cell_f1={s2.get('micro_cell_f1')} "
-            f"shape={s2.get('micro_shape_exact_rate')} det_f1={s2.get('micro_det_count_f1')}"
+            f"  compare engine-v2 mean cell_f1={s2.get('mean_cell_f1')} "
+            f"shape={s2.get('mean_shape_exact_rate')} det_f1={s2.get('mean_det_count_f1')}"
         )
 
     if args.strict:

@@ -2,7 +2,12 @@
 """Refuse ICDAR-2013 competition PDFs/gold in benchmark corpus paths.
 
 Policy: ICDAR is external competitive-only. Never copy into corpus, real_track,
-or ground_truth used by CI/regression. See docs/design-table-engine-v2.md.
+ground_truth or results used by CI/regression. See docs/design-table-engine-v2.md.
+
+Report files that only hold ICDAR *metrics* (benchmark/results/*icdar*.json and .md,
+camelot_icdar_headtohead.json) may stay: they name documents but contain no PDF or
+gold content (decided 2026-12-11, CHK-6). Only the competition files themselves are
+refused: the PDFs, their `-str.xml` structure gold and `-reg.xml` region gold.
 
 Exit 0 if clean; exit 1 with diagnostics if forbidden basenames/patterns found.
 """
@@ -18,14 +23,18 @@ SCAN_DIRS = [
     ROOT / "real_track",
     ROOT / "ground_truth",
     ROOT / "downloads",
+    ROOT / "results",
 ]
 
-# Known ICDAR-2013 competition package basename patterns (eu-### / us-### family).
-# These names are public knowledge; we do NOT store the PDFs.
+# ICDAR-2013 competition package files: eu-001.pdf, us-012a.pdf, and their gold,
+# eu-001-str.xml (structure) and eu-001-reg.xml (regions). Names are public; we never
+# store the files.
 FORBIDDEN_BASENAME_RE = re.compile(
-    r"^(eu-\d{3}[a-z]?|us-\d{3}[a-z]?)\.(pdf|xml)$",
+    r"^(eu|us)-\d{3}[a-z]?(-(str|reg))?(-result)?\.(pdf|xml)$",
     re.IGNORECASE,
 )
+# Any structure or region gold, whatever its prefix.
+FORBIDDEN_GOLD_RE = re.compile(r"-(str|reg)(-result)?\.xml$", re.IGNORECASE)
 # Directory / path markers that must not appear under benchmark regression trees.
 FORBIDDEN_PATH_FRAGMENTS = (
     "icdar2013",
@@ -35,26 +44,28 @@ FORBIDDEN_PATH_FRAGMENTS = (
 )
 
 
+def forbidden(rel: str, is_file: bool) -> list[str]:
+    """Reasons this path (relative to benchmark/) is forbidden; empty if allowed."""
+    reasons = []
+    name = rel.replace("\\", "/").rsplit("/", 1)[-1]
+    if is_file and FORBIDDEN_BASENAME_RE.match(name):
+        reasons.append(f"basename:{rel}")
+    elif is_file and FORBIDDEN_GOLD_RE.search(name):
+        reasons.append(f"icdar_gold_xml:{rel}")
+    low = rel.lower().replace("\\", "/")
+    for frag in FORBIDDEN_PATH_FRAGMENTS:
+        if frag in low:
+            reasons.append(f"path_fragment:{rel}")
+    return reasons
+
+
 def main() -> int:
     hits: list[str] = []
     for d in SCAN_DIRS:
         if not d.exists():
             continue
         for p in d.rglob("*"):
-            if not p.is_file():
-                # still check dir names
-                rel = str(p.relative_to(ROOT)).lower()
-                for frag in FORBIDDEN_PATH_FRAGMENTS:
-                    if frag in rel:
-                        hits.append(f"path_fragment:{p.relative_to(ROOT)}")
-                continue
-            name = p.name
-            if FORBIDDEN_BASENAME_RE.match(name):
-                hits.append(f"basename:{p.relative_to(ROOT)}")
-            rel = str(p.relative_to(ROOT)).lower()
-            for frag in FORBIDDEN_PATH_FRAGMENTS:
-                if frag in rel:
-                    hits.append(f"path_fragment:{p.relative_to(ROOT)}")
+            hits.extend(forbidden(str(p.relative_to(ROOT)), p.is_file()))
 
     # Allow docs and scripts that *mention* ICDAR; only binary/data trees scanned.
     if hits:

@@ -180,32 +180,16 @@ def test_suites_json_has_real_structure_or_smoke() -> None:
     )
 
 
-def test_practice_structure_suite() -> None:
-    path = ROOT / "real_track" / "manifests" / "geom_unit_structure_v0.json"
-    check("practice_suite_exists", path.is_file())
-    if not path.is_file():
-        return
-    man = json.loads(path.read_text(encoding="utf-8"))
-    check("practice_suite_name", man.get("suite") == "geom_unit_structure")
-    check("practice_not_g1", man.get("suite") != "real_structure")
-    n = man.get("n_docs", 0)
-    check("practice_has_docs", n >= 1, f"n={n}")
-    gold = ROOT / "real_track" / "gold" / "06_table_lattice.practice.json"
-    check("practice_gold_exists", gold.is_file())
-    if gold.is_file():
-        g = json.loads(gold.read_text(encoding="utf-8"))
-        check("practice_has_t3_cells", bool(g.get("expected_tables", [{}])[0].get("cells")))
-        check(
-            "practice_status_reviewed",
-            g.get("status") == "reviewed_practice",
-            str(g.get("status")),
-        )
-    drafts = ROOT / "real_track" / "gold" / "drafts"
-    check("drafts_dir_exists", drafts.is_dir())
-    check(
-        "export_script_exists",
-        (SCRIPTS / "export_structure_draft.py").is_file(),
-    )
+def test_draft_export_tool() -> None:
+    """The draft exporter stays available for TA-7 labelling.
+
+    CHK-12 (2026-12-11): the geom_unit practice suite was removed. Its gold,
+    06_table_lattice.practice.json, never existed in git, and a practice gold exported
+    from pdfparser would break the rule never to promote tool output to gold. The
+    drafts/, drafts/peer/ and quarantine/ folders are local working folders that tools
+    create on demand; git can't track them empty, so they aren't checked here.
+    """
+    check("export_script_exists", (SCRIPTS / "export_structure_draft.py").is_file())
 
 
 def test_discipline_script_dry_run() -> None:
@@ -285,11 +269,10 @@ def test_soft_gold_structure_ramp() -> None:
     )
     check("manifest_n_matches", n == len(docs), f"n={n} len={len(docs)}")
     peer_dir = ROOT / "real_track" / "gold" / "drafts" / "peer"
-    check("peer_draft_dir", peer_dir.is_dir())
     builder = SCRIPTS / "build_structure_gold_peers.py"
     check("peer_builder_exists", builder.is_file())
+    # Local, uncommitted peer drafts are checked only when present.
     idx = peer_dir / "INDEX.json"
-    check("peer_index_exists", idx.is_file(), "run build_structure_gold_peers.py --all-soft-gold")
     if idx.is_file():
         ix = json.loads(idx.read_text(encoding="utf-8"))
         docs_ix = ix.get("documents") or []
@@ -313,8 +296,6 @@ def test_soft_gold_structure_ramp() -> None:
             # Must not claim pdfparser is authority
             pol = (g.get("policy") or "") + json.dumps(g.get("pdfparser_shadow"))
             check(f"peer_policy_not_self_{gid}", "NOT pdfparser" in (g.get("policy") or "") or "not used as gold" in pol.lower() or "NEVER" in (g.get("policy") or ""))
-    qdir = ROOT / "real_track" / "gold" / "quarantine"
-    check("quarantine_dir_exists", qdir.is_dir())
     # Struggle golds 31/32 re-added as vision+stream reviewed structure gold
     for name in [
         "31_real_background_checks.json",
@@ -342,7 +323,7 @@ def main() -> int:
     test_validate_structure_gold_rejects_bad_t3()
     test_validate_with_temp_fixture()
     test_suites_json_has_real_structure_or_smoke()
-    test_practice_structure_suite()
+    test_draft_export_tool()
     test_discipline_script_dry_run()
     test_real_structure_runner()
     test_soft_gold_structure_ramp()

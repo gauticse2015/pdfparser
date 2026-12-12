@@ -109,6 +109,7 @@ def from_real_structure(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     run = data["runs"][0]
     mode_counts: Counter[str] = Counter()
+    missed_total: Counter[str] = Counter()
     per: list[dict[str, Any]] = []
     census_shadow: list[dict[str, Any]] = []
     n_tables = 0
@@ -185,6 +186,8 @@ def from_real_structure(path: Path) -> dict[str, Any]:
                 "pred": first.get("pred"),
                 "gold": first.get("gold"),
                 "cell_f1": (m.get("cell") or {}).get("f1"),
+                # MET-10: why gold cells were missed, from the scorer's classifier.
+                "missed_cells": (m.get("cell") or {}).get("missed_cells"),
                 "tables": table_rows,
             }
         )
@@ -210,12 +213,15 @@ def from_real_structure(path: Path) -> dict[str, Any]:
                     ],
                 }
             )
+    for d in per:
+        missed_total.update(d.get("missed_cells") or {})
     return {
         "source": "real_structure",
         "path": _repo_rel(path),
         "n_docs": len(per),
         "n_tables": n_tables,
         "mode_counts": dict(mode_counts),
+        "missed_cell_counts": dict(missed_total),
         "note": "shapes from metrics.per_table[].pred_shape/gold_shape; mode_counts are per-table",
         "census_shadow": {
             "note": "record-only cell/shape for census docs; no 10-col e2e assert (H17)",
