@@ -2,8 +2,19 @@
  "schema": "pdfparser_robustness_manifest_v1",
  "recorded_at_commit": "511bfef",
  "timeout_seconds": {
-  "default": 3,
-  "stress": 8
+  "default": 10,
+  "stress": 20
+ },
+ "limits": {
+  "_comment": "SEC-21: every file must finish within `seconds` and peak under `rss_mb` (ResourceLimits: 128 MB input + 256 MB expansion, plus headroom). A file may override with max_seconds or max_rss_mb. A run past timeout_seconds is a hang.",
+  "default": {
+   "seconds": 5,
+   "rss_mb": 400
+  },
+  "stress": {
+   "seconds": 8,
+   "rss_mb": 400
+  }
  },
  "files": [
   {
@@ -368,7 +379,8 @@
    "sha256": "4e6316f291463d3ee5829fcfeea474aa62495a00417d2e304a4c3a1a9aae8bd7",
    "group": "stress",
    "bytes": 100000559,
-   "baseline": "ok"
+   "baseline": "ok",
+   "generator": "generators/token_amp100M.py"
   },
   {
    "name": "token_amp150M.pdf",

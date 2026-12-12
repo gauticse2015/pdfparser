@@ -39,39 +39,16 @@ benchmark/real_track/results/latency_prev_class/
 # Large regenerable downloads
 benchmark/downloads/
 
-# Robustness crash corpus: local only until each fix lands (see README in that folder).
-benchmark/corpus/robustness/*
-!benchmark/corpus/robustness/README.md
-!benchmark/corpus/robustness/MANIFEST.json
-!benchmark/corpus/robustness/fuzz_xref_predictor.pdf
-!benchmark/corpus/robustness/fuzz_dash_huge.pdf
-!benchmark/corpus/robustness/fuzz_long_line.pdf
-!benchmark/corpus/robustness/forms_33plus.pdf
-!benchmark/corpus/robustness/legit_ratio.pdf
-!benchmark/corpus/robustness/font_clone_dos.pdf
-!benchmark/corpus/robustness/token_amp150M.pdf
-!benchmark/corpus/robustness/bomb_tounicode_ungoverned.pdf
-!benchmark/corpus/robustness/bomb700M.pdf
-!benchmark/corpus/robustness/font_clone_dos_50kTj_51kmap.pdf
-!benchmark/corpus/robustness/nested_arrays.pdf
-!benchmark/corpus/robustness/nested_dicts.pdf
-!benchmark/corpus/robustness/pagetree_dag.pdf
-!benchmark/corpus/robustness/parent_cycle.pdf
-!benchmark/corpus/robustness/kids_indirect.pdf
-!benchmark/corpus/robustness/nan_sort.pdf
-!benchmark/corpus/robustness/nan_sort_tables.pdf
-!benchmark/corpus/robustness/raster_overflow.pdf
-!benchmark/corpus/robustness/outline_cycle.pdf
-!benchmark/corpus/robustness/acro_dag.pdf
-!benchmark/corpus/robustness/predictor_neg.pdf
-!benchmark/corpus/robustness/predictor_huge.pdf
-!benchmark/corpus/robustness/predictor_big.pdf
-!benchmark/corpus/robustness/form_res_cycle_objects.pdf
-!benchmark/corpus/robustness/form_res_cycle_textonly.pdf
-!benchmark/corpus/robustness/raster_cycle.pdf
-!benchmark/corpus/robustness/contents_cycle.pdf
-!benchmark/corpus/robustness/tounicode_panic.pdf
+# Robustness corpus: committed since TA-3 fixed every crash. The one file too large
+# for git is built by generators/token_amp100M.py when needed.
+benchmark/corpus/robustness/token_amp100M.pdf
 
 # VLD-10: suite results are CI artifacts, not committed. Freezes stay committed.
 benchmark/real_track/results/*_latest.json
 benchmark/real_track/results/*_latest.env.json
+
+# cargo-fuzz (SEC-22): build output and working corpora stay local; seeds are in fuzz/seeds.
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/

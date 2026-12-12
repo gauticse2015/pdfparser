@@ -1,9 +1,8 @@
 name: Nightly
 
 # CHK-10: the owned suites, live on the release binary of main, every night, with full
-# determinism. Results are published as artifacts. A failed scheduled run notifies the
-# repository owner. The crash corpus joins when TA-3 commits its PDFs; they are
-# local-only until each fix lands (disclosure decision).
+# determinism and the robustness corpus (SEC-21, committed in TA-3). Results are
+# published as artifacts. A failed scheduled run notifies the repository owner.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -34,6 +33,8 @@ jobs:
         run: python3 benchmark/scripts/validate.py output
       - name: Determinism, full corpus, 8 runs
         run: python3 benchmark/scripts/validate.py stable --runs 8
+      - name: Robustness corpus, time and memory limits
+        run: python3 benchmark/scripts/validate.py robustness
       - name: Default-output and all-page report (report only)
         if: always()
         run: python3 benchmark/scripts/run_output_report.py --out target/validate/output_report.json
