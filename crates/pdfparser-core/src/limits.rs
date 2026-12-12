@@ -1,5 +1,7 @@
 //! Resource governor and limits.
+use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 
 /// Limit kinds (structured).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -77,12 +79,25 @@ impl ResourceLimits {
     }
 }
 
+/// A shared stream decoded once per document (SEC-19).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CachedStream {
+    /// Decoded bytes.
+    Decoded(Arc<[u8]>),
+    /// Nothing usable.
+    Missing,
+    /// Refused by the document's resource budget.
+    OverBudget,
+}
+
 /// Process-wide-ish budget for one document open.
 #[derive(Debug)]
 pub struct ResourceGovernor {
     /// Limits.
     pub limits: ResourceLimits,
     expanded: AtomicU64,
+    /// Streams shared across pages, such as a font's ToUnicode CMap, decoded once.
+    shared: Mutex<HashMap<(u32, u16), CachedStream>>,
 }
 
 impl ResourceGovernor {
@@ -91,6 +106,7 @@ impl ResourceGovernor {
         Self {
             limits: limits.clamped(),
             expanded: AtomicU64::new(0),
+            shared: Mutex::new(HashMap::new()),
         }
     }
 
@@ -112,6 +128,27 @@ impl ResourceGovernor {
                 return Ok(());
             }
         }
+    }
+
+    /// The cached result for the stream `id`, decoding it with `decode` the first time.
+    ///
+    /// SEC-19: fonts are loaded per page, so a CMap shared by 300 pages was decoded and
+    /// charged 300 times, and later pages lost their ToUnicode when the budget ran out.
+    /// Now it is decoded and charged once. A refusal is cached too, so a bomb is
+    /// inflated once per document rather than on every page and pass.
+    pub fn shared_stream(
+        &self,
+        id: (u32, u16),
+        decode: impl FnOnce() -> CachedStream,
+    ) -> CachedStream {
+        if let Some(hit) = self.shared.lock().ok().and_then(|m| m.get(&id).cloned()) {
+            return hit;
+        }
+        let value = decode();
+        if let Ok(mut m) = self.shared.lock() {
+            m.insert(id, value.clone());
+        }
+        value
     }
 
     /// Expanded bytes still allowed for this document.

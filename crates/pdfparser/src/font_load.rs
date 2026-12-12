@@ -2,19 +2,31 @@
 //! Generic handling of BaseEncoding + Differences and ToUnicode streams.
 use flate2::read::{DeflateDecoder, ZlibDecoder};
 use lopdf::{Dictionary, Document, Object, ObjectId};
-use pdfparser_core::ResourceGovernor;
+use pdfparser_core::{CachedStream, ResourceGovernor};
 use pdfparser_fonts::{FontParts, LoadedFont};
 use std::collections::HashMap;
 use std::io::Read;
+use std::sync::Arc;
 
+/// Fonts by resource name, and the names of fonts whose ToUnicode CMap the resource
+/// budget refused (SEC-19), so the caller can warn rather than lose text silently.
 pub fn load_page_fonts(
     doc: &Document,
     font_refs: &[(String, ObjectId)],
     governor: &ResourceGovernor,
-) -> HashMap<String, LoadedFont> {
+) -> (HashMap<String, LoadedFont>, Vec<String>) {
     let mut map = HashMap::new();
+    let mut over_budget = Vec::new();
     for (name, id) in font_refs {
-        match load_one(doc, *id, name, governor) {
+        // Resolved once here and passed in, so a direct stream isn't decoded twice.
+        let to_unicode = doc
+            .get_dictionary(*id)
+            .map(|dict| to_unicode_entry(doc, dict, governor))
+            .unwrap_or(CachedStream::Missing);
+        if to_unicode == CachedStream::OverBudget {
+            over_budget.push(name.clone());
+        }
+        match load_one(doc, *id, name, &to_unicode) {
             Ok(f) => {
                 map.insert(name.clone(), f);
             }
@@ -27,14 +39,14 @@ pub fn load_page_fonts(
         map.insert("F1".into(), LoadedFont::simple_latin("Helvetica"));
         map.insert("Helvetica".into(), LoadedFont::simple_latin("Helvetica"));
     }
-    map
+    (map, over_budget)
 }
 
 fn load_one(
     doc: &Document,
     id: ObjectId,
     res_name: &str,
-    governor: &ResourceGovernor,
+    to_unicode: &CachedStream,
 ) -> Result<LoadedFont, ()> {
     let dict = doc.get_dictionary(id).map_err(|_| ())?;
     let subtype = dict
@@ -44,7 +56,7 @@ fn load_one(
         .unwrap_or_else(|| "Type1".into());
 
     if subtype == "Type0" {
-        return load_type0(doc, dict, res_name, governor);
+        return load_type0(doc, dict, res_name, to_unicode);
     }
 
     let base_font = dict.get(b"BaseFont").ok().and_then(name_str);
@@ -56,7 +68,7 @@ fn load_one(
         .map(|i| i as u8);
     let widths = dict.get(b"Widths").ok().and_then(float_array);
     let (missing, ascent, descent) = descriptor_metrics(doc, dict);
-    let to_unicode_bytes = to_unicode_stream(doc, dict, governor);
+    let to_unicode_bytes = decoded(to_unicode);
 
     let parts = FontParts {
         subtype,
@@ -79,11 +91,11 @@ fn load_type0(
     doc: &Document,
     dict: &Dictionary,
     res_name: &str,
-    governor: &ResourceGovernor,
+    to_unicode: &CachedStream,
 ) -> Result<LoadedFont, ()> {
     let base_font = dict.get(b"BaseFont").ok().and_then(name_str);
     let (encoding_name, _diff) = parse_encoding(doc, dict);
-    let to_unicode_bytes = to_unicode_stream(doc, dict, governor);
+    let to_unicode_bytes = decoded(to_unicode);
     let mut dw = Some(1000.0);
     let mut w_ranges = Vec::new();
     let mut ascent = Some(800.0);
@@ -244,57 +256,108 @@ fn descriptor_metrics(
     (missing, ascent, descent)
 }
 
+/// The decoded bytes of a ToUnicode entry, if it has any.
+fn decoded(entry: &CachedStream) -> Option<Arc<[u8]>> {
+    match entry {
+        CachedStream::Decoded(bytes) => Some(bytes.clone()),
+        CachedStream::Missing | CachedStream::OverBudget => None,
+    }
+}
+
+/// The font's ToUnicode CMap bytes, if any.
+#[cfg(test)]
 fn to_unicode_stream(
     doc: &Document,
     font_dict: &Dictionary,
     governor: &ResourceGovernor,
-) -> Option<Vec<u8>> {
-    let obj = match font_dict.get(b"ToUnicode").ok()? {
-        Object::Reference(r) => doc.get_object(*r).ok()?.clone(),
-        Object::Stream(s) => Object::Stream(s.clone()),
-        _ => return None,
-    };
-    match obj {
-        Object::Stream(s) => {
-            // Prefer full stream filter decode (FlateDecode + predictors, etc.).
-            // Raw-content zlib alone fails for many ToUnicode CMaps.
-            match pdfparser_core::decode_stream_data(&s.dict, &s.content, governor) {
-                Ok(decoded) if looks_like_cmap(&decoded) || !decoded.is_empty() => {
-                    return Some(decoded);
-                }
-                // Shared document budget: do not inflate again outside the governor.
-                Err(pdfparser_core::Error::LimitExceeded { .. }) => return None,
-                _ => {}
-            }
-            decode_maybe_compressed(&s.content)
-        }
-        _ => None,
+) -> Option<Arc<[u8]>> {
+    match to_unicode_entry(doc, font_dict, governor) {
+        CachedStream::Decoded(bytes) => Some(bytes),
+        CachedStream::Missing | CachedStream::OverBudget => None,
     }
 }
 
-fn decode_maybe_compressed(data: &[u8]) -> Option<Vec<u8>> {
-    // Already text?
-    if data.starts_with(b"/CIDInit") || data.windows(8).any(|w| w == b"begincmap") {
-        return Some(data.to_vec());
+/// Decode the font's ToUnicode stream, once per document when it is an indirect object
+/// (SEC-19); a direct stream belongs to this one font dictionary.
+fn to_unicode_entry(
+    doc: &Document,
+    font_dict: &Dictionary,
+    governor: &ResourceGovernor,
+) -> CachedStream {
+    match font_dict.get(b"ToUnicode") {
+        Ok(Object::Reference(r)) => governor.shared_stream(*r, || match doc.get_object(*r) {
+            Ok(Object::Stream(s)) => decode_to_unicode(s, governor),
+            _ => CachedStream::Missing,
+        }),
+        Ok(Object::Stream(s)) => decode_to_unicode(s, governor),
+        _ => CachedStream::Missing,
     }
-    let mut out = Vec::new();
-    let mut z = ZlibDecoder::new(data);
-    if z.read_to_end(&mut out).is_ok() && looks_like_cmap(&out) {
-        return Some(out);
+}
+
+fn decode_to_unicode(s: &lopdf::Stream, governor: &ResourceGovernor) -> CachedStream {
+    // Prefer full stream filter decode (FlateDecode + predictors, etc.).
+    // Raw-content zlib alone fails for many ToUnicode CMaps. (Non-empty is the old
+    // `looks_like_cmap || !is_empty` test: an empty result can't look like a CMap.)
+    match pdfparser_core::decode_stream_data(&s.dict, &s.content, governor) {
+        Ok(decoded) if !decoded.is_empty() => return CachedStream::Decoded(decoded.into()),
+        // Shared document budget: do not inflate again outside the governor.
+        Err(pdfparser_core::Error::LimitExceeded { .. }) => return CachedStream::OverBudget,
+        _ => {}
     }
-    out.clear();
-    let mut z = DeflateDecoder::new(data);
-    if z.read_to_end(&mut out).is_ok() && looks_like_cmap(&out) {
-        return Some(out);
+    decode_maybe_compressed(&s.content, governor)
+}
+
+/// Fallback for a ToUnicode stream the filter pipeline couldn't decode: plain text, or
+/// zlib or raw deflate despite its `/Filter`.
+///
+/// Governed (SEC-13): this used to inflate with no limit, twice (zlib, then deflate), so
+/// a stream claiming an unsupported filter took 1.4 GB. Reads stop one byte past what
+/// the document budget and the stream ratio allow, and what's kept is charged.
+fn decode_maybe_compressed(data: &[u8], governor: &ResourceGovernor) -> CachedStream {
+    if data.starts_with(b"/CIDInit") || contains(data, b"begincmap") {
+        return CachedStream::Decoded(data.into());
+    }
+    let ratio_max = (data.len() as u64)
+        .saturating_mul(governor.limits.max_expand_ratio.saturating_add(1))
+        .saturating_sub(1);
+    let limit = governor.remaining_expanded().min(ratio_max);
+    let inflaters: [Box<dyn Read + '_>; 2] = [
+        Box::new(ZlibDecoder::new(data)),
+        Box::new(DeflateDecoder::new(data)),
+    ];
+    for inflater in inflaters {
+        let mut out = Vec::new();
+        let ok = inflater
+            .take(limit.saturating_add(1))
+            .read_to_end(&mut out)
+            .is_ok();
+        if out.len() as u64 > limit {
+            // Over budget: no CMap rather than an unbounded one.
+            return CachedStream::OverBudget;
+        }
+        if ok && looks_like_cmap(&out) {
+            if governor.charge_expanded(out.len() as u64).is_err() {
+                return CachedStream::OverBudget;
+            }
+            return CachedStream::Decoded(out.into());
+        }
     }
     // raw fallback
-    Some(data.to_vec())
+    CachedStream::Decoded(data.into())
 }
 
+/// Whether decoded bytes look like a CMap. The old version compared 8-byte windows with
+/// the 9-byte `begincmap`, and 9-byte windows with `beginbfcha`, so only `/CIDInit`
+/// could ever match (SEC-13).
 fn looks_like_cmap(data: &[u8]) -> bool {
-    data.windows(8).any(|w| w == b"begincmap")
-        || data.windows(9).any(|w| w == b"beginbfcha")
-        || data.windows(7).any(|w| w == b"/CIDIni")
+    contains(data, b"begincmap")
+        || contains(data, b"beginbfchar")
+        || contains(data, b"beginbfrange")
+        || contains(data, b"/CIDInit")
+}
+
+fn contains(data: &[u8], needle: &[u8]) -> bool {
+    data.windows(needle.len()).any(|w| w == needle)
 }
 
 fn name_str(o: &Object) -> Option<String> {
@@ -355,6 +418,55 @@ mod tests {
             Object::Stream(Stream::new(stream_dict, content)),
         );
         font_dict
+    }
+
+    fn zlib(data: &[u8]) -> Vec<u8> {
+        let mut enc = ZlibEncoder::new(Vec::new(), Compression::best());
+        enc.write_all(data).unwrap();
+        enc.finish().unwrap()
+    }
+
+    fn unsupported_filter() -> Dictionary {
+        let mut d = Dictionary::new();
+        d.set("Filter", Object::Name(b"JBIG2Decode".to_vec()));
+        d
+    }
+
+    #[test]
+    fn looks_like_cmap_finds_each_marker() {
+        // SEC-13: only /CIDInit could match before.
+        assert!(looks_like_cmap(b"x begincmap y"));
+        assert!(looks_like_cmap(b"1 beginbfchar <01> <0041> endbfchar"));
+        assert!(looks_like_cmap(
+            b"1 beginbfrange <01> <02> <0041> endbfrange"
+        ));
+        assert!(looks_like_cmap(b"/CIDInit /ProcSet findresource"));
+        assert!(!looks_like_cmap(b"plain text"));
+    }
+
+    #[test]
+    fn unsupported_filter_fallback_is_governed() {
+        // SEC-13: 64 MiB of zeros behind a filter the pipeline can't decode used to be
+        // inflated in full, twice, outside the governor.
+        let gov = ResourceGovernor::new(ResourceLimits {
+            max_total_expanded_bytes: 1 << 20,
+            ..ResourceLimits::default()
+        });
+        let bomb = font_dict_with_stream(unsupported_filter(), zlib(&vec![0u8; 64 << 20]));
+        assert_eq!(
+            to_unicode_stream(&Document::with_version("1.4"), &bomb, &gov),
+            None
+        );
+        // A real CMap behind the same filter is still found, and charged.
+        let cmap = b"begincmap 1 beginbfchar <41> <0041> endbfchar endcmap";
+        let font = font_dict_with_stream(unsupported_filter(), zlib(cmap));
+        let gov = ResourceGovernor::new(ResourceLimits::default());
+        let got = to_unicode_stream(&Document::with_version("1.4"), &font, &gov);
+        assert_eq!(got.as_deref(), Some(&cmap[..]));
+        assert_eq!(
+            gov.remaining_expanded(),
+            ResourceLimits::default().max_total_expanded_bytes - cmap.len() as u64
+        );
     }
 
     #[test]

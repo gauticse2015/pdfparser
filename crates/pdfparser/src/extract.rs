@@ -44,7 +44,8 @@ pub fn page_content(
     })?;
     let content = doc.page_content_bytes(page_index)?;
     let font_refs = doc.page_font_map(page_index)?;
-    let fonts = doc.with_doc(|d| load_page_fonts(d, &font_refs, &doc.governor))?;
+    let (fonts, over_budget_fonts) =
+        doc.with_doc(|d| load_page_fonts(d, &font_refs, &doc.governor))?;
 
     let iopts = InterpretOptions {
         max_ops: doc.governor.limits.max_page_ops,
@@ -90,6 +91,16 @@ pub fn page_content(
         .map(|(name, _)| name.as_str())
         .collect();
     missing_tu.sort_unstable();
+    // SEC-19: a CMap the resource budget refused, so this page's text from that font
+    // may be wrong. Said once per page and font.
+    for name in &over_budget_fonts {
+        warnings.push(ExtractWarning {
+            code: WarningCode::LimitSoft,
+            page: Some(page_index as u32),
+            message: format!("ToUnicode for font {name} skipped: resource budget exceeded"),
+            recoverable: true,
+        });
+    }
     for name in missing_tu {
         warnings.push(ExtractWarning {
             code: WarningCode::MissingToUnicode,

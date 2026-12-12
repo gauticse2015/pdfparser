@@ -11,7 +11,7 @@ mod page_tree;
 
 pub use error::{Error, Result};
 pub use filters::decode_stream_data;
-pub use limits::{hard_max, LimitKind, ResourceGovernor, ResourceLimits};
+pub use limits::{hard_max, CachedStream, LimitKind, ResourceGovernor, ResourceLimits};
 pub use objects::{extract_objects, DocumentObjects, FormField, ImageObject, LinkAnnotation};
 pub use page_tree::{PageInfo, PageResources, PageTree};
 
