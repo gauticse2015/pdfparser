@@ -123,15 +123,40 @@ fn get_int(dict: &Dictionary, key: &[u8], default: i64) -> i64 {
     }
 }
 
-fn apply_png_predictor(data: &[u8], parms: &Dictionary) -> Result<Vec<u8>> {
-    let columns = get_int(parms, b"Columns", 1) as usize;
-    let colors = get_int(parms, b"Colors", 1) as usize;
-    let bpc = get_int(parms, b"BitsPerComponent", 8) as usize;
-    let row_bytes = (columns * colors * bpc).div_ceil(8);
-    let stride = row_bytes + 1;
-    if row_bytes == 0 || data.is_empty() {
-        return Ok(data.to_vec());
+/// Bytes per predictor row and samples per pixel, from `/Columns`, `/Colors` and
+/// `bits_per_component`, or `None` when the data must be left as it is.
+///
+/// `None` for a non-positive parameter (zero always left the data unchanged; a negative
+/// value used to wrap to a huge `usize`), and for a row longer than `len`: no row fits,
+/// so the old code returned the data unchanged too, after allocating the row first
+/// (SEC-4). Arithmetic is checked, so hostile values can't overflow.
+fn predictor_row(
+    parms: &Dictionary,
+    bits_per_component: i64,
+    len: usize,
+) -> Option<(usize, usize)> {
+    let columns = get_int(parms, b"Columns", 1);
+    let colors = get_int(parms, b"Colors", 1);
+    if columns <= 0 || colors <= 0 || bits_per_component <= 0 {
+        return None;
     }
+    let bits = (columns as u64)
+        .checked_mul(colors as u64)?
+        .checked_mul(bits_per_component as u64)?;
+    let row_bytes = usize::try_from(bits.div_ceil(8)).ok()?;
+    if row_bytes == 0 || row_bytes > len {
+        return None;
+    }
+    Some((usize::try_from(colors).ok()?, row_bytes))
+}
+
+fn apply_png_predictor(data: &[u8], parms: &Dictionary) -> Result<Vec<u8>> {
+    let bpc = get_int(parms, b"BitsPerComponent", 8);
+    // A row needs its filter byte as well.
+    let Some((colors, row_bytes)) = predictor_row(parms, bpc, data.len().saturating_sub(1)) else {
+        return Ok(data.to_vec());
+    };
+    let stride = row_bytes + 1;
     let mut out = Vec::with_capacity(data.len());
     let mut prev = vec![0u8; row_bytes];
     let mut i = 0;
@@ -195,12 +220,10 @@ fn paeth(a: u8, b: u8, c: u8) -> u8 {
 }
 
 fn apply_tiff_predictor(data: &[u8], parms: &Dictionary) -> Result<Vec<u8>> {
-    let columns = get_int(parms, b"Columns", 1) as usize;
-    let colors = get_int(parms, b"Colors", 1) as usize;
-    let row_bytes = columns * colors;
-    if row_bytes == 0 {
+    // Byte-wise, as before: 8 bits per sample.
+    let Some((colors, row_bytes)) = predictor_row(parms, 8, data.len()) else {
         return Ok(data.to_vec());
-    }
+    };
     let mut out = data.to_vec();
     let mut i = 0;
     while i + row_bytes <= out.len() {
@@ -319,4 +342,48 @@ fn decode_lzw(data: &[u8]) -> Result<Vec<u8>> {
     decoder
         .decode(data)
         .map_err(|e| Error::Syntax(format!("lzw: {e}")))
+}
+
+#[cfg(test)]
+mod predictor_tests {
+    use super::*;
+
+    fn parms(columns: i64, colors: i64, bpc: i64) -> Dictionary {
+        let mut d = Dictionary::new();
+        d.set("Columns", Object::Integer(columns));
+        d.set("Colors", Object::Integer(colors));
+        d.set("BitsPerComponent", Object::Integer(bpc));
+        d
+    }
+
+    #[test]
+    fn png_up_filter_still_decodes() {
+        // Two rows of 2 bytes, filter 2 (Up) on the second.
+        let data = [0, 1, 2, 2, 1, 1];
+        let out = apply_png_predictor(&data, &parms(2, 1, 8)).unwrap();
+        assert_eq!(out, vec![1, 2, 2, 3]);
+    }
+
+    #[test]
+    fn hostile_columns_leave_data_unchanged() {
+        // SEC-4: negative wrapped to a huge usize; huge overflowed or allocated terabytes.
+        let data = [0u8, 1, 2, 3];
+        for p in [
+            parms(-1, 1, 8),
+            parms(i64::MAX, 1, 8),
+            parms(2_305_843_009_213_693_951, 1, 8),
+            parms(1 << 40, 1, 8),
+            parms(1, i64::MAX, i64::MAX),
+            parms(2, -3, 8),
+        ] {
+            assert_eq!(apply_png_predictor(&data, &p).unwrap(), data.to_vec());
+            assert_eq!(apply_tiff_predictor(&data, &p).unwrap(), data.to_vec());
+        }
+    }
+
+    #[test]
+    fn tiff_predictor_still_decodes() {
+        let out = apply_tiff_predictor(&[1, 1, 1, 5, 1], &parms(2, 1, 8)).unwrap();
+        assert_eq!(out, vec![1, 2, 1, 6, 1]);
+    }
 }

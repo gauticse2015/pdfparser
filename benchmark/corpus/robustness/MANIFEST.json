@@ -11,7 +11,7 @@
    "sha256": "ff1db8956d50b0c05ea2d45e68dd84c80f8d69935c378eea180314a5f63e7f20",
    "group": "default",
    "bytes": 3087,
-   "baseline": "hang"
+   "baseline": "ok"
   },
   {
    "name": "bfrange_array.pdf",
@@ -81,7 +81,7 @@
    "sha256": "ac816468331305e4525d0de6a95bd5ab454a6b5828cc8d6ac358e5635e3646cc",
    "group": "default",
    "bytes": 627,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "diff.pdf",
@@ -144,14 +144,14 @@
    "sha256": "3d45f3500a7140d41d85cbfa747990f3bffeefe2ee1fc63f925e5f1e040eeb1f",
    "group": "default",
    "bytes": 990,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "form_res_cycle_textonly.pdf",
    "sha256": "1393dd6bee97d953e2184a559c2a2495950877c9086da9a1b61be522741aed11",
    "group": "default",
    "bytes": 1008,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "forms_33plus.pdf",
@@ -228,14 +228,14 @@
    "sha256": "ca3a9b4e495c2117b91fe65f629e74fa0c240da006be1c96480550be6bcb5934",
    "group": "default",
    "bytes": 4000624,
-   "baseline": "abort"
+   "baseline": "refused"
   },
   {
    "name": "nested_dicts.pdf",
    "sha256": "c533d5bd6f3481b6902f2bcb583545346bc9926e2ae01c98dce5e9ba9975e52c",
    "group": "default",
    "bytes": 2100625,
-   "baseline": "abort"
+   "baseline": "refused"
   },
   {
    "name": "nul_ws.pdf",
@@ -256,14 +256,14 @@
    "sha256": "0b49e39bfe25c1d71ecc1f9f8276414359e7838585cf5e5150babfc8f489db80",
    "group": "default",
    "bytes": 718,
-   "baseline": "hang"
+   "baseline": "ok"
   },
   {
    "name": "pagetree_dag.pdf",
    "sha256": "d4508b86edb7098f587836d2e1963626b504e0dd504d2b95f2278e9931af2948",
    "group": "default",
    "bytes": 3841,
-   "baseline": "hang"
+   "baseline": "ok"
   },
   {
    "name": "parent_cycle.pdf",
@@ -284,28 +284,28 @@
    "sha256": "6cf36db9cab1d3bae1aa8ead34c7485ff08a7e7baea2b5ea45bdb8d6e5e7359b",
    "group": "default",
    "bytes": 671,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "predictor_neg.pdf",
    "sha256": "08ea6411c2b326dc66d049d2927b00c0fe062d54838fcca309c2efddf8df3557",
    "group": "default",
    "bytes": 654,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "raster_cycle.pdf",
    "sha256": "1393dd6bee97d953e2184a559c2a2495950877c9086da9a1b61be522741aed11",
    "group": "default",
    "bytes": 1008,
-   "baseline": "abort"
+   "baseline": "ok"
   },
   {
    "name": "raster_overflow.pdf",
    "sha256": "e485d28d83fffa74a9951a1c8742a7136eeb743551285f65a6b56ea27f687b63",
    "group": "default",
    "bytes": 878,
-   "baseline": "panic"
+   "baseline": "ok"
   },
   {
    "name": "recharge2.pdf",
@@ -361,7 +361,7 @@
    "sha256": "bbb0d2595da6699f4dd739de224e604702379da26a1301fb28b65099c157a06a",
    "group": "default",
    "bytes": 729,
-   "baseline": "panic"
+   "baseline": "ok"
   },
   {
    "name": "tw_cid.pdf",

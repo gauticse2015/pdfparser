@@ -59,6 +59,31 @@ pub fn detect_tables_page_with_raster(
     if !opts.detect_tables {
         return Vec::new();
     }
+    // SEC-7: callers of this public API can pass NaN or infinite coordinates, which the
+    // sorts below can't order. Leave such items out; valid input is used as is, uncopied.
+    let finite_runs;
+    let runs = if runs.iter().all(run_is_finite) {
+        runs
+    } else {
+        finite_runs = runs
+            .iter()
+            .filter(|r| run_is_finite(r))
+            .cloned()
+            .collect::<Vec<_>>();
+        &finite_runs[..]
+    };
+    let finite_rules;
+    let rules = if rules.iter().all(rule_is_finite) {
+        rules
+    } else {
+        finite_rules = rules
+            .iter()
+            .copied()
+            .filter(rule_is_finite)
+            .collect::<Vec<_>>();
+        &finite_rules[..]
+    };
+    let page_size = page_size.filter(|(w, h)| w.is_finite() && h.is_finite());
 
     let mut cands = Vec::new();
 
@@ -320,6 +345,17 @@ pub fn detect_tables_page_with_raster(
     });
     kept.truncate(opts.max_tables_per_page as usize);
     kept
+}
+
+fn run_is_finite(r: &TextRun) -> bool {
+    [r.bbox.x0, r.bbox.y0, r.bbox.x1, r.bbox.y1]
+        .iter()
+        .chain(r.transform.m.iter())
+        .all(|v| v.is_finite())
+}
+
+fn rule_is_finite(s: &RuleSegment) -> bool {
+    [s.x0, s.y0, s.x1, s.y1].iter().all(|v| v.is_finite())
 }
 
 /// Detect tables for all pages; optional stitch and over-seg scrub.

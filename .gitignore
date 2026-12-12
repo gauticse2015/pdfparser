@@ -43,6 +43,24 @@ benchmark/downloads/
 benchmark/corpus/robustness/*
 !benchmark/corpus/robustness/README.md
 !benchmark/corpus/robustness/MANIFEST.json
+!benchmark/corpus/robustness/nested_arrays.pdf
+!benchmark/corpus/robustness/nested_dicts.pdf
+!benchmark/corpus/robustness/pagetree_dag.pdf
+!benchmark/corpus/robustness/parent_cycle.pdf
+!benchmark/corpus/robustness/kids_indirect.pdf
+!benchmark/corpus/robustness/nan_sort.pdf
+!benchmark/corpus/robustness/nan_sort_tables.pdf
+!benchmark/corpus/robustness/raster_overflow.pdf
+!benchmark/corpus/robustness/outline_cycle.pdf
+!benchmark/corpus/robustness/acro_dag.pdf
+!benchmark/corpus/robustness/predictor_neg.pdf
+!benchmark/corpus/robustness/predictor_huge.pdf
+!benchmark/corpus/robustness/predictor_big.pdf
+!benchmark/corpus/robustness/form_res_cycle_objects.pdf
+!benchmark/corpus/robustness/form_res_cycle_textonly.pdf
+!benchmark/corpus/robustness/raster_cycle.pdf
+!benchmark/corpus/robustness/contents_cycle.pdf
+!benchmark/corpus/robustness/tounicode_panic.pdf
 
 # VLD-10: suite results are CI artifacts, not committed. Freezes stay committed.
 benchmark/real_track/results/*_latest.json

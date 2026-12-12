@@ -103,15 +103,31 @@ impl ToUnicodeMap {
 fn parse_hex_token(s: &str) -> Option<Vec<u8>> {
     let s = s.trim();
     let s = s.strip_prefix('<')?.strip_suffix('>')?;
-    let s: String = s.chars().filter(|c| !c.is_whitespace()).collect();
-    if s.len() % 2 != 0 {
+    // Work on bytes (SEC-1): slicing the string at byte offsets panicked when a
+    // non-ASCII character sat between the brackets.
+    let mut digits = Vec::with_capacity(s.len());
+    for c in s.chars().filter(|c| !c.is_whitespace()) {
+        if !c.is_ascii_hexdigit() {
+            return None;
+        }
+        digits.push(c as u8);
+    }
+    if digits.len() % 2 != 0 {
         return None;
     }
-    let mut out = Vec::new();
-    for i in (0..s.len()).step_by(2) {
-        out.push(u8::from_str_radix(&s[i..i + 2], 16).ok()?);
+    digits
+        .chunks_exact(2)
+        .map(|pair| Some((hex_value(pair[0])? << 4) | hex_value(pair[1])?))
+        .collect()
+}
+
+fn hex_value(b: u8) -> Option<u8> {
+    match b {
+        b'0'..=b'9' => Some(b - b'0'),
+        b'a'..=b'f' => Some(b - b'a' + 10),
+        b'A'..=b'F' => Some(b - b'A' + 10),
+        _ => None,
     }
-    Some(out)
 }
 
 fn bytes_to_u32(b: &[u8]) -> u32 {
@@ -269,5 +285,18 @@ mod tests {
         let map = ToUnicodeMap::parse(data).expect("parse");
         assert_eq!(map.get(0x41), Some("A"));
         assert_eq!(map.get(0x42), Some("B"));
+    }
+
+    #[test]
+    fn non_ascii_byte_in_hex_token_is_skipped_not_a_panic() {
+        // SEC-1 (tounicode_panic.pdf): 0xFF becomes U+FFFD (3 bytes) after lossy
+        // decoding, and slicing at byte 2 landed inside it.
+        let data = b"begincmap 2 beginbfchar <a\xff> <0041> <0042> <0042> endbfchar endcmap";
+        let map = ToUnicodeMap::parse(data).expect("parse");
+        assert_eq!(map.get(0xA), None);
+        assert_eq!(map.get(0x42), Some("B"));
+        // Non-hex ASCII is rejected too, rather than half-parsed.
+        let map = ToUnicodeMap::parse(b"1 beginbfchar <0G41> <0041> endbfchar").expect("parse");
+        assert!(map.is_empty());
     }
 }

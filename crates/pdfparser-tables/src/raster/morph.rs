@@ -212,10 +212,11 @@ pub fn detect_line_segments_combined(
 /// Does **not** morph-close; callers may stamp vectors then close inside
 /// [`detect_line_segments_from_ink`].
 pub fn threshold_ink(page: &RasterPage, cfg: &RasterConfig) -> Option<Vec<u8>> {
-    if page.width < 8 || page.height < 8 || page.pixels.len() < page.width * page.height {
+    let n = area(page.width, page.height)?;
+    if page.width < 8 || page.height < 8 || page.pixels.len() < n {
         return None;
     }
-    let mut pixels = page.pixels[..page.width * page.height].to_vec();
+    let mut pixels = page.pixels[..n].to_vec();
     maybe_invert(&mut pixels, cfg.invert_mean_below);
     if cfg.despeckle_min_neighbors > 0 {
         despeckle_luma(
@@ -264,7 +265,7 @@ pub fn stamp_vector_rules_into_mask(
     stroke_px: usize,
     axis_tol_page: Option<f32>,
 ) {
-    if ink.len() < width * height || width == 0 || height == 0 {
+    if !buffer_fits(ink.len(), width, height, 1) || width == 0 || height == 0 {
         return;
     }
     let tol = axis_tol_page.unwrap_or_else(|| {
@@ -440,7 +441,7 @@ pub fn find_contour_seeds(
     height: usize,
     min_area: usize,
 ) -> Vec<ContourSeed> {
-    if width == 0 || height == 0 || mask.len() < width * height {
+    if width == 0 || height == 0 || !buffer_fits(mask.len(), width, height, 1) {
         return Vec::new();
     }
     let mut seen = vec![false; width * height];
@@ -525,7 +526,7 @@ pub fn detect_line_segments_from_ink(
     ink: &[u8],
     cfg: &RasterConfig,
 ) -> Vec<RasterRule> {
-    if page.width < 8 || page.height < 8 || ink.len() < page.width * page.height {
+    if page.width < 8 || page.height < 8 || !buffer_fits(ink.len(), page.width, page.height, 1) {
         return Vec::new();
     }
 
@@ -658,9 +659,22 @@ pub fn detect_line_segments_from_ink(
     out
 }
 
+/// `width * height` pixels, or `None` if that overflows (SEC-6).
+pub fn area(width: usize, height: usize) -> Option<usize> {
+    width.checked_mul(height)
+}
+
+/// Whether a buffer of `len` bytes holds `width * height` pixels of `bytes_per_pixel`.
+/// False when the product overflows: no real buffer is that large (SEC-6).
+pub fn buffer_fits(len: usize, width: usize, height: usize, bytes_per_pixel: usize) -> bool {
+    area(width, height)
+        .and_then(|n| n.checked_mul(bytes_per_pixel))
+        .is_some_and(|need| len >= need)
+}
+
 /// Build grayscale from packed RGB (3 bytes/pixel).
 pub fn gray_from_rgb(rgb: &[u8], width: usize, height: usize) -> Option<Vec<u8>> {
-    if rgb.len() < width * height * 3 {
+    if !buffer_fits(rgb.len(), width, height, 3) {
         return None;
     }
     let mut g = vec![0u8; width * height];
@@ -676,7 +690,7 @@ pub fn gray_from_rgb(rgb: &[u8], width: usize, height: usize) -> Option<Vec<u8>>
 
 /// Build grayscale from packed RGBA (4 bytes/pixel).
 pub fn gray_from_rgba(rgba: &[u8], width: usize, height: usize) -> Option<Vec<u8>> {
-    if rgba.len() < width * height * 4 {
+    if !buffer_fits(rgba.len(), width, height, 4) {
         return None;
     }
     let mut g = vec![0u8; width * height];
@@ -1533,5 +1547,37 @@ mod unit_tests {
             "dashed H should bridge, H={n_h} total={}",
             segs.len()
         );
+    }
+}
+
+#[cfg(test)]
+mod dimension_tests {
+    use super::*;
+
+    #[test]
+    fn overflowing_dimensions_are_rejected() {
+        // SEC-6: 2^32 x 2^32 wrapped to 0 pixels, so an empty buffer "fit".
+        let huge = 1usize << 32;
+        assert!(gray_from_rgb(&[], huge, huge).is_none());
+        assert!(gray_from_rgba(&[], huge, huge).is_none());
+        let page = RasterPage {
+            width: huge,
+            height: huge,
+            pixels: Vec::new(),
+            scale_x: 1.0,
+            scale_y: 1.0,
+            origin_x: 0.0,
+            origin_y: 0.0,
+            y_down_pixels: true,
+        };
+        assert!(threshold_ink(&page, &RasterConfig::default()).is_none());
+        assert!(detect_line_segments(&page, &RasterConfig::default()).is_empty());
+    }
+
+    #[test]
+    fn normal_buffers_still_fit() {
+        assert!(buffer_fits(12, 2, 2, 3));
+        assert!(!buffer_fits(11, 2, 2, 3));
+        assert_eq!(gray_from_rgb(&[255; 12], 2, 2), Some(vec![255; 4]));
     }
 }

@@ -97,17 +97,41 @@ fn collect_images(doc: &Document, pages: &PageTree) -> Vec<ImageObject> {
         match &page.resources {
             PageResources::Reference(res_id) => {
                 if let Ok(res) = doc.get_dictionary(*res_id) {
-                    collect_xobject_images(doc, res, page_idx, &mut images, &mut seen, None);
+                    collect_xobject_images(
+                        doc,
+                        res,
+                        page_idx,
+                        &mut images,
+                        &mut seen,
+                        None,
+                        &mut FormWalk::default(),
+                    );
                 }
             }
             PageResources::Inline(res) => {
-                collect_xobject_images(doc, res, page_idx, &mut images, &mut seen, None);
+                collect_xobject_images(
+                    doc,
+                    res,
+                    page_idx,
+                    &mut images,
+                    &mut seen,
+                    None,
+                    &mut FormWalk::default(),
+                );
             }
             PageResources::None => {}
         }
         // lopdf helper
         if let Ok((Some(res), _fonts)) = doc.get_page_resources(page.id) {
-            collect_xobject_images(doc, res, page_idx, &mut images, &mut seen, None);
+            collect_xobject_images(
+                doc,
+                res,
+                page_idx,
+                &mut images,
+                &mut seen,
+                None,
+                &mut FormWalk::default(),
+            );
         }
     }
     images
@@ -122,14 +146,58 @@ fn walk_resources_for_images(
 ) {
     match page_dict.get(b"Resources") {
         Ok(Object::Dictionary(res)) => {
-            collect_xobject_images(doc, res, page_idx, images, seen, None);
+            collect_xobject_images(
+                doc,
+                res,
+                page_idx,
+                images,
+                seen,
+                None,
+                &mut FormWalk::default(),
+            );
         }
         Ok(Object::Reference(id)) => {
             if let Ok(res) = doc.get_dictionary(*id) {
-                collect_xobject_images(doc, res, page_idx, images, seen, None);
+                collect_xobject_images(
+                    doc,
+                    res,
+                    page_idx,
+                    images,
+                    seen,
+                    None,
+                    &mut FormWalk::default(),
+                );
             }
         }
         _ => {}
+    }
+}
+
+/// Form XObjects being expanded (outermost first) and how many have been expanded in
+/// total. A form already on the path is a cycle (SEC-3); the total stops a small DAG of
+/// forms that each use the next twice from expanding exponentially.
+#[derive(Default)]
+pub(crate) struct FormWalk {
+    path: Vec<ObjectId>,
+    expanded: usize,
+}
+
+/// More Form XObject expansions than any real page needs.
+const MAX_FORM_EXPANSIONS: usize = 4096;
+
+impl FormWalk {
+    /// Enter `id`, or `None` if that would loop or exceed the budget.
+    fn enter(&mut self, id: ObjectId) -> Option<()> {
+        if self.path.contains(&id) || self.expanded >= MAX_FORM_EXPANSIONS {
+            return None;
+        }
+        self.expanded += 1;
+        self.path.push(id);
+        Some(())
+    }
+
+    fn leave(&mut self) {
+        self.path.pop();
     }
 }
 
@@ -140,6 +208,7 @@ fn collect_xobject_images(
     images: &mut Vec<ImageObject>,
     seen: &mut HashSet<(u32, u16, u32)>,
     name_hint: Option<&str>,
+    walk: &mut FormWalk,
 ) {
     let xobj = match res.get(b"XObject") {
         Ok(Object::Dictionary(d)) => d,
@@ -162,15 +231,32 @@ fn collect_xobject_images(
             .unwrap_or("");
         if subtype != "Image" {
             // Form XObject may embed further images
-            if subtype == "Form" {
+            if subtype == "Form" && walk.enter(obj_id).is_some() {
                 // Form resources
                 if let Ok(Object::Dictionary(inner_res)) = dict.get(b"Resources") {
-                    collect_xobject_images(doc, inner_res, page_idx, images, seen, Some(&name));
+                    collect_xobject_images(
+                        doc,
+                        inner_res,
+                        page_idx,
+                        images,
+                        seen,
+                        Some(&name),
+                        walk,
+                    );
                 } else if let Ok(Object::Reference(rid)) = dict.get(b"Resources") {
                     if let Ok(inner_res) = doc.get_dictionary(*rid) {
-                        collect_xobject_images(doc, inner_res, page_idx, images, seen, Some(&name));
+                        collect_xobject_images(
+                            doc,
+                            inner_res,
+                            page_idx,
+                            images,
+                            seen,
+                            Some(&name),
+                            walk,
+                        );
                     }
                 }
+                walk.leave();
             }
             continue;
         }
@@ -285,8 +371,17 @@ fn collect_form_fields(doc: &Document) -> Vec<FormField> {
     };
     let mut out = Vec::new();
     let mut seen = HashSet::new();
-    walk_fields(doc, fields_obj, "", &mut out, &mut seen, 0);
+    let mut walk = FieldWalk::default();
+    walk_fields(doc, fields_obj, "", &mut out, &mut seen, 0, &mut walk);
     out
+}
+
+/// Field objects already walked. In a valid form each field has one parent, so a field
+/// reached twice means a cycle or a DAG; following it again adds no new names, and a DAG
+/// that lists each kid twice would otherwise double the work at every level (SEC-5).
+#[derive(Default)]
+struct FieldWalk {
+    visited: HashSet<ObjectId>,
 }
 
 fn walk_fields(
@@ -296,6 +391,7 @@ fn walk_fields(
     out: &mut Vec<FormField>,
     seen: &mut HashSet<String>,
     depth: u32,
+    walk: &mut FieldWalk,
 ) {
     if depth > 32 {
         return;
@@ -303,24 +399,27 @@ fn walk_fields(
     let arr = match fields_obj {
         Object::Array(a) => a,
         Object::Reference(id) => {
+            if !walk.visited.insert(*id) {
+                return;
+            }
             if let Ok(Object::Array(a)) = doc.get_object(*id) {
                 // can't return ref easily — recurse differently
                 for item in a {
-                    walk_field_item(doc, item, parent_name, out, seen, depth);
+                    walk_field_item(doc, item, parent_name, out, seen, depth, walk);
                 }
             } else if let Ok(d) = doc.get_dictionary(*id) {
-                walk_field_dict(doc, d, parent_name, out, seen, depth);
+                walk_field_dict(doc, d, parent_name, out, seen, depth, walk);
             }
             return;
         }
         Object::Dictionary(d) => {
-            walk_field_dict(doc, d, parent_name, out, seen, depth);
+            walk_field_dict(doc, d, parent_name, out, seen, depth, walk);
             return;
         }
         _ => return,
     };
     for item in arr {
-        walk_field_item(doc, item, parent_name, out, seen, depth);
+        walk_field_item(doc, item, parent_name, out, seen, depth, walk);
     }
 }
 
@@ -331,14 +430,18 @@ fn walk_field_item(
     out: &mut Vec<FormField>,
     seen: &mut HashSet<String>,
     depth: u32,
+    walk: &mut FieldWalk,
 ) {
     match item {
         Object::Reference(id) => {
+            if !walk.visited.insert(*id) {
+                return;
+            }
             if let Ok(d) = doc.get_dictionary(*id) {
-                walk_field_dict(doc, d, parent_name, out, seen, depth);
+                walk_field_dict(doc, d, parent_name, out, seen, depth, walk);
             }
         }
-        Object::Dictionary(d) => walk_field_dict(doc, d, parent_name, out, seen, depth),
+        Object::Dictionary(d) => walk_field_dict(doc, d, parent_name, out, seen, depth, walk),
         _ => {}
     }
 }
@@ -350,6 +453,7 @@ fn walk_field_dict(
     out: &mut Vec<FormField>,
     seen: &mut HashSet<String>,
     depth: u32,
+    walk: &mut FieldWalk,
 ) {
     let partial = d
         .get(b"T")
@@ -371,7 +475,7 @@ fn walk_field_dict(
         } else {
             name.as_str()
         };
-        walk_fields(doc, kids, parent, out, seen, depth + 1);
+        walk_fields(doc, kids, parent, out, seen, depth + 1, walk);
         // Some terminals also have Kids (widget annots) — still emit if /FT or /V present
     }
 
@@ -401,15 +505,24 @@ fn collect_outline_titles(doc: &Document) -> Vec<String> {
         Ok(o) => o,
         Err(_) => return titles,
     };
-    walk_outline_titles(doc, first, &mut titles, 0);
+    walk_outline_titles(doc, first, &mut titles, 0, &mut HashSet::new());
     titles
 }
 
-fn walk_outline_titles(doc: &Document, node: &Object, titles: &mut Vec<String>, depth: u32) {
+/// `visited` holds every outline item reached by reference. Each item has one place in
+/// a valid outline, so one reached twice is a loop, such as a `/Next` that points back
+/// to an earlier sibling (SEC-5); the walk stops there.
+fn walk_outline_titles(
+    doc: &Document,
+    node: &Object,
+    titles: &mut Vec<String>,
+    depth: u32,
+    visited: &mut HashSet<ObjectId>,
+) {
     if depth > crate::limits::hard_max::MAX_NESTING_DEPTH {
         return;
     }
-    let mut current = match resolve_dict_ref(doc, node) {
+    let mut current = match outline_item(doc, node, visited) {
         Some(d) => d,
         None => return,
     };
@@ -422,16 +535,30 @@ fn walk_outline_titles(doc: &Document, node: &Object, titles: &mut Vec<String>, 
             }
         }
         if let Ok(first) = current.get(b"First") {
-            walk_outline_titles(doc, first, titles, depth + 1);
+            walk_outline_titles(doc, first, titles, depth + 1, visited);
         }
         match current.get(b"Next") {
-            Ok(next) => match resolve_dict_ref(doc, next) {
+            Ok(next) => match outline_item(doc, next, visited) {
                 Some(d) => current = d,
                 None => break,
             },
             Err(_) => break,
         }
     }
+}
+
+/// The outline item `obj` refers to, unless it was reached before.
+fn outline_item<'a>(
+    doc: &'a Document,
+    obj: &'a Object,
+    visited: &mut HashSet<ObjectId>,
+) -> Option<&'a Dictionary> {
+    if let Object::Reference(id) = obj {
+        if !visited.insert(*id) {
+            return None;
+        }
+    }
+    resolve_dict_ref(doc, obj)
 }
 
 fn resolve_dict_ref<'a>(doc: &'a Document, obj: &'a Object) -> Option<&'a Dictionary> {

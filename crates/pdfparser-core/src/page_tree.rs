@@ -4,6 +4,7 @@ use crate::limits::hard_max;
 use crate::rect_from_object;
 use lopdf::{Dictionary, Document, Object, ObjectId};
 use pdfparser_ir::Rect;
+use std::collections::HashSet;
 
 /// Fallback MediaBox when the page tree omits `/MediaBox` (US Letter).
 const DEFAULT_MEDIA_WIDTH: f32 = 612.0;
@@ -79,7 +80,8 @@ impl PageTree {
         };
         let mut pages = Vec::new();
         let inherit = Inherit::default();
-        walk_pages(doc, pages_id, &inherit, &mut pages, 0)?;
+        let mut visited = HashSet::new();
+        walk_pages(doc, pages_id, &inherit, &mut pages, 0, &mut visited)?;
         Ok(Self { pages })
     }
 
@@ -121,11 +123,18 @@ fn walk_pages(
     inherit: &Inherit,
     out: &mut Vec<PageInfo>,
     depth: u32,
+    visited: &mut HashSet<ObjectId>,
 ) -> Result<()> {
     if depth > hard_max::MAX_NESTING_DEPTH {
         return Err(Error::LimitExceeded {
             kind: crate::limits::LimitKind::NestingDepth,
         });
+    }
+    // SEC-8: in a valid tree every node has one parent. A node reached again is a DAG
+    // or a cycle; a tree whose nodes each list the same kid twice doubled the work at
+    // every level. The first occurrence keeps its pages; later ones add nothing.
+    if !visited.insert(id) {
+        return Ok(());
     }
     let dict = doc
         .get_dictionary(id)
@@ -176,6 +185,11 @@ fn walk_pages(
         } else {
             PageResources::None
         };
+        if out.len() >= hard_max::MAX_PAGES {
+            return Err(Error::LimitExceeded {
+                kind: crate::limits::LimitKind::Other,
+            });
+        }
         out.push(PageInfo {
             id,
             media_box: media,
@@ -189,7 +203,7 @@ fn walk_pages(
     if let Ok(Object::Array(kids)) = dict.get(b"Kids") {
         for kid in kids {
             if let Object::Reference(kid_id) = kid {
-                walk_pages(doc, *kid_id, &next, out, depth + 1)?;
+                walk_pages(doc, *kid_id, &next, out, depth + 1, visited)?;
             }
         }
     }
@@ -309,5 +323,26 @@ mod tests {
         let page = pages.get(0).unwrap();
         assert_eq!(page.resources.as_reference(), Some((4, 0)));
         assert!(page.resources.as_inline().is_none());
+    }
+
+    #[test]
+    fn page_tree_dag_is_walked_once() {
+        // SEC-8: 40 levels whose /Pages nodes each list the next one twice were 2^40
+        // visits. Each node is now walked once, so the single page appears once.
+        let levels = 40;
+        let mut objs = vec!["1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n".to_string()];
+        for i in 0..levels {
+            let (id, kid) = (2 + i, 3 + i);
+            objs.push(format!(
+                "{id} 0 obj\n<< /Type /Pages /Kids [{kid} 0 R {kid} 0 R] /Count 2 >>\nendobj\n"
+            ));
+        }
+        objs.push(format!(
+            "{} 0 obj\n<< /Type /Page /MediaBox [0 0 612 792] >>\nendobj\n",
+            2 + levels
+        ));
+        let refs: Vec<&str> = objs.iter().map(String::as_str).collect();
+        let pages = load_pages(&refs);
+        assert_eq!(pages.len(), 1);
     }
 }
