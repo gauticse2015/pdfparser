@@ -118,6 +118,10 @@ jobs:
         run: python3 benchmark/scripts/validate.py output
       - name: Determinism on a corpus sample
         run: python3 benchmark/scripts/validate.py stable --sample 25 --runs 2
+      # SEC-21: every robustness file, both groups: expected outcome, no crash or hang,
+      # and each file within its time and memory limits (peak RSS measured per file).
+      - name: Robustness corpus, time and memory limits
+        run: python3 benchmark/scripts/validate.py robustness
       - name: Synthetic regression suite from a clean checkout
         run: python3 benchmark/scripts/run_accuracy_benchmark.py --suite regression --libs pdfparser --tag ci
       - name: Keep the results
