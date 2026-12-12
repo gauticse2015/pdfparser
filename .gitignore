@@ -43,6 +43,8 @@ benchmark/downloads/
 benchmark/corpus/robustness/*
 !benchmark/corpus/robustness/README.md
 !benchmark/corpus/robustness/MANIFEST.json
+!benchmark/corpus/robustness/nested_arrays.pdf
+!benchmark/corpus/robustness/nested_dicts.pdf
 !benchmark/corpus/robustness/pagetree_dag.pdf
 !benchmark/corpus/robustness/parent_cycle.pdf
 !benchmark/corpus/robustness/kids_indirect.pdf

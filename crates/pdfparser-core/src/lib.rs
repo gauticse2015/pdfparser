@@ -4,6 +4,7 @@
 mod error;
 mod filters;
 mod limits;
+mod nesting;
 mod object_streams;
 mod objects;
 mod page_tree;
@@ -46,6 +47,8 @@ impl PdfDocument {
                 kind: LimitKind::FileSize,
             });
         }
+        // SEC-9: lopdf recurses without a depth limit; refuse deep nesting first.
+        nesting::check_document(data, &limits)?;
         let governor = ResourceGovernor::new(limits);
         let mut doc = LopdfDocument::load_mem(data).map_err(|e| Error::Syntax(e.to_string()))?;
 

@@ -228,14 +228,14 @@
    "sha256": "ca3a9b4e495c2117b91fe65f629e74fa0c240da006be1c96480550be6bcb5934",
    "group": "default",
    "bytes": 4000624,
-   "baseline": "abort"
+   "baseline": "refused"
   },
   {
    "name": "nested_dicts.pdf",
    "sha256": "c533d5bd6f3481b6902f2bcb583545346bc9926e2ae01c98dce5e9ba9975e52c",
    "group": "default",
    "bytes": 2100625,
-   "baseline": "abort"
+   "baseline": "refused"
   },
   {
    "name": "nul_ws.pdf",

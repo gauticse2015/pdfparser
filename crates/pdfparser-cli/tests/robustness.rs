@@ -127,6 +127,16 @@ fn sec8_page_tree_parent_cycle_still_ok() {
     assert_ok("kids_indirect.pdf");
 }
 
+#[test]
+fn sec9_deeply_nested_arrays_are_refused() {
+    assert_eq!(outcome("nested_arrays.pdf"), "refused");
+}
+
+#[test]
+fn sec9_deeply_nested_dicts_are_refused() {
+    assert_eq!(outcome("nested_dicts.pdf"), "refused");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]
