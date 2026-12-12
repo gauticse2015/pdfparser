@@ -297,6 +297,10 @@ fn try_full_page_render(
     let h = (page.media_box.y1 - page.media_box.y0).abs().max(1.0);
     let renderer = ExternalCliPageRenderer::new(path, w, h);
     let safety = RenderSafety::default();
+    // SEC-15: the cap is per document, across all calls; it was never applied.
+    if !doc.reserve_page_render(safety.max_pages_rendered) {
+        return None;
+    }
     // Fail-soft: continue with vector + embedded when render is unavailable.
     renderer.render_gray(page_index as u32, 150, &safety).ok()
 }
