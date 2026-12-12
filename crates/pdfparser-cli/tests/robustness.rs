@@ -137,6 +137,11 @@ fn sec9_deeply_nested_dicts_are_refused() {
     assert_eq!(outcome("nested_dicts.pdf"), "refused");
 }
 
+#[test]
+fn sec11_many_shows_with_a_large_font_finish() {
+    assert_ok("font_clone_dos_50kTj_51kmap.pdf");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]
