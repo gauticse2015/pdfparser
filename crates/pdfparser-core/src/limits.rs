@@ -31,6 +31,9 @@ pub mod hard_max {
     /// Max page-tree / outline / q-Q graphics-state nesting (shared with
     /// [`super::ResourceLimits::max_nesting_depth`]).
     pub const MAX_NESTING_DEPTH: u32 = 64;
+    /// Max pages in one document's page tree (SEC-8). Far above real documents; it
+    /// bounds a hostile tree even before the visited set does.
+    pub const MAX_PAGES: usize = 1_000_000;
 }
 
 /// Configurable limits (clamped to hard_max).

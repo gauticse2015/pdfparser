@@ -43,6 +43,9 @@ benchmark/downloads/
 benchmark/corpus/robustness/*
 !benchmark/corpus/robustness/README.md
 !benchmark/corpus/robustness/MANIFEST.json
+!benchmark/corpus/robustness/pagetree_dag.pdf
+!benchmark/corpus/robustness/parent_cycle.pdf
+!benchmark/corpus/robustness/kids_indirect.pdf
 !benchmark/corpus/robustness/nan_sort.pdf
 !benchmark/corpus/robustness/nan_sort_tables.pdf
 !benchmark/corpus/robustness/raster_overflow.pdf

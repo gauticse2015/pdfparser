@@ -263,7 +263,7 @@
    "sha256": "d4508b86edb7098f587836d2e1963626b504e0dd504d2b95f2278e9931af2948",
    "group": "default",
    "bytes": 3841,
-   "baseline": "hang"
+   "baseline": "ok"
   },
   {
    "name": "parent_cycle.pdf",
