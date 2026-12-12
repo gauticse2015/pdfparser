@@ -645,6 +645,13 @@ def extract_pdfparser(path: Path, gt: dict, password: Optional[str] = None) -> E
 
 
 
+def _cell_str(c) -> str:
+    """A cell as text; None and pandas NaN (an empty cell) become ""."""
+    if c is None or (isinstance(c, float) and c != c):
+        return ""
+    return str(c)
+
+
 def _df_to_grid(df) -> list[list[str]]:
     """Convert a pandas-like dataframe (or list-of-lists) to a string grid."""
     if df is None:
@@ -652,7 +659,7 @@ def _df_to_grid(df) -> list[list[str]]:
     # camelot Table has .df; img2table has .df; raw list ok
     if hasattr(df, "values"):
         try:
-            return [[("" if c is None else str(c)) for c in row] for row in df.values.tolist()]
+            return [[_cell_str(c) for c in row] for row in df.values.tolist()]
         except Exception:
             pass
     if hasattr(df, "tolist"):
@@ -828,8 +835,6 @@ def extract_camelot_auto(path: Path, gt: dict, password: Optional[str] = None) -
 
 def extract_img2table(path: Path, gt: dict, password: Optional[str] = None) -> ExtractResult:
     """img2table OpenCV-based table extraction (embedded PDF text when digital)."""
-    from img2table.document import PDF
-
     supports = {
         "text": False,
         "chars_geometry": False,
@@ -844,28 +849,8 @@ def extract_img2table(path: Path, gt: dict, password: Optional[str] = None) -> E
     notes = ["table_only_library", "img2table_opencv"]
     if password:
         notes.append("password_ignored")
-    doc = PDF(src=str(path))
-    # Digital PDFs: extract without OCR
-    try:
-        extracted = doc.extract_tables()
-    except TypeError:
-        extracted = doc.extract_tables(ocr=None)
-
-    grids = []
-    if isinstance(extracted, dict):
-        # page_index -> list[ExtractedTable]
-        for _page, tabs in sorted(extracted.items(), key=lambda x: x[0]):
-            for t in tabs or []:
-                try:
-                    grids.append(_df_to_grid(t.df))
-                except Exception as e:
-                    notes.append(f"df_err:{type(e).__name__}")
-    elif isinstance(extracted, list):
-        for t in extracted:
-            try:
-                grids.append(_df_to_grid(getattr(t, "df", t)))
-            except Exception as e:
-                notes.append(f"df_err:{type(e).__name__}")
+    pages = img2table_pages(path)
+    grids = [g for _page, gs in sorted(pages.items()) for g in gs]
     text = _text_from_tables(grids)
     return ExtractResult(
         library="img2table",
@@ -877,6 +862,31 @@ def extract_img2table(path: Path, gt: dict, password: Optional[str] = None) -> E
         notes=notes,
         supports=supports,
     )
+
+
+def img2table_pages(path) -> dict[int, list]:
+    """{page_index: [grid]} from img2table, in-process or via IMG2TABLE_PYTHON.
+
+    Set IMG2TABLE_PYTHON to an interpreter with img2table installed when this one can't
+    install a working release (img2table_extract.py).
+    """
+    import json as _json
+    import os as _os
+    import subprocess as _sp
+
+    py = _os.environ.get("IMG2TABLE_PYTHON")
+    if py:
+        script = Path(__file__).resolve().parent / "img2table_extract.py"
+        r = _sp.run([py, str(script), str(path)], capture_output=True, text=True, timeout=600)
+        if r.returncode != 0:
+            raise RuntimeError((r.stderr or "img2table failed").strip().splitlines()[-1])
+        return {int(k): v for k, v in _json.loads(r.stdout).items()}
+    import sys as _sys
+
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from img2table_extract import extract
+
+    return extract(str(path))
 
 
 def extract_tabula(path: Path, gt: dict, password: Optional[str] = None) -> ExtractResult:
@@ -896,7 +906,9 @@ def extract_tabula(path: Path, gt: dict, password: Optional[str] = None) -> Extr
     }
     notes = ["table_only_library", "tabula_java"]
     # Probe java once via attempt
-    kwargs = {"pages": "all", "multiple_tables": True, "silent": True}
+    # header=None: otherwise pandas takes each table's first row as column names and drops
+    # it from the values, shifting every row up one.
+    kwargs = {"pages": "all", "multiple_tables": True, "silent": True, "pandas_options": {"header": None}}
     if password:
         kwargs["password"] = password
     grids = []

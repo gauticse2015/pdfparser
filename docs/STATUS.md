@@ -90,7 +90,7 @@ Fast never full-page-renders. Don't claim a tighter budget until an ubuntu-lates
 
 ## ICDAR (external, report only)
 
-Never in CI, the corpus, or tuning; `assert_no_icdar.py` enforces it. The last multi-peer report (2026-07-19, old scorer) put pdfparser detection F1 second (0.825 vs Camelot auto 0.864), not first. It hasn't been re-run on scorer 2: it needs an external Camelot/ICDAR checkout, which this baseline's machine doesn't have. MET-17 makes its TEDS, row and col count missed tables; expect lower values on the next run.
+Never in CI, the corpus, or tuning; `assert_no_icdar.py` enforces it. Re-run 2026-12-11 and 2026-12-12 (identical) with 10 extractors on all 67 PDFs, using a Camelot checkout kept outside this repo and this repo's recall-aware scorer (MET-17). pdfparser ranks **#3 on detection F1** (0.836; tabula stream 0.923, Camelot auto 0.864) and **#9 of 10 on TEDS** (0.420; Camelot auto 0.741). Full tables: [benchmark-report-2026-12-12.md](benchmark-report-2026-12-12.md).
 
 ---
 

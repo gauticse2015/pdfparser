@@ -245,6 +245,36 @@ def extract_pymupdf(pdf: Path) -> dict[int, list]:
     return per_page
 
 
+def _grid(rows) -> list:
+    return [[("" if c is None or str(c) == "nan" else str(c)) for c in row] for row in rows]
+
+
+def extract_tabula(pdf: Path, lattice: bool) -> dict[int, list]:
+    """tabula-py, one page at a time so each table keeps its page (needs a Java runtime)."""
+    import pdfplumber
+    import tabula
+
+    with pdfplumber.open(str(pdf)) as doc:
+        n_pages = len(doc.pages)
+    per_page: dict[int, list] = {}
+    for page_no in range(1, n_pages + 1):
+        dfs = tabula.read_pdf(
+            str(pdf), pages=page_no, lattice=lattice, stream=not lattice,
+            multiple_tables=True, pandas_options={"header": None}, silent=True,
+        )
+        grids = [_grid(df.values.tolist()) for df in dfs if not df.empty]
+        if grids:
+            per_page[page_no] = grids
+    return per_page
+
+
+def extract_img2table(pdf: Path) -> dict[int, list]:
+    """img2table on the PDF's own text layer (no OCR); IMG2TABLE_PYTHON selects its interpreter."""
+    from run_benchmark import img2table_pages
+
+    return {page + 1: grids for page, grids in img2table_pages(pdf).items()}
+
+
 EXTRACTORS = {
     "pdfparser": lambda p: extract_pdfparser(p),
     "camelot_lattice_vector": lambda p: extract_camelot(p, "lattice", "vector"),
@@ -253,6 +283,9 @@ EXTRACTORS = {
     "camelot_hybrid_vector": lambda p: extract_camelot(p, "hybrid", "vector"),
     "pdfplumber": extract_pdfplumber,
     "pymupdf": extract_pymupdf,
+    "tabula_lattice": lambda p: extract_tabula(p, lattice=True),
+    "tabula_stream": lambda p: extract_tabula(p, lattice=False),
+    "img2table": extract_img2table,
 }
 
 

@@ -147,6 +147,33 @@ def test_icdar_scores_consider_recall() -> None:
     assert approx(r["row"], 0.5) and approx(r["col"], 0.5) and r["n_gold_tables"] == 2
 
 
+# ---- Peer adapters: empty cells -----------------------------------------------------------
+
+class _FakeFrame:
+    """Just enough of a pandas DataFrame for the adapters: .values.tolist()."""
+
+    def __init__(self, rows):
+        self._rows = rows
+
+    @property
+    def values(self):
+        return self
+
+    def tolist(self):
+        return self._rows
+
+
+def test_peer_adapters_read_empty_cells_as_blank() -> None:
+    # pandas writes an empty cell as float NaN; it was scored as the text "nan".
+    import run_benchmark as B
+    import run_icdar_competitive as I
+
+    nan = float("nan")
+    grid = B._df_to_grid(_FakeFrame([["a", nan], [None, 2]]))
+    assert grid == [["a", ""], ["", "2"]], grid
+    assert I._grid([["a", nan], [None, "b"]]) == [["a", ""], ["", "b"]]
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     failed = 0

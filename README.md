@@ -141,14 +141,22 @@ Scorer 2 counts wrong text and extra content as errors and pairs tables optimall
 
 #### Peer ranking on shared real gold
 
-Same 18 docs, same scorer ([`REALITY_CHECK_PEERS.md`](benchmark/real_track/results/REALITY_CHECK_PEERS.md), 2026-12-11). Several goldens were drafted with Camelot or pdfplumber before human review, so their scores there aren't independent; the "independent docs" column leaves those docs out.
+Same 18 docs, same scorer ([`REALITY_CHECK_PEERS.md`](benchmark/real_track/results/REALITY_CHECK_PEERS.md), 2026-12-12). Several goldens were drafted with Camelot or pdfplumber before human review, so their scores there aren't independent; the "independent docs" column leaves those docs out.
 
 | Rank | Library | mean cell F1 | cell F1, independent docs | mean det F1 | wins (best cell) |
 |-----:|---------|-------------:|--------------------------:|------------:|-----------------:|
-| 1 | **pdfparser Auto** | **0.651** | 0.651 (18 docs) | **0.861** | 4 |
-| 2 | Camelot lattice | 0.553 | 0.251 (3 docs) | 0.787 | 6 |
-| 3 | pdfplumber | 0.537 | 0.312 (8 docs) | 0.760 | 2 |
-| 4 | Camelot stream | 0.221 | 0.004 (3 docs) | 0.796 | 3 |
+| 1 | Camelot hybrid (vector) | **0.683** | 0.504 (3 docs) | 0.859 | 0 |
+| 2 | **pdfparser Auto** | 0.651 | **0.651 (18 docs)** | 0.861 | 4 |
+| 3 | PyMuPDF | 0.558 | 0.558 (18 docs) | 0.878 | 1 |
+| 4 | Camelot lattice | 0.553 | 0.251 (3 docs) | 0.787 | 5 |
+| 5 | pdfplumber | 0.537 | 0.312 (8 docs) | 0.760 | 2 |
+| 6 | Camelot auto | 0.508 | 0.251 (3 docs) | 0.843 | 0 |
+| 7 | img2table | 0.492 | 0.492 (18 docs) | 0.806 | 0 |
+| 8 | tabula lattice | 0.432 | 0.432 (18 docs) | 0.760 | 0 |
+| 9 | tabula stream | 0.237 | 0.237 (18 docs) | **0.898** | 0 |
+| 10 | Camelot stream | 0.221 | 0.004 (3 docs) | 0.796 | 3 |
+
+pdfparser is **#2 on mean cell F1** and **#1 on documents independent of every peer's draft gold**.
 
 > Equal-weight mean on a **fixed reviewed set**: useful for integration decisions, **not** a market-wide claim. Camelot still wins more individual docs.
 
@@ -156,11 +164,11 @@ Same 18 docs, same scorer ([`REALITY_CHECK_PEERS.md`](benchmark/real_track/resul
 
 | Suite | pdfparser cell F1 | det F1 | shape | overall | Source |
 |-------|------------------:|-------:|------:|--------:|--------|
-| Main (basic+stress+hard, 33 docs) | **0.962** | **0.960** | **0.979** | **95.4** | `accuracy_results.json` (scorer 2, 2026-12-11) |
-| Hard 50–62 (13 docs) | **0.971** | **0.974** | **0.962** | **97.4** | `accuracy_results_hard.json` (scorer 2, 2026-12-11) |
-| Compete hard (81 docs) | 0.799 | 0.934 | 0.796 | 84.9 | `accuracy_results_compete_hard.json` (old scorer, July; not re-run) |
+| Main (basic+stress+hard, 33 docs) | **0.962** | **0.960** | **0.979** | **95.4** | `accuracy_results.json` (scorer 2, 2026-12-12) |
+| Hard 50–62 (13 docs) | **0.971** | **0.974** | **0.962** | **97.4** | `accuracy_results_hard.json` (scorer 2, 2026-12-12) |
+| Compete hard (81 docs) | **0.749** | **0.950** | **0.709** | **81.5** | `accuracy_results_regression_compete_hard.json` (scorer 2, 2026-12-12) |
 
-Scorer 2 scores a crash as 0: pdfparser's main-suite overall includes `12_encrypted_password`, which it can't open yet.
+Full peer rankings for every suite, the real-track board and ICDAR-2013: [`docs/benchmark-report-2026-12-12.md`](docs/benchmark-report-2026-12-12.md). Scorer 2 scores a crash as 0: pdfparser's main-suite overall includes `12_encrypted_password`, which it can't open yet.
 
 On these **owned** suites pdfparser is typically **#1** among open-source peers we measure — progress on fixtures we control, **not** wild-PDF SOTA.
 
