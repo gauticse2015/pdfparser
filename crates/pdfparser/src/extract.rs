@@ -155,9 +155,10 @@ pub fn page_content(
 fn interpret_warning_code(w: &VmWarning) -> WarningCode {
     match w {
         VmWarning::UnknownOperator(_) => WarningCode::UnknownOperator,
-        VmWarning::MaxPageOps | VmWarning::PerFormMaxOps | VmWarning::GstackNestingDepth => {
-            WarningCode::LimitSoft
-        }
+        VmWarning::MaxPageOps
+        | VmWarning::PerFormMaxOps
+        | VmWarning::GstackNestingDepth
+        | VmWarning::OperandStackLimit => WarningCode::LimitSoft,
         VmWarning::StackUnderflowNumeric
         | VmWarning::FormCycle(_)
         | VmWarning::FormDepth(_)

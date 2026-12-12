@@ -21,9 +21,13 @@ fn corpus(name: &str) -> PathBuf {
 fn outcome(name: &str) -> String {
     let path = corpus(name);
     assert!(path.is_file(), "missing {}", path.display());
+    outcome_of(&path)
+}
+
+fn outcome_of(path: &std::path::Path) -> String {
     let mut child = Command::new(env!("CARGO_BIN_EXE_pdfparser"))
         .args(["extract", "--tables", "--format", "json"])
-        .arg(&path)
+        .arg(path)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
@@ -152,6 +156,52 @@ fn sec12_decompression_bomb_is_refused() {
 fn sec13_tounicode_bomb_behind_unsupported_filter() {
     // Was inflated outside the governor, twice: 1.35 GB peak. Now ~170 MB, and ok.
     assert_ok("bomb_tounicode_ungoverned.pdf");
+}
+
+#[test]
+fn sec14_operand_flood_is_handled() {
+    // Like token_amp100M.pdf (too large to commit), at 20 MB: a content stream of
+    // nothing but '['. It used to become a token per byte, then an operand stack entry
+    // per byte (5.6 GB at 100 MB).
+    let n = 20_000_000;
+    let mut content = format!("<< /Length {n} >>\nstream\n").into_bytes();
+    content.extend(std::iter::repeat(b'[').take(n));
+    content.extend_from_slice(b"\nendstream");
+    let pdf = assemble(&[
+        b"<< /Type /Catalog /Pages 2 0 R >>".to_vec(),
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>".to_vec(),
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R >>".to_vec(),
+        content,
+    ]);
+    let dir = std::env::temp_dir().join(format!("pdfparser-sec14-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("operand_flood.pdf");
+    std::fs::write(&path, &pdf).unwrap();
+    let got = outcome_of(&path);
+    let _ = std::fs::remove_dir_all(&dir);
+    assert_eq!(got, "ok");
+}
+
+/// A PDF with these objects, numbered from 1, and a valid xref table.
+fn assemble(objects: &[Vec<u8>]) -> Vec<u8> {
+    let mut out = b"%PDF-1.7\n".to_vec();
+    let mut offsets = Vec::new();
+    for (i, body) in objects.iter().enumerate() {
+        offsets.push(out.len());
+        out.extend_from_slice(format!("{} 0 obj\n", i + 1).as_bytes());
+        out.extend_from_slice(body);
+        out.extend_from_slice(b"\nendobj\n");
+    }
+    let xref = out.len();
+    let n = objects.len() + 1;
+    out.extend_from_slice(format!("xref\n0 {n}\n0000000000 65535 f \n").as_bytes());
+    for off in offsets {
+        out.extend_from_slice(format!("{off:010} 00000 n \n").as_bytes());
+    }
+    out.extend_from_slice(
+        format!("trailer\n<< /Size {n} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n").as_bytes(),
+    );
+    out
 }
 
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
