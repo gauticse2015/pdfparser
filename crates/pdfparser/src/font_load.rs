@@ -319,7 +319,8 @@ fn decode_maybe_compressed(data: &[u8], governor: &ResourceGovernor) -> CachedSt
     }
     let ratio_max = (data.len() as u64)
         .saturating_mul(governor.limits.max_expand_ratio.saturating_add(1))
-        .saturating_sub(1);
+        .saturating_sub(1)
+        .max(pdfparser_core::hard_max::RATIO_CHECK_FLOOR_BYTES);
     let limit = governor.remaining_expanded().min(ratio_max);
     let inflaters: [Box<dyn Read + '_>; 2] = [
         Box::new(ZlibDecoder::new(data)),

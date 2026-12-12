@@ -84,6 +84,11 @@ pub fn detect_tables_page_with_raster(
         &finite_rules[..]
     };
     let page_size = page_size.filter(|(w, h)| w.is_finite() && h.is_finite());
+    // SEC-17: detection grows faster than linearly with the item count (200,000 runs
+    // took 33 s). Past the cap the page keeps its text, but gets no table detection.
+    if exceeds_detection_cap(runs.len(), rules.len()) {
+        return Vec::new();
+    }
 
     let mut cands = Vec::new();
 
@@ -345,6 +350,16 @@ pub fn detect_tables_page_with_raster(
     });
     kept.truncate(opts.max_tables_per_page as usize);
     kept
+}
+
+/// Most text runs, or rules, on one page that table detection takes on (SEC-17).
+///
+/// The busiest corpus page has 1,439 runs; detection at the cap takes under 2 s.
+pub const MAX_TABLE_DETECT_ITEMS: usize = 50_000;
+
+/// Whether a page with these counts is past [`MAX_TABLE_DETECT_ITEMS`].
+pub fn exceeds_detection_cap(runs: usize, rules: usize) -> bool {
+    runs > MAX_TABLE_DETECT_ITEMS || rules > MAX_TABLE_DETECT_ITEMS
 }
 
 fn run_is_finite(r: &TextRun) -> bool {

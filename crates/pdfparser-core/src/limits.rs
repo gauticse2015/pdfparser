@@ -33,6 +33,11 @@ pub mod hard_max {
     /// Max page-tree / outline / q-Q graphics-state nesting (shared with
     /// [`super::ResourceLimits::max_nesting_depth`]).
     pub const MAX_NESTING_DEPTH: u32 = 64;
+    /// Output below which a stream's compression ratio isn't checked (SEC-17). Real
+    /// content can compress far beyond `max_expand_ratio`: 2 KB of a repeated show
+    /// operator inflates to 1.4 MB (669:1). Below this size only the document's total
+    /// budget applies; above it, the ratio still stops bombs early.
+    pub const RATIO_CHECK_FLOOR_BYTES: u64 = 16 * 1024 * 1024;
     /// Max pages in one document's page tree (SEC-8). Far above real documents; it
     /// bounds a hostile tree even before the visited set does.
     pub const MAX_PAGES: usize = 1_000_000;
@@ -160,7 +165,7 @@ impl ResourceGovernor {
 
     /// Check single-stream expansion ratio.
     pub fn check_expand_ratio(&self, encoded: u64, decoded: u64) -> Result<(), crate::Error> {
-        if encoded == 0 {
+        if encoded == 0 || decoded <= hard_max::RATIO_CHECK_FLOOR_BYTES {
             return Ok(());
         }
         if decoded / encoded.max(1) > self.limits.max_expand_ratio {

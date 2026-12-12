@@ -123,7 +123,7 @@
    "sha256": "13ab0e18b50867ef29f71079f9ae6b0de5806f763f5b7785ae322324183f4679",
    "group": "default",
    "bytes": 6732,
-   "baseline": "refused"
+   "baseline": "ok"
   },
   {
    "name": "font_clone_dos_50kTj_51kmap.pdf",
@@ -193,7 +193,7 @@
    "sha256": "deffbe5559cb85fb63569d2840505b85fc86ec054bfd24a6cd963f6d2b53efa4",
    "group": "default",
    "bytes": 2660,
-   "baseline": "refused"
+   "baseline": "ok"
   },
   {
    "name": "mediabox_indirect.pdf",
