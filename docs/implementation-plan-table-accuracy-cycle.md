@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| **Status** | Active. TA-0 and TA-1 complete on 2026-12-11. TA-2 complete on 2026-12-12: new baseline `g4_baseline`, mean cell F1 0.651. TA-3: exit met 2026-12-12; closes when its stacked PRs (#67 to #73) merge. TA-4 can start |
-| **Date** | 2026-12-10; TA-0 and TA-1 closed 2026-12-11; TA-2 closed 2026-12-12 |
+| **Status** | Active. TA-0 and TA-1 complete on 2026-12-11. TA-2 complete on 2026-12-12: new baseline `g4_baseline`, mean cell F1 0.651. TA-3 complete on 2026-12-12: no crash, hang or unbounded allocation in the robustness corpus, output unchanged. TA-4 can start |
+| **Date** | 2026-12-10; TA-0 and TA-1 closed 2026-12-11; TA-2 and TA-3 closed 2026-12-12 |
 | **Base commit** | `511bfef` (`main`) at the start of the cycle; TA-0 and TA-1 merged as `028265e` |
 | **Scope** | Goldens, validation, benchmark and gate fixes, crash hardening, data-loss fixes, font fixes, `TJ` split, cleanup, accuracy improvements |
 | **Evidence** | [`library-review-2026-12-10.md`](library-review-2026-12-10.md), [`table-accuracy-assessment-2026-12-10.md`](table-accuracy-assessment-2026-12-10.md) |
@@ -460,7 +460,9 @@ Done first, because removing duplicates (GLD-8) would otherwise have failed `--p
 - [x] Suite dumps identical to before the phase, or each difference is explained. SEC-17 to SEC-20 may legitimately add content. Met 2026-12-12: `identical` PASS, and the full output of all 247 corpus PDFs (default and suite modes) is byte-identical to `main`; `output` shows 0 per-document changes; `stable` gives identical output over 3 runs for all 247.
 - [x] Fast latency within freeze budget. Met 2026-12-12: `latency_freeze` PASS in `output`.
 
-**Exit:** `validate.py exit ta-3` passed on 2026-12-12 (`pr`, `robustness`, `identical`, `output`, `corpus_committed`), and every criterion above is met. TA-3 closes when the stacked PRs merge.
+**Exit:** `validate.py exit ta-3` passed on 2026-12-12 (`pr`, `robustness`, `identical`, `output`, `corpus_committed`), and every criterion above is met.
+
+**TA-3 is complete (2026-12-12).** Merged as stacked PRs #67 to #73; only #67 reached `main` directly (the others merged into their stack bases, as in TA-2), and [PR #74](https://github.com/gauticse2015/pdfparser/pull/74) landed the rest. The tree on `main` is byte-identical to the one validated above.
 
 **Delivered as seven stacked PRs, one concern each** (crash fixes; memory and CPU; valid files refused or cut; CLI stdout; fuzz findings; CI, fuzzing and security docs; plan and status), so each can be reviewed and reverted on its own.
 
@@ -858,7 +860,7 @@ Update when a phase exits. `STATUS.md` remains the gate board.
 | 0 | 2026-12-11 | `028265e`, [PR #56](https://github.com/gauticse2015/pdfparser/pull/56) | `baseline_dump_auto` at `028265e` | 0.706 (published goldens) | 0.667 | Decisions and setup. `exit ta-0` PASS; CI 8 of 8; baseline re-recorded from a clean commit |
 | 1 | 2026-12-11 | `028265e`, then the GLD-16 PR | `baseline_dump_auto` at `028265e` | 0.612 | 0.667 | `exit ta-1` PASS, nothing manual. GLD-16 signed off; doc 33 has 3 tables (0.679 and 0.733 before) |
 | 2 | 2026-12-12 | `a933667`, [PR #63](https://github.com/gauticse2015/pdfparser/pull/63) (stacked PRs #58-#62); freeze at `964d722` | `g4_baseline` | 0.651 | 0.689 | Scorer 2. `exit ta-2` PASS; nightly green on `main` and fails on a deliberate regression (CHK-10); manual review signed off by gauticse2015. MET-12 deferred to TA-9 |
-| 3 | 2026-12-12 (exit met; closes on merge) | `ta3/1` to `ta3/7` stacked PRs | `baseline_dump_auto` unchanged (dump-identical) | 0.651 | 0.689 | No crash, hang or unbounded allocation in 61 corpus files; memory within limits in CI; 247 PDFs byte-identical; SEC-1 to SEC-29 (SEC-28 deferred to TA-4) |
+| 3 | 2026-12-12 | PRs #67-#73, landed on `main` by [PR #74](https://github.com/gauticse2015/pdfparser/pull/74) | `baseline_dump_auto` unchanged (dump-identical) | 0.651 | 0.689 | No crash, hang or unbounded allocation in 61 corpus files; memory within limits in CI; 247 PDFs byte-identical; SEC-1 to SEC-29 (SEC-28 deferred to TA-4) |
 | 4 | | | | | | |
 | 5 | | | | | | |
 | 6 | | | | | | |
