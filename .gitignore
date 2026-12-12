@@ -43,6 +43,8 @@ benchmark/downloads/
 benchmark/corpus/robustness/*
 !benchmark/corpus/robustness/README.md
 !benchmark/corpus/robustness/MANIFEST.json
+!benchmark/corpus/robustness/fuzz_dash_huge.pdf
+!benchmark/corpus/robustness/fuzz_long_line.pdf
 !benchmark/corpus/robustness/forms_33plus.pdf
 !benchmark/corpus/robustness/legit_ratio.pdf
 !benchmark/corpus/robustness/font_clone_dos.pdf
