@@ -147,6 +147,9 @@ pub enum VmWarning {
     StrokeWidthIgnored,
     /// `q`/`Q` graphics stack hit `max_nesting_depth` (P2.2b).
     GstackNestingDepth,
+    /// Items dropped because a coordinate wasn't finite, such as a text matrix of
+    /// `1e39` that overflows `f32` (SEC-7). The count covers runs, rules and images.
+    NonFiniteGeometry(usize),
 }
 
 impl fmt::Display for VmWarning {
@@ -163,6 +166,7 @@ impl fmt::Display for VmWarning {
             VmWarning::IgnoredOperator(op) => write!(f, "ignored_op:{op}"),
             VmWarning::StrokeWidthIgnored => write!(f, "stroke_width_ignored"),
             VmWarning::GstackNestingDepth => write!(f, "gstack_nesting_depth exceeded"),
+            VmWarning::NonFiniteGeometry(n) => write!(f, "non_finite_geometry_dropped:{n}"),
         }
     }
 }
@@ -267,12 +271,35 @@ pub fn interpret_page_with_resolver(
         &mut resolver,
         None,
     );
+    // SEC-7: nothing downstream can place, sort or score a non-finite coordinate, and
+    // NaN breaks the comparators the table code sorts with. Drop such items here, at
+    // the VM boundary, and say how many.
+    let before = state.runs.len() + state.rules.len() + state.image_placements.len();
+    state
+        .runs
+        .retain(|r| rect_is_finite(&r.bbox) && matrix_is_finite(&r.transform));
+    state
+        .rules
+        .retain(|s| [s.x0, s.y0, s.x1, s.y1].iter().all(|v| v.is_finite()));
+    state.image_placements.retain(|p| matrix_is_finite(&p.ctm));
+    let dropped = before - (state.runs.len() + state.rules.len() + state.image_placements.len());
+    if dropped > 0 {
+        state.warnings.push(VmWarning::NonFiniteGeometry(dropped));
+    }
     InterpretResult {
         runs: state.runs,
         rules: state.rules,
         image_placements: state.image_placements,
         warnings: state.warnings,
     }
+}
+
+fn rect_is_finite(r: &Rect) -> bool {
+    [r.x0, r.y0, r.x1, r.y1].iter().all(|v| v.is_finite())
+}
+
+fn matrix_is_finite(m: &Matrix3x2) -> bool {
+    m.m.iter().all(|v| v.is_finite())
 }
 
 struct InterpretState<'a> {

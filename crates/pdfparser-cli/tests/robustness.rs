@@ -110,6 +110,12 @@ fn sec6_raster_dimension_overflow() {
     assert_ok("raster_overflow.pdf");
 }
 
+#[test]
+fn sec7_non_finite_coordinates() {
+    assert_ok("nan_sort.pdf");
+    assert_ok("nan_sort_tables.pdf");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]

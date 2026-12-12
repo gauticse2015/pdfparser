@@ -442,4 +442,35 @@ mod tests {
             "legacy_router=true must force engine_path=legacy"
         );
     }
+
+    #[test]
+    fn non_finite_inputs_are_ignored_by_the_public_api() {
+        // SEC-7: NaN or infinite coordinates passed straight to the table API must not
+        // panic a sort, and must not change what the finite input finds.
+        let (runs, rules) = lattice_grid(72.0, 400.0, 3, 3, 80.0, 24.0);
+        let opts = TableOptions::from_preset(TablePreset::Auto);
+        let clean = detect_tables_page(0, &runs, &rules, &opts);
+        assert!(!clean.is_empty());
+
+        let mut bad_runs = runs.clone();
+        let mut bad_rules = rules.clone();
+        for i in 0..50 {
+            let v = if i % 2 == 0 { f32::NAN } else { f32::INFINITY };
+            bad_runs.push(tr("bad", v, 100.0 + i as f32, v, 110.0));
+            bad_runs.insert(i, tr("bad", 10.0, v, 20.0, v));
+            bad_rules.push(rule(v, 300.0, 500.0, v));
+        }
+        let noisy = detect_tables_page(0, &bad_runs, &bad_rules, &opts);
+        let shape = |t: &[Table]| t.iter().map(|t| (t.rows, t.cols)).collect::<Vec<_>>();
+        assert_eq!(shape(&noisy), shape(&clean));
+        let with_size = detect_tables_page_with_raster(
+            0,
+            &bad_runs,
+            &bad_rules,
+            &opts,
+            &[],
+            Some((f32::NAN, f32::INFINITY)),
+        );
+        assert_eq!(shape(&with_size), shape(&clean));
+    }
 }
