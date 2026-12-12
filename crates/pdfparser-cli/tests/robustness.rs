@@ -148,6 +148,12 @@ fn sec12_decompression_bomb_is_refused() {
     assert_eq!(outcome("bomb700M.pdf"), "refused");
 }
 
+#[test]
+fn sec13_tounicode_bomb_behind_unsupported_filter() {
+    // Was inflated outside the governor, twice: 1.35 GB peak. Now ~170 MB, and ok.
+    assert_ok("bomb_tounicode_ungoverned.pdf");
+}
+
 // ---- Every committed file matches its manifest outcome (SEC-21) ----------------------
 
 #[test]
