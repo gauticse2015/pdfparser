@@ -27,8 +27,10 @@ pub const MAX_OBJECT_NESTING: usize = 128;
 /// objects inside object streams.
 pub(crate) fn check_document(data: &[u8], limits: &ResourceLimits) -> Result<()> {
     let gov = ResourceGovernor::new(limits.clone());
+    let xref_offsets = xref_offsets(data);
     let mut scanner = Scanner::default();
     let mut obj_start = 0;
+    let mut header_start = 0;
     let mut i = 0;
     while i < data.len() {
         if scanner.at_token_boundary() {
@@ -36,6 +38,17 @@ pub(crate) fn check_document(data: &[u8], limits: &ResourceLimits) -> Result<()>
                 let body = stream_eol(data, i + 6).unwrap_or(i + 6);
                 let end = find(data, body, b"endstream").unwrap_or(data.len());
                 let dict = &data[obj_start..i];
+                // Streams lopdf decodes while loading: typed ones, and whatever object a
+                // startxref or /Prev offset points at (it is read as an xref stream).
+                // lopdf skips whitespace before the header, so an offset may point at it.
+                let at_xref_offset = xref_offsets.iter().any(|&o| {
+                    (o >= header_start && o <= obj_start)
+                        || (o < header_start
+                            && data[o..header_start].iter().all(u8::is_ascii_whitespace))
+                });
+                if contains(dict, b"/XRef") || contains(dict, b"/ObjStm") || at_xref_offset {
+                    check_load_predictor(dict)?;
+                }
                 if contains(dict, b"/ObjStm") {
                     scan_object_stream(dict, &data[body..end], &gov)?;
                 }
@@ -50,6 +63,14 @@ pub(crate) fn check_document(data: &[u8], limits: &ResourceLimits) -> Result<()>
                 continue;
             }
             if keyword_at(data, i, b"obj") {
+                // Back over "N G " to where the object header starts.
+                header_start = i;
+                while header_start > 0
+                    && i - header_start < 40
+                    && (data[header_start - 1].is_ascii_digit() || data[header_start - 1] == b' ')
+                {
+                    header_start -= 1;
+                }
                 i += b"obj".len();
                 obj_start = i;
                 continue;
@@ -59,6 +80,48 @@ pub(crate) fn check_document(data: &[u8], limits: &ResourceLimits) -> Result<()>
         i += 1;
     }
     Ok(())
+}
+
+/// Largest predictor `/Columns` accepted on a stream lopdf decodes while loading
+/// (SEC-29). Real xref streams have a few columns (the sum of `/W`); lopdf's PNG decoder
+/// allocates a row of `/Columns` bytes, so 2^40 asked for a terabyte, and an allocation
+/// that size aborts the process on Linux. Found by the SEC-22 extract fuzz target.
+const MAX_LOAD_PREDICTOR_COLUMNS: i64 = 1 << 20;
+
+/// Refuse predictor parameters on a load-time stream that lopdf can't decode safely.
+fn check_load_predictor(dict_text: &[u8]) -> Result<()> {
+    let columns = int_after(dict_text, b"Columns").unwrap_or(1);
+    let colors = int_after(dict_text, b"Colors").unwrap_or(1);
+    let bpc = int_after(dict_text, b"BitsPerComponent").unwrap_or(8);
+    if columns > MAX_LOAD_PREDICTOR_COLUMNS || colors > 256 || bpc > 16 {
+        return Err(Error::Syntax(format!(
+            "unreasonable predictor on a cross-reference or object stream: /Columns {columns} /Colors {colors} /BitsPerComponent {bpc}"
+        )));
+    }
+    Ok(())
+}
+
+/// Byte offsets lopdf will read as xref sections: every `startxref` value and every
+/// `/Prev`.
+fn xref_offsets(data: &[u8]) -> Vec<usize> {
+    let mut out = Vec::new();
+    for key in [&b"startxref"[..], &b"/Prev"[..]] {
+        let mut from = 0;
+        while let Some(at) = find(data, from, key) {
+            let start = skip_ws(data, at + key.len());
+            let end = (start..data.len())
+                .find(|&j| !data[j].is_ascii_digit())
+                .unwrap_or(data.len());
+            if let Some(n) = std::str::from_utf8(&data[start..end])
+                .ok()
+                .and_then(|t| t.parse::<usize>().ok())
+            {
+                out.push(n);
+            }
+            from = at + key.len();
+        }
+    }
+    out
 }
 
 /// Decode an object stream as `lopdf` will, and scan the objects in it.
@@ -352,5 +415,27 @@ mod tests {
         pdf.extend_from_slice(&packed);
         pdf.extend_from_slice(b"\nendstream\nendobj\n");
         assert!(refused(check(&pdf)));
+    }
+
+    #[test]
+    fn absurd_predictor_on_a_load_time_stream_is_refused() {
+        // SEC-29, from the extract fuzz target: startxref points at a stream whose
+        // /Columns is 2^40, and lopdf's PNG decoder allocated a terabyte for one row.
+        let data = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../benchmark/corpus/robustness/fuzz_xref_predictor.pdf"),
+        )
+        .unwrap();
+        assert!(
+            matches!(check(&data), Err(Error::Syntax(m)) if m.contains("/Columns 1099511627776"))
+        );
+        // A typed xref stream is checked too; a sane one passes.
+        let bad = obj("<< /Type /XRef /DecodeParms << /Predictor 12 /Columns 1099511627776 >> /Length 0 >>\nstream\n\nendstream");
+        assert!(check(&bad).is_err());
+        let ok = obj("<< /Type /XRef /W [1 2 1] /DecodeParms << /Predictor 12 /Columns 4 >> /Length 0 >>\nstream\n\nendstream");
+        assert!(check(&ok).is_ok());
+        // An ordinary content stream is left to our own decoder (SEC-4).
+        let content = obj("<< /DecodeParms << /Predictor 12 /Columns 1099511627776 >> /Length 0 >>\nstream\n\nendstream");
+        assert!(check(&content).is_ok());
     }
 }
